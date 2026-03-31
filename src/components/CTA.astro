@@ -1,0 +1,31 @@
+---
+import type { ProspectConfig } from '../content/prospects/_schema';
+
+interface Props {
+  prospect: ProspectConfig;
+}
+
+const { prospect } = Astro.props;
+---
+
+<section class="sales-section text-center" data-cta>
+  <div class="max-w-xl mx-auto">
+    <div class="w-16 h-px bg-zinc-700 mx-auto mb-16"></div>
+    <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-6">
+      Ready to see this in action?
+    </h2>
+    <p class="section-body mb-10">
+      {prospect.firstName}, I'd love to walk you through how Tembo would work
+      with {prospect.company}'s stack. Pick a time and I'll show you live.
+    </p>
+    <a href={prospect.ctaUrl} target="_blank" rel="noopener noreferrer" class="cta-button">
+      {prospect.ctaLabel}
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+      </svg>
+    </a>
+    <div class="mt-16 text-sm text-zinc-500">
+      <p>— {prospect.senderName}, {prospect.senderRole}</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,58 @@
+---
+import SalesPageLayout from '../../layouts/SalesPageLayout.astro';
+import Hero from '../../components/Hero.astro';
+import CalendarTease from '../../components/CalendarTease.astro';
+import SectionHow from '../../components/SectionHow.astro';
+import SectionCodebase from '../../components/SectionCodebase.astro';
+import SectionMultiRepo from '../../components/SectionMultiRepo.astro';
+import SectionAutomations from '../../components/SectionAutomations.astro';
+import SectionFeedback from '../../components/SectionFeedback.astro';
+import SectionProof from '../../components/SectionProof.astro';
+import CTA from '../../components/CTA.astro';
+import { validateProspect } from '../../content/prospects/_schema';
+import type { ProspectConfig } from '../../content/prospects/_schema';
+
+export async function getStaticPaths() {
+  const prospectFiles = import.meta.glob('../../content/prospects/*.json', {
+    eager: true,
+  });
+
+  const paths = Object.entries(prospectFiles)
+    .filter(([path]) => !path.includes('_schema'))
+    .map(([path, mod]: [string, any]) => {
+      const data = mod.default || mod;
+      const prospect = validateProspect(data);
+      return {
+        params: { slug: prospect.slug },
+        props: { prospect },
+      };
+    });
+
+  return paths;
+}
+
+interface Props {
+  prospect: ProspectConfig;
+}
+
+const { prospect } = Astro.props;
+const p = prospect;
+---
+
+<SalesPageLayout
+  title={`Tembo for ${p.company} — ${p.fullName}`}
+  description={`See how Tembo would work alongside ${p.company}'s engineering team.`}
+  prospect={p}
+>
+  <main class="relative">
+    <Hero prospect={p} />
+    <CalendarTease prospect={p} />
+    {p.sections.how && <SectionHow prospect={p} />}
+    {p.sections.codebase && <SectionCodebase prospect={p} />}
+    {p.sections.multiRepo && <SectionMultiRepo prospect={p} />}
+    {p.sections.automations && <SectionAutomations prospect={p} />}
+    {p.sections.feedback && <SectionFeedback prospect={p} />}
+    {p.sections.proof && <SectionProof prospect={p} />}
+    <CTA prospect={p} />
+  </main>
+</SalesPageLayout>

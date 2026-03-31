@@ -1,0 +1,48 @@
+{
+  "slug": "connor-paton",
+  "firstName": "Connor",
+  "lastName": "Paton",
+  "fullName": "Connor Paton",
+  "role": "CGO",
+  "company": "Acme Corp",
+  "companyLogo": null,
+  "targetAudience": [
+    "Engineering teams shipping 50+ PRs/week",
+    "Platform teams managing multi-service architectures",
+    "Engineering leaders looking to 3x sprint velocity"
+  ],
+  "painPoints": [
+    "Engineers context-switching between Slack, Linear, and GitHub",
+    "Production bugs sitting untriaged for hours",
+    "Cross-repo changes requiring manual coordination"
+  ],
+  "repos": ["api", "web-app", "shared-lib", "docs"],
+  "techStack": ["Next.js", "TypeScript", "PostgreSQL", "Terraform"],
+  "heroHeadline": "Connor, scroll to see exactly how Tembo would work alongside your engineering team...",
+  "heroSubtext": "We built this walkthrough specifically for your stack and workflow.",
+  "calendarStats": {
+    "prsOpened": 14,
+    "issuesClosed": 9,
+    "hoursReclaimed": 23
+  },
+  "sections": {
+    "how": true,
+    "codebase": true,
+    "multiRepo": true,
+    "automations": true,
+    "feedback": true,
+    "proof": true
+  },
+  "ctaType": "calendly",
+  "ctaUrl": "https://calendly.com/tembo/demo",
+  "ctaLabel": "Book a 15-min walkthrough",
+  "mockups": {
+    "calendar": null,
+    "dashboard": null,
+    "slack": null
+  },
+  "senderName": "Brendan",
+  "senderRole": "Growth @ Tembo",
+  "createdAt": "2026-03-31",
+  "expiresAt": null
+}

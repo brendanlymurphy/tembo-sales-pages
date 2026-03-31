@@ -1,0 +1,26 @@
+---
+import type { ProspectConfig } from '../content/prospects/_schema';
+import FadeInSection from './FadeInSection.astro';
+
+interface Props {
+  prospect: ProspectConfig;
+}
+
+const { prospect } = Astro.props;
+---
+
+<section class="sales-section">
+  <FadeInSection>
+    <p class="text-sm font-medium text-emerald-400 uppercase tracking-widest mb-4">
+      <!-- TODO: Step number -->
+    </p>
+    <h2 class="section-headline">
+      <!-- TODO: SectionMultiRepo headline -->
+      SectionMultiRepo — Coming Soon
+    </h2>
+    <p class="section-body mb-12">
+      <!-- TODO: SectionMultiRepo body copy personalized with {prospect.company} -->
+      This section is a placeholder. We'll build it out next.
+    </p>
+  </FadeInSection>
+</section>
