@@ -83,6 +83,7 @@
     will-change: opacity, transform;
     pointer-events: none;
     overflow: hidden;
+    padding: 1.5rem 0;
   }
   .scene:first-child {
     opacity: 1;
@@ -93,7 +94,17 @@
   }
   .scene > * {
     width: 100%;
-    max-height: 100vh;
+  }
+  /* Compact spacing for sections inside scenes */
+  .scene .sales-section {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+  @media (min-height: 800px) {
+    .scene .sales-section {
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
   }
 
   /* Reduced motion: disable sticky scroll, show all content stacked */
