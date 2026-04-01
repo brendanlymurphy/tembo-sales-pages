@@ -95,18 +95,18 @@
   }
   /* Constrain sections inside scenes to fit within viewport */
   .scene .sales-section {
-    padding-top: 1.5rem;
-    padding-bottom: 1.5rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
     display: flex;
     flex-direction: column;
-    max-height: calc(100vh - 3rem);
+    max-height: calc(100vh - 2rem);
     box-sizing: border-box;
   }
   @media (min-height: 800px) {
     .scene .sales-section {
-      padding-top: 3rem;
-      padding-bottom: 3rem;
-      max-height: calc(100vh - 3rem);
+      padding-top: 1.5rem;
+      padding-bottom: 1.5rem;
+      max-height: calc(100vh - 2rem);
     }
   }
 
@@ -116,12 +116,13 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    max-height: 55vh;
+    max-height: 70vh;
   }
   .scene .mockup-frame > div:last-child {
     flex: 1 1 0;
     min-height: 0;
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
   }
 
   /* On short viewports, compress scene content further */
@@ -139,7 +140,7 @@
       margin-bottom: 0.75rem;
     }
     .scene .mockup-frame {
-      max-height: 50vh;
+      max-height: 60vh;
     }
   }
 
