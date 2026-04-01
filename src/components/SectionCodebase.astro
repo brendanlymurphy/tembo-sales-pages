@@ -16,7 +16,7 @@ const org = prospect.company.toLowerCase().replace(/\s+/g, '-');
 
 <section class="sales-section">
   <FadeInSection>
-    <p class="text-sm font-medium text-accent-dark uppercase tracking-widest mb-4">Step 2</p>
+    <p class="text-sm font-medium text-black/50 uppercase tracking-widest mb-4">Step 2</p>
     <h2 class="section-headline">
       Deep context.<br /><span class="gradient-text">Not surface-level autocomplete.</span>
     </h2>
@@ -30,7 +30,7 @@ const org = prospect.company.toLowerCase().replace(/\s+/g, '-');
   <FadeInSection>
     <MockupFrame title={`Tembo — ${prospect.company} Workspace`}>
       <div class="flex">
-        <!-- File tree sidebar -->
+        <!-- Repo sidebar -->
         <div class="w-[180px] bg-white/[0.02] border-r border-white/[0.06] flex-shrink-0 hidden md:block py-3 px-2">
           <div class="flex items-center gap-2 px-2 mb-3">
             <svg class="w-3.5 h-3.5 text-white/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -40,7 +40,7 @@ const org = prospect.company.toLowerCase().replace(/\s+/g, '-');
           </div>
           <div class="space-y-0.5 text-[11px]">
             {repos.map((r, i) => (
-              <div class={`flex items-center gap-1.5 px-2 py-1 rounded ${i === 0 ? 'bg-accent/10 text-accent-light' : 'text-white/40'}`}>
+              <div class={`flex items-center gap-1.5 px-2 py-1 rounded ${i === 0 ? 'bg-white/10 text-white' : 'text-white/40'}`}>
                 <svg class="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
                 </svg>
@@ -48,90 +48,89 @@ const org = prospect.company.toLowerCase().replace(/\s+/g, '-');
               </div>
             ))}
           </div>
-          <!-- File tree for active repo -->
-          <div class="mt-3 pt-3 border-t border-white/[0.06] space-y-0.5 text-[11px] text-white/30 pl-3">
-            <div class="text-white/50">src/</div>
-            <div class="pl-3 space-y-0.5">
-              <div>handlers/</div>
-              <div>middleware/</div>
-              <div>models/</div>
-              <div>services/</div>
-              <div>utils/</div>
+          <!-- Stack info -->
+          <div class="mt-3 pt-3 border-t border-white/[0.06] px-2">
+            <p class="text-[10px] text-white/30 uppercase tracking-wider mb-2">Stack</p>
+            <div class="flex flex-wrap gap-1">
+              {stack.map((t) => (
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/[0.06] text-white/50">{t}</span>
+              ))}
             </div>
-            <div class="text-white/50">tests/</div>
-            <div class="text-white/50">.github/</div>
-            <div>package.json</div>
-            <div>tsconfig.json</div>
           </div>
         </div>
 
-        <!-- Analysis panel -->
+        <!-- Active task panel -->
         <div class="flex-1 py-4 px-5">
-          <!-- Header -->
-          <div class="flex items-center gap-3 mb-5">
-            <div class="w-8 h-8 rounded-lg bg-accent/15 flex items-center justify-center flex-shrink-0">
-              <svg class="w-4 h-4 text-accent-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          <!-- Task header -->
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0">
+              <span class="text-[13px]">🐘</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <p class="text-sm font-medium text-white">Add rate limiting to /users endpoint</p>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/15 text-white/60">In Progress</span>
+              </div>
+              <p class="text-[11px] text-white/40 mt-0.5">
+                Branch: <code class="bg-white/[0.06] px-1 rounded">tembo/eng-412-rate-limiting</code> · {org}/{repo}
+              </p>
+            </div>
+          </div>
+
+          <!-- Diff preview -->
+          <div class="rounded-lg border border-white/[0.06] overflow-hidden mb-4">
+            <div class="px-3 py-2 bg-white/[0.03] border-b border-white/[0.06] flex items-center gap-2">
+              <svg class="w-3 h-3 text-white/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
+              <span class="text-[11px] text-white/50 font-mono">src/middleware/rateLimiter.ts</span>
+              <span class="ml-auto text-[10px] text-white/30 font-mono">+47 lines</span>
             </div>
-            <div>
-              <p class="text-sm font-medium text-white">Codebase Analysis Complete</p>
-              <p class="text-[11px] text-white/40">{org}/{repo} · Scanned just now</p>
+            <div class="text-[11px] font-mono leading-5">
+              <div class="px-3 py-0.5 bg-white/[0.04]">
+                <span class="select-none mr-2 text-white/15">1</span>
+                <span class="text-white/60">+ import {'{ Redis }'} from 'ioredis';</span>
+              </div>
+              <div class="px-3 py-0.5 bg-white/[0.04]">
+                <span class="select-none mr-2 text-white/15">2</span>
+                <span class="text-white/60">+ import {'{ RateLimiterRedis }'} from 'rate-limiter-flexible';</span>
+              </div>
+              <div class="px-3 py-0.5">
+                <span class="select-none mr-2 text-white/15">3</span>
+                <span class="text-white/30">&nbsp;</span>
+              </div>
+              <div class="px-3 py-0.5 bg-white/[0.04]">
+                <span class="select-none mr-2 text-white/15">4</span>
+                <span class="text-white/60">+ const limiter = new RateLimiterRedis({'{'}</span>
+              </div>
+              <div class="px-3 py-0.5 bg-white/[0.04]">
+                <span class="select-none mr-2 text-white/15">5</span>
+                <span class="text-white/60">+   points: 100, duration: 60, keyPrefix: 'rl:users'</span>
+              </div>
+              <div class="px-3 py-0.5 bg-white/[0.04]">
+                <span class="select-none mr-2 text-white/15">6</span>
+                <span class="text-white/60">+ {'}'});</span>
+              </div>
             </div>
           </div>
 
-          <!-- Stats row -->
-          <div class="grid grid-cols-3 gap-2 mb-4">
-            <div class="text-center p-2 rounded-lg bg-white/[0.03] border border-white/[0.06]">
-              <p class="text-lg font-semibold text-white">1,247</p>
-              <p class="text-[10px] text-white/40">Files indexed</p>
+          <!-- Progress checklist -->
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2 text-[11px]">
+              <span class="text-white/50">✓</span>
+              <span class="text-white/50">Analyzed {org}/{repo} codebase — 1,247 files indexed</span>
             </div>
-            <div class="text-center p-2 rounded-lg bg-white/[0.03] border border-white/[0.06]">
-              <p class="text-lg font-semibold text-white">38</p>
-              <p class="text-[10px] text-white/40">Modules</p>
+            <div class="flex items-center gap-2 text-[11px]">
+              <span class="text-white/50">✓</span>
+              <span class="text-white/50">Detected patterns: barrel exports, Zod validation, repository pattern</span>
             </div>
-            <div class="text-center p-2 rounded-lg bg-white/[0.03] border border-white/[0.06]">
-              <p class="text-lg font-semibold text-white">94%</p>
-              <p class="text-[10px] text-white/40">Test coverage</p>
+            <div class="flex items-center gap-2 text-[11px]">
+              <span class="text-white/50">✓</span>
+              <span class="text-white/50">Loaded rules from <code class="bg-white/[0.06] px-1 rounded">.tembo/rules.md</code></span>
             </div>
-          </div>
-
-          <!-- Detection list -->
-          <div class="space-y-2">
-            <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.06]">
-              <span class="text-accent-light text-xs mt-0.5">✓</span>
-              <div>
-                <p class="text-[12px] text-white font-medium">Stack detected</p>
-                <div class="flex flex-wrap gap-1.5 mt-1">
-                  {stack.map((t) => (
-                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/[0.06] text-white/60">{t}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.06]">
-              <span class="text-accent-light text-xs mt-0.5">✓</span>
-              <div>
-                <p class="text-[12px] text-white font-medium">Coding patterns learned</p>
-                <p class="text-[11px] text-white/40 mt-0.5">Barrel exports · Repository pattern · Zod validation · Functional error handling</p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.06]">
-              <span class="text-accent-light text-xs mt-0.5">✓</span>
-              <div>
-                <p class="text-[12px] text-white font-medium">CI/CD &amp; Testing</p>
-                <p class="text-[11px] text-white/40 mt-0.5">GitHub Actions (4 workflows) · Jest + RTL · ESLint strict mode</p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-2.5 p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.06]">
-              <span class="text-accent-light text-xs mt-0.5">✓</span>
-              <div>
-                <p class="text-[12px] text-white font-medium">Rule files loaded</p>
-                <p class="text-[11px] text-white/40 mt-0.5"><code class="bg-white/[0.06] px-1 rounded">.tembo/rules.md</code> · <code class="bg-white/[0.06] px-1 rounded">CONTRIBUTING.md</code></p>
-              </div>
+            <div class="flex items-center gap-2 text-[11px]">
+              <span class="text-white/50">✓</span>
+              <span class="text-white/50">Writing code following {prospect.company}'s conventions</span>
             </div>
           </div>
         </div>

@@ -9,12 +9,13 @@ interface Props {
 
 const { prospect } = Astro.props;
 const repo = prospect.repos?.[0] || 'api';
+const org = prospect.company.toLowerCase().replace(/\s+/g, '-');
 const initial = prospect.firstName.charAt(0).toUpperCase();
 ---
 
 <section class="sales-section">
   <FadeInSection>
-    <p class="text-sm font-medium text-accent-dark uppercase tracking-widest mb-4">Step 1</p>
+    <p class="text-sm font-medium text-black/50 uppercase tracking-widest mb-4">Step 1</p>
     <h2 class="section-headline">
       Tag <span class="gradient-text">@tembo</span> anywhere.<br />Get a pull request back.
     </h2>
@@ -30,22 +31,22 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
     <MockupFrame title="Slack">
       <div class="flex">
         <!-- Sidebar -->
-        <div class="w-[180px] bg-[#1a1a2e] border-r border-white/[0.06] flex-shrink-0 hidden md:flex flex-col py-3 px-2">
+        <div class="w-[180px] bg-white/[0.02] border-r border-white/[0.06] flex-shrink-0 hidden md:flex flex-col py-3 px-2">
           <div class="flex items-center gap-2 px-2 mb-4">
-            <div class="w-5 h-5 rounded bg-accent/30 flex items-center justify-center">
-              <span class="text-[8px] font-bold text-accent-light">{prospect.company.charAt(0)}</span>
+            <div class="w-5 h-5 rounded bg-white/15 flex items-center justify-center">
+              <span class="text-[8px] font-bold text-white/70">{prospect.company.charAt(0)}</span>
             </div>
             <span class="text-xs font-semibold text-white truncate">{prospect.company}</span>
           </div>
           <div class="space-y-0.5 text-[11px]">
             <div class="px-2 py-1 text-white/30 font-semibold uppercase tracking-wider text-[10px]">Channels</div>
-            <div class="px-2 py-0.5 text-white/40 hover:text-white/60"># general</div>
-            <div class="px-2 py-0.5 rounded bg-accent/10 text-accent-light font-medium"># engineering</div>
+            <div class="px-2 py-0.5 text-white/40"># general</div>
+            <div class="px-2 py-0.5 rounded bg-white/10 text-white font-medium"># engineering</div>
             <div class="px-2 py-0.5 text-white/40"># deploys</div>
             <div class="px-2 py-0.5 text-white/40"># incidents</div>
             <div class="px-2 py-0.5 text-white/30 mt-2 font-semibold uppercase tracking-wider text-[10px]">Apps</div>
             <div class="flex items-center gap-1.5 px-2 py-0.5 text-white/40">
-              <span class="w-2 h-2 rounded-full bg-green-500"></span>
+              <span class="w-2 h-2 rounded-full bg-white/40"></span>
               Tembo
             </div>
           </div>
@@ -64,23 +65,23 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
           <div class="flex-1 px-4 py-4 space-y-5">
             <!-- User message -->
             <div class="flex items-start gap-2.5">
-              <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-400 to-pink-500 flex-shrink-0 flex items-center justify-center text-[11px] font-bold text-white">{initial}</div>
+              <div class="w-8 h-8 rounded-lg bg-white/20 flex-shrink-0 flex items-center justify-center text-[11px] font-bold text-white">{initial}</div>
               <div class="flex-1 min-w-0">
                 <div class="flex items-baseline gap-2">
                   <span class="text-[13px] font-bold text-white">{prospect.firstName}</span>
                   <span class="text-[11px] text-white/30">2:34 PM</span>
                 </div>
                 <p class="text-[13px] text-white/80 mt-0.5 leading-relaxed">
-                  <span class="bg-accent/20 text-accent-light px-0.5 rounded font-medium">@tembo</span>{" "}
-                  the payment webhook handler in <code class="text-[12px] bg-white/10 px-1 py-px rounded">{repo}/src/webhooks/stripe.ts</code> is throwing a null ref when the customer object is missing. Can you fix it and add proper null checks throughout that file?
+                  hey <span class="bg-white/15 text-white px-0.5 rounded font-medium">@tembo</span>{" "}
+                  can you add rate limiting to the <code class="text-[12px] bg-white/10 px-1 py-px rounded">/users</code> endpoint in the <code class="text-[12px] bg-white/10 px-1 py-px rounded">{repo}</code> repo? We're getting hammered by scrapers and need a 100 req/min cap per API key.
                 </p>
                 <!-- Reactions -->
                 <div class="flex items-center gap-1.5 mt-2">
-                  <span class="inline-flex items-center gap-1 text-[11px] bg-white/[0.06] hover:bg-white/10 rounded-full px-1.5 py-0.5 border border-white/[0.06]">
+                  <span class="inline-flex items-center gap-1 text-[11px] bg-white/[0.06] rounded-full px-1.5 py-0.5 border border-white/[0.06]">
                     👀 <span class="text-white/40">1</span>
                   </span>
-                  <span class="inline-flex items-center gap-1 text-[11px] bg-accent/10 rounded-full px-1.5 py-0.5 border border-accent/20">
-                    ⚡ <span class="text-accent-light">1</span>
+                  <span class="inline-flex items-center gap-1 text-[11px] bg-white/[0.06] rounded-full px-1.5 py-0.5 border border-white/[0.06]">
+                    ⚡ <span class="text-white/40">1</span>
                   </span>
                 </div>
               </div>
@@ -88,45 +89,45 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
 
             <!-- Tembo response -->
             <div class="flex items-start gap-2.5">
-              <div class="w-8 h-8 rounded-lg bg-accent flex-shrink-0 flex items-center justify-center">
+              <div class="w-8 h-8 rounded-lg bg-white/20 flex-shrink-0 flex items-center justify-center">
                 <span class="text-[13px]">🐘</span>
               </div>
               <div class="flex-1 min-w-0">
                 <div class="flex items-baseline gap-2">
                   <span class="text-[13px] font-bold text-white">Tembo</span>
-                  <span class="inline-flex items-center text-[10px] bg-accent/15 text-accent-light px-1 rounded font-medium">APP</span>
-                  <span class="text-[11px] text-white/30">2:34 PM</span>
+                  <span class="inline-flex items-center text-[10px] bg-white/10 text-white/60 px-1 rounded font-medium">APP</span>
+                  <span class="text-[11px] text-white/30">2:35 PM</span>
                 </div>
                 <p class="text-[13px] text-white/80 mt-0.5">On it — picking this up now.</p>
 
                 <!-- Progress attachment -->
-                <div class="mt-2 border-l-[3px] border-accent pl-3 py-1">
-                  <p class="text-[12px] font-semibold text-white mb-1.5">Task: Fix null ref in stripe webhook handler</p>
+                <div class="mt-2 border-l-[3px] border-white/20 pl-3 py-1">
+                  <p class="text-[12px] font-semibold text-white mb-1.5">Task: Add rate limiting to /users endpoint</p>
                   <div class="space-y-1">
-                    <p class="text-[12px] text-white/50"><span class="text-accent-light">✓</span> Cloned <span class="font-mono text-white/60">{prospect.company.toLowerCase().replace(/\s+/g, '-')}/{repo}</span></p>
-                    <p class="text-[12px] text-white/50"><span class="text-accent-light">✓</span> Found root cause — <span class="text-white/60">missing null check on <code class="bg-white/10 px-0.5 rounded">event.data.object.customer</code></span></p>
-                    <p class="text-[12px] text-white/50"><span class="text-accent-light">✓</span> Fixed 4 unsafe accesses with optional chaining</p>
-                    <p class="text-[12px] text-white/50"><span class="text-accent-light">✓</span> Added 3 test cases for missing customer scenarios</p>
-                    <p class="text-[12px] text-white/50"><span class="text-accent-light">✓</span> All CI checks passing</p>
+                    <p class="text-[12px] text-white/50"><span class="text-white/60">✓</span> Cloned <span class="font-mono text-white/60">{org}/{repo}</span></p>
+                    <p class="text-[12px] text-white/50"><span class="text-white/60">✓</span> Added Redis-backed rate limiter middleware</p>
+                    <p class="text-[12px] text-white/50"><span class="text-white/60">✓</span> Configured 100 req/min per API key</p>
+                    <p class="text-[12px] text-white/50"><span class="text-white/60">✓</span> Added tests for limit enforcement and header responses</p>
+                    <p class="text-[12px] text-white/50"><span class="text-white/60">✓</span> All CI checks passing</p>
                   </div>
                 </div>
 
                 <!-- PR link -->
                 <div class="mt-2 inline-flex items-center gap-2 bg-white/[0.06] rounded-lg px-3 py-2 border border-white/[0.06]">
-                  <svg class="w-4 h-4 text-green-400 flex-shrink-0" viewBox="0 0 16 16" fill="currentColor">
+                  <svg class="w-4 h-4 text-white/50 flex-shrink-0" viewBox="0 0 16 16" fill="currentColor">
                     <path fill-rule="evenodd" d="M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z" />
                   </svg>
                   <div>
-                    <p class="text-[12px] text-accent-light font-medium">PR #247 opened</p>
-                    <p class="text-[11px] text-white/40">fix: add null safety to stripe webhook handler</p>
+                    <p class="text-[12px] text-white font-medium">{org}/{repo} #251 — Add rate limiting to /users endpoint</p>
+                    <p class="text-[11px] text-white/40">feat: add Redis-backed rate limiter · 4 files changed</p>
                   </div>
                 </div>
 
                 <!-- Thread -->
-                <div class="mt-2 flex items-center gap-1.5 text-[11px] text-accent-light cursor-pointer">
+                <div class="mt-2 flex items-center gap-1.5 text-[11px] text-white/50 cursor-pointer">
                   <div class="flex -space-x-1">
-                    <div class="w-4 h-4 rounded bg-gradient-to-br from-orange-400 to-pink-500 border border-[#212121]"></div>
-                    <div class="w-4 h-4 rounded bg-accent border border-[#212121] flex items-center justify-center text-[7px]">🐘</div>
+                    <div class="w-4 h-4 rounded bg-white/20 border border-[#212121]"></div>
+                    <div class="w-4 h-4 rounded bg-white/20 border border-[#212121] flex items-center justify-center text-[7px]">🐘</div>
                   </div>
                   <span>2 replies</span>
                   <span class="text-white/30">Last reply 4 min ago</span>
