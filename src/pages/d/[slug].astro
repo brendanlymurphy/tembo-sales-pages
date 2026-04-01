@@ -45,14 +45,148 @@ const p = prospect;
   prospect={p}
 >
   <main class="relative">
-    <Hero prospect={p} />
-    <CalendarTease prospect={p} />
-    {p.sections.how && <SectionHow prospect={p} />}
-    {p.sections.codebase && <SectionCodebase prospect={p} />}
-    {p.sections.multiRepo && <SectionMultiRepo prospect={p} />}
-    {p.sections.automations && <SectionAutomations prospect={p} />}
-    {p.sections.feedback && <SectionFeedback prospect={p} />}
-    {p.sections.proof && <SectionProof prospect={p} />}
+    <!-- Sticky scroll track: tall container that drives scene transitions -->
+    <div class="scroll-track">
+      <div class="scroll-viewport">
+        <div class="scene">
+          <Hero prospect={p} />
+        </div>
+        <div class="scene">
+          <CalendarTease prospect={p} />
+        </div>
+        {p.sections.how && (
+          <div class="scene">
+            <SectionHow prospect={p} />
+          </div>
+        )}
+        {p.sections.codebase && (
+          <div class="scene">
+            <SectionCodebase prospect={p} />
+          </div>
+        )}
+        {p.sections.multiRepo && (
+          <div class="scene">
+            <SectionMultiRepo prospect={p} />
+          </div>
+        )}
+        {p.sections.automations && (
+          <div class="scene">
+            <SectionAutomations prospect={p} />
+          </div>
+        )}
+        {p.sections.feedback && (
+          <div class="scene">
+            <SectionFeedback prospect={p} />
+          </div>
+        )}
+        {p.sections.proof && (
+          <div class="scene">
+            <SectionProof prospect={p} />
+          </div>
+        )}
+      </div>
+    </div>
+    <!-- CTA lives outside the scroll track — appears after all scenes -->
     <CTA prospect={p} />
   </main>
+
+  <script>
+    (function () {
+      // Bail out for reduced motion — CSS handles the fallback layout
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const track = document.querySelector('.scroll-track') as HTMLElement;
+      const scenes = [...document.querySelectorAll('.scene')] as HTMLElement[];
+      const count = scenes.length;
+      if (!track || count === 0) return;
+
+      const VH_PER_SCENE = 150; // scroll room per scene
+      track.style.height = `${count * VH_PER_SCENE}vh`;
+
+      const indicator = document.querySelector('[data-scroll-indicator]') as HTMLElement | null;
+      const activated = new Set<number>();
+
+      function update() {
+        const rect = track.getBoundingClientRect();
+        const scrolled = -rect.top;
+        const maxScroll = track.offsetHeight - window.innerHeight;
+        const progress = Math.max(0, Math.min(1, scrolled / maxScroll));
+
+        // Fade scroll indicator out quickly
+        if (indicator) {
+          indicator.style.opacity = String(Math.max(0, 1 - progress * count * 0.5));
+        }
+
+        scenes.forEach((scene, i) => {
+          const sceneSize = 1 / count;
+          const sceneStart = i * sceneSize;
+          const local = (progress - sceneStart) / sceneSize;
+
+          let opacity = 0;
+          let y = 30;
+
+          if (local < 0) {
+            // Not yet reached
+            opacity = 0;
+            y = 30;
+          } else if (local <= 0.15) {
+            // Fade in (first scene starts fully visible)
+            if (i === 0) {
+              opacity = 1;
+              y = 0;
+            } else {
+              const t = local / 0.15;
+              opacity = t;
+              y = 30 * (1 - t);
+            }
+          } else if (local <= 0.85 || i === count - 1) {
+            // Hold (last scene never fades out)
+            opacity = 1;
+            y = 0;
+          } else if (local <= 1) {
+            // Fade out
+            const t = (local - 0.85) / 0.15;
+            opacity = 1 - t;
+            y = -20 * t;
+          } else {
+            // Past this scene
+            opacity = 0;
+            y = -20;
+          }
+
+          scene.style.opacity = String(opacity);
+          scene.style.transform = `translateY(${y}px)`;
+          scene.classList.toggle('is-active', opacity > 0.1);
+
+          // Trigger staggered fade-in for child elements
+          if (opacity > 0.5 && !activated.has(i)) {
+            activated.add(i);
+            scene.querySelectorAll('.fade-in-section').forEach((el, j) => {
+              setTimeout(() => el.classList.add('is-visible'), j * 150);
+            });
+          } else if (opacity <= 0.1 && activated.has(i)) {
+            activated.delete(i);
+            scene.querySelectorAll('.fade-in-section').forEach((el) => {
+              el.classList.remove('is-visible');
+            });
+          }
+        });
+      }
+
+      // Throttle with rAF
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(() => {
+            update();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+
+      // Initial state
+      update();
+    })();
+  </script>
 </SalesPageLayout>

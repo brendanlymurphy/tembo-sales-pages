@@ -5,6 +5,8 @@
 </div>
 
 <script>
+  // Only observe fade-in sections that are NOT inside the scroll track.
+  // Scroll-track children are animated by the sticky scroll controller.
   const sections = document.querySelectorAll('.fade-in-section');
   const observer = new IntersectionObserver(
     (entries) => {
@@ -17,5 +19,9 @@
     },
     { threshold: 0.15, rootMargin: '0px 0px -50px 0px' }
   );
-  sections.forEach((section) => observer.observe(section));
+  sections.forEach((section) => {
+    if (!section.closest('.scroll-track')) {
+      observer.observe(section);
+    }
+  });
 </script>

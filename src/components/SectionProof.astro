@@ -1,6 +1,7 @@
 ---
 import type { ProspectConfig } from '../content/prospects/_schema';
 import FadeInSection from './FadeInSection.astro';
+import MockupFrame from './MockupFrame.astro';
 
 interface Props {
   prospect: ProspectConfig;
@@ -11,16 +12,175 @@ const { prospect } = Astro.props;
 
 <section class="sales-section">
   <FadeInSection>
-    <p class="text-sm font-medium text-emerald-400 uppercase tracking-widest mb-4">
-      <!-- TODO: Step number -->
-    </p>
+    <p class="text-sm font-medium text-accent-light uppercase tracking-widest mb-4">Step 6</p>
     <h2 class="section-headline">
-      <!-- TODO: SectionProof headline -->
-      SectionProof — Coming Soon
+      Teams are already<br /><span class="gradient-text">shipping with Tembo.</span>
     </h2>
     <p class="section-body mb-12">
-      <!-- TODO: SectionProof body copy personalized with {prospect.company} -->
-      This section is a placeholder. We'll build it out next.
+      Engineering teams use Tembo to reclaim thousands of hours
+      without sacrificing quality. Here's what a typical week looks like.
     </p>
+  </FadeInSection>
+
+  <FadeInSection>
+    <MockupFrame title={`Tembo — ${prospect.company} Dashboard`}>
+      <div class="min-h-[340px]">
+        <!-- Dashboard header -->
+        <div class="flex items-center justify-between px-5 pt-4 pb-3 border-b border-white/[0.06]">
+          <div class="flex items-center gap-3">
+            <h3 class="text-[14px] font-medium text-white">Weekly Report</h3>
+            <span class="text-[11px] text-white/30">Mar 24 – Mar 30, 2026</span>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] text-white/40">
+            <span class="px-2 py-1 rounded bg-white/[0.06] text-white/60">This week</span>
+            <span class="px-2 py-1 rounded hover:bg-white/[0.06]">Last week</span>
+            <span class="px-2 py-1 rounded hover:bg-white/[0.06]">30 days</span>
+          </div>
+        </div>
+
+        <div class="px-5 py-4">
+          <!-- Stats grid -->
+          <div class="grid grid-cols-4 gap-2.5 mb-5">
+            <div class="p-3 rounded-lg bg-white/[0.03] border border-white/[0.06]">
+              <div class="flex items-center gap-1.5 mb-1">
+                <svg class="w-3.5 h-3.5 text-green-400" viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M1.5 3.25a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zm5.677-.177L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5z" />
+                </svg>
+                <span class="text-[10px] text-white/40">PRs merged</span>
+              </div>
+              <p class="text-xl font-semibold text-white">47</p>
+              <p class="text-[10px] text-green-400 mt-0.5">↑ 18% vs last week</p>
+            </div>
+            <div class="p-3 rounded-lg bg-white/[0.03] border border-white/[0.06]">
+              <div class="flex items-center gap-1.5 mb-1">
+                <svg class="w-3.5 h-3.5 text-red-400" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2L1.5 20h21L12 2zm0 3.462L18.93 18.5H5.076L12 5.462zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/>
+                </svg>
+                <span class="text-[10px] text-white/40">Bugs auto-fixed</span>
+              </div>
+              <p class="text-xl font-semibold text-white">23</p>
+              <p class="text-[10px] text-green-400 mt-0.5">↑ 8% vs last week</p>
+            </div>
+            <div class="p-3 rounded-lg bg-white/[0.03] border border-white/[0.06]">
+              <div class="flex items-center gap-1.5 mb-1">
+                <svg class="w-3.5 h-3.5 text-accent-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-[10px] text-white/40">Hours saved</span>
+              </div>
+              <p class="text-xl font-semibold text-white">156</p>
+              <p class="text-[10px] text-white/30 mt-0.5">~$23k eng cost saved</p>
+            </div>
+            <div class="p-3 rounded-lg bg-white/[0.03] border border-white/[0.06]">
+              <div class="flex items-center gap-1.5 mb-1">
+                <svg class="w-3.5 h-3.5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                <span class="text-[10px] text-white/40">Incidents</span>
+              </div>
+              <p class="text-xl font-semibold text-white">0</p>
+              <p class="text-[10px] text-white/30 mt-0.5">From generated code</p>
+            </div>
+          </div>
+
+          <!-- Activity chart (CSS-only bar chart) -->
+          <div class="mb-5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] text-white/40 font-medium">Tasks completed per day</span>
+              <div class="flex items-center gap-3 text-[10px]">
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-accent/60"></span> <span class="text-white/30">PRs</span></span>
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-green-400/60"></span> <span class="text-white/30">Bug fixes</span></span>
+                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-purple-400/60"></span> <span class="text-white/30">Reviews</span></span>
+              </div>
+            </div>
+            <div class="flex items-end gap-1.5 h-16">
+              {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, i) => {
+                const heights = [
+                  [28, 12, 16],
+                  [36, 8, 20],
+                  [32, 16, 12],
+                  [40, 12, 24],
+                  [24, 20, 16],
+                  [8, 4, 0],
+                  [12, 8, 4],
+                ];
+                const [pr, bug, review] = heights[i];
+                return (
+                  <div class="flex-1 flex flex-col items-center gap-0.5">
+                    <div class="w-full flex flex-col gap-[1px]">
+                      <div class="w-full rounded-t-sm bg-purple-400/60" style={`height: ${review}%`}></div>
+                      <div class="w-full bg-green-400/60" style={`height: ${bug}%`}></div>
+                      <div class="w-full rounded-b-sm bg-accent/60" style={`height: ${pr}%`}></div>
+                    </div>
+                    <span class="text-[9px] text-white/25 mt-1">{day}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <!-- Recent activity feed -->
+          <div class="border-t border-white/[0.06] pt-3">
+            <p class="text-[11px] text-white/40 font-medium uppercase tracking-wider mb-2.5">Latest activity</p>
+            <div class="space-y-2">
+              <div class="flex items-start gap-2.5 text-[11px]">
+                <div class="w-5 h-5 rounded bg-green-500/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-2.5 h-2.5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <span class="text-white/60">Auto-fixed <span class="text-white font-medium font-mono">TypeError</span> in payment webhook</span>
+                  <span class="text-white/25 ml-1">· PR #251 merged</span>
+                </div>
+                <span class="text-white/25 flex-shrink-0">2h ago</span>
+              </div>
+              <div class="flex items-start gap-2.5 text-[11px]">
+                <div class="w-5 h-5 rounded bg-accent/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-2.5 h-2.5 text-accent-light" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <span class="text-white/60">Reviewed 3 PRs — approved 2, left comments on 1</span>
+                </div>
+                <span class="text-white/25 flex-shrink-0">4h ago</span>
+              </div>
+              <div class="flex items-start gap-2.5 text-[11px]">
+                <div class="w-5 h-5 rounded bg-purple-500/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-2.5 h-2.5 text-purple-400" viewBox="0 0 16 16" fill="currentColor">
+                    <path d="M5.45 5.154A4.25 4.25 0 004.25 7.5h1.5a2.75 2.75 0 01.896-2.03l-1.196-.316zM8 12.5a4.25 4.25 0 01-3.75-2.25l-1.299.75A5.75 5.75 0 008 14v-1.5z" />
+                    <circle cx="8" cy="3" r="1.5" /><circle cx="5" cy="13" r="1.5" /><circle cx="11" cy="13" r="1.5" />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <span class="text-white/60">Shipped pagination across <span class="font-medium text-white/80">4 repos</span> from Linear ENG-394</span>
+                </div>
+                <span class="text-white/25 flex-shrink-0">6h ago</span>
+              </div>
+              <div class="flex items-start gap-2.5 text-[11px]">
+                <div class="w-5 h-5 rounded bg-green-500/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-2.5 h-2.5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <span class="text-white/60">Security scan complete — <span class="font-medium text-green-400">0 vulnerabilities</span> found</span>
+                </div>
+                <span class="text-white/25 flex-shrink-0">1d ago</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Customer logos -->
+          <div class="border-t border-white/[0.06] mt-4 pt-3">
+            <p class="text-[11px] text-white/25 text-center">
+              Running thousands of daily tasks for teams at <span class="text-white/40">Tilt</span>, <span class="text-white/40">Firework</span>, <span class="text-white/40">Conduit</span>, <span class="text-white/40">Kernel</span>, and more
+            </p>
+          </div>
+        </div>
+      </div>
+    </MockupFrame>
   </FadeInSection>
 </section>

@@ -1,26 +1,138 @@
 ---
 import type { ProspectConfig } from '../content/prospects/_schema';
 import FadeInSection from './FadeInSection.astro';
+import MockupFrame from './MockupFrame.astro';
 
 interface Props {
   prospect: ProspectConfig;
 }
 
 const { prospect } = Astro.props;
+const repos = prospect.repos || ['api', 'web-app', 'shared-lib'];
+const org = prospect.company.toLowerCase().replace(/\s+/g, '-');
+
+const prData = [
+  { repo: repos[0] || 'api', num: 247, title: 'Add cursor-based pagination to /users endpoint', branch: 'tembo/eng-394-user-pagination', additions: 127, deletions: 18, checks: 4, status: 'open' as const },
+  { repo: repos[1] || 'web-app', num: 189, title: 'Add UserList pagination with infinite scroll', branch: 'tembo/eng-394-user-pagination', additions: 203, deletions: 41, checks: 3, status: 'open' as const },
+  { repo: repos[2] || 'shared-lib', num: 64, title: 'Add PaginationParams type and cursor utilities', branch: 'tembo/eng-394-user-pagination', additions: 52, deletions: 0, checks: 2, status: 'merged' as const },
+];
 ---
 
 <section class="sales-section">
   <FadeInSection>
-    <p class="text-sm font-medium text-emerald-400 uppercase tracking-widest mb-4">
-      <!-- TODO: Step number -->
-    </p>
+    <p class="text-sm font-medium text-accent-light uppercase tracking-widest mb-4">Step 3</p>
     <h2 class="section-headline">
-      <!-- TODO: SectionMultiRepo headline -->
-      SectionMultiRepo — Coming Soon
+      One task. Multiple repos.<br /><span class="gradient-text">Coordinated PRs.</span>
     </h2>
     <p class="section-body mb-12">
-      <!-- TODO: SectionMultiRepo body copy personalized with {prospect.company} -->
-      This section is a placeholder. We'll build it out next.
+      Need a change that spans {prospect.company}'s API, frontend, and shared
+      libraries? Describe it once — Tembo plans the changes across repos and
+      opens linked PRs that stay in sync.
     </p>
+  </FadeInSection>
+
+  <FadeInSection>
+    <MockupFrame title="GitHub">
+      <div class="min-h-[320px]">
+        <!-- PR page header -->
+        <div class="px-5 pt-4 pb-3 border-b border-white/[0.06]">
+          <div class="flex items-start gap-2">
+            <svg class="w-5 h-5 text-green-400 mt-0.5 flex-shrink-0" viewBox="0 0 16 16" fill="currentColor">
+              <path d="M1.5 3.25a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zm5.677-.177L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z" />
+            </svg>
+            <div>
+              <h3 class="text-[15px] font-semibold text-white leading-snug">
+                Add user pagination across all services
+                <span class="text-white/30 font-normal ml-1">#247</span>
+              </h3>
+              <div class="flex items-center gap-2 mt-1 text-[11px]">
+                <span class="px-2 py-0.5 rounded-full bg-green-500/15 text-green-400 border border-green-500/20">Open</span>
+                <span class="text-white/40">
+                  <span class="text-white/60 font-medium">tembo[bot]</span> wants to merge into <code class="bg-white/[0.06] px-1 rounded">main</code> from <code class="bg-white/[0.06] px-1 rounded">tembo/eng-394</code>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="flex items-center gap-4 mt-3 -mb-px text-[12px]">
+            <span class="text-white/60 pb-2 border-b-2 border-accent font-medium flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
+              Conversation
+            </span>
+            <span class="text-white/30 pb-2 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
+              Commits <span class="bg-white/10 px-1.5 rounded-full">6</span>
+            </span>
+            <span class="text-white/30 pb-2 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              Checks <span class="bg-white/10 px-1.5 rounded-full">9</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Linked repos section -->
+        <div class="px-5 py-4">
+          <div class="flex items-center gap-2 mb-3">
+            <svg class="w-3.5 h-3.5 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.172 13.828a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.102 1.101" />
+            </svg>
+            <span class="text-[12px] text-white/40">Coordinated changes across {prData.length} repositories</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-400 border border-purple-500/20">ENG-394</span>
+          </div>
+
+          <div class="space-y-2">
+            {prData.map((pr) => (
+              <div class="flex items-center gap-3 p-3 rounded-lg bg-white/[0.03] border border-white/[0.06]">
+                <!-- Status icon -->
+                <div class="flex-shrink-0">
+                  {pr.status === 'merged' ? (
+                    <svg class="w-4 h-4 text-purple-400" viewBox="0 0 16 16" fill="currentColor">
+                      <path d="M5.45 5.154A4.25 4.25 0 004.25 7.5h1.5a2.75 2.75 0 01.896-2.03l-1.196-.316zM8 12.5a4.25 4.25 0 01-3.75-2.25l-1.299.75A5.75 5.75 0 008 14v-1.5zm3.75-5A4.25 4.25 0 008 5V3.5a5.75 5.75 0 015.049 3l-1.299.75A4.25 4.25 0 008 5z" />
+                      <circle cx="8" cy="3" r="1.5" /><circle cx="5" cy="13" r="1.5" /><circle cx="11" cy="13" r="1.5" />
+                    </svg>
+                  ) : (
+                    <svg class="w-4 h-4 text-green-400" viewBox="0 0 16 16" fill="currentColor">
+                      <path d="M1.5 3.25a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zm5.677-.177L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5z" />
+                    </svg>
+                  )}
+                </div>
+
+                <!-- PR info -->
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[12px] font-mono text-white/40">{org}/{pr.repo}</span>
+                    <span class="text-[12px] text-white font-medium">#{pr.num}</span>
+                  </div>
+                  <p class="text-[12px] text-white/60 mt-0.5 truncate">{pr.title}</p>
+                </div>
+
+                <!-- Checks + diff -->
+                <div class="flex items-center gap-3 flex-shrink-0">
+                  <div class="flex items-center gap-1 text-[11px] text-green-400">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    {pr.checks}/{pr.checks}
+                  </div>
+                  <div class="text-[11px] font-mono">
+                    <span class="text-green-400">+{pr.additions}</span>
+                    <span class="text-white/20 mx-0.5">/</span>
+                    <span class="text-red-400">-{pr.deletions}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <!-- Bot attribution -->
+          <div class="flex items-center gap-2 mt-3 pt-3 border-t border-white/[0.06] text-[11px] text-white/30">
+            <div class="w-4 h-4 rounded bg-accent flex items-center justify-center text-[7px]">🐘</div>
+            <span>Opened by <span class="text-white/50">tembo[bot]</span> · Linked to Linear ENG-394 · All checks passing</span>
+          </div>
+        </div>
+      </div>
+    </MockupFrame>
   </FadeInSection>
 </section>

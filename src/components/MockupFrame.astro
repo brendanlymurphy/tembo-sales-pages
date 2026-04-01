@@ -8,18 +8,18 @@ const { title = '', variant = 'app' } = Astro.props;
 <div class="mockup-frame">
   <div class="mockup-frame-bar">
     <div class="flex gap-1.5">
-      <div class="mockup-frame-dot bg-zinc-600"></div>
-      <div class="mockup-frame-dot bg-zinc-600"></div>
-      <div class="mockup-frame-dot bg-zinc-600"></div>
+      <div class="mockup-frame-dot bg-white/15"></div>
+      <div class="mockup-frame-dot bg-white/15"></div>
+      <div class="mockup-frame-dot bg-white/15"></div>
     </div>
-    {title && <span class="text-xs text-zinc-500 ml-3 truncate">{title}</span>}
+    {title && <span class="text-xs text-white/40 ml-3 truncate">{title}</span>}
     {variant === 'browser' && (
       <div class="flex-1 mx-4">
-        <div class="bg-zinc-800 rounded-md px-3 py-1 text-xs text-zinc-500 max-w-sm mx-auto truncate">{title}</div>
+        <div class="bg-white/10 rounded-md px-3 py-1 text-xs text-white/40 max-w-sm mx-auto truncate">{title}</div>
       </div>
     )}
   </div>
-  <div class="bg-zinc-900">
+  <div class="bg-tembo-surface">
     <slot />
   </div>
 </div>
