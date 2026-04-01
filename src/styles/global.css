@@ -48,19 +48,17 @@
     transform: translateY(0);
   }
   .gradient-text {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(to right, #007a7f, #009098);
+    color: rgba(0, 0, 0, 0.75);
   }
   .cta-button {
     @apply inline-flex items-center gap-2 px-8 py-4 text-lg font-semibold
-           rounded-2xl transition-all duration-200;
-    background-color: #00d9e0;
-    color: #111111;
-    box-shadow: 0 10px 15px -3px rgba(0, 217, 224, 0.25);
+           text-white rounded-2xl transition-all duration-200;
+    background-color: #111111;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
   }
   .cta-button:hover {
-    background-color: #33e8ef;
-    box-shadow: 0 10px 15px -3px rgba(51, 232, 239, 0.4);
+    background-color: #333333;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
   }
 
   /* Sticky scroll system */
