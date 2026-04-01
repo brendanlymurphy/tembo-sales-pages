@@ -10,10 +10,10 @@
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #141414;
+    background: #fafafa;
   }
   ::-webkit-scrollbar-thumb {
-    background: #474747;
+    background: #c0c0c0;
     border-radius: 3px;
   }
 }
@@ -23,13 +23,13 @@
     @apply mx-auto max-w-3xl px-6 py-24 md:py-32;
   }
   .section-headline {
-    @apply text-3xl md:text-4xl font-medium tracking-tight text-white mb-6;
+    @apply text-3xl md:text-4xl font-medium tracking-tight text-black/[0.92] mb-6;
   }
   .section-body {
-    @apply text-lg md:text-xl text-white/60 leading-relaxed;
+    @apply text-lg md:text-xl text-black/60 leading-relaxed;
   }
   .mockup-frame {
-    @apply rounded-2xl border border-white/[0.06] overflow-hidden shadow-2xl shadow-black/50;
+    @apply rounded-2xl border border-black/[0.08] overflow-hidden shadow-2xl shadow-black/10;
     background-color: #212121;
   }
   .mockup-frame-bar {
@@ -48,19 +48,19 @@
     transform: translateY(0);
   }
   .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r;
-    --tw-gradient-from: #299bff;
-    --tw-gradient-to: #00d9e0;
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(to right, #007a7f, #009098);
   }
   .cta-button {
     @apply inline-flex items-center gap-2 px-8 py-4 text-lg font-semibold
-           text-white rounded-2xl transition-all duration-200;
-    background-color: #0083f5;
-    box-shadow: 0 10px 15px -3px rgba(0, 131, 245, 0.25);
+           rounded-2xl transition-all duration-200;
+    background-color: #00d9e0;
+    color: #111111;
+    box-shadow: 0 10px 15px -3px rgba(0, 217, 224, 0.25);
   }
   .cta-button:hover {
-    background-color: #299bff;
-    box-shadow: 0 10px 15px -3px rgba(41, 155, 255, 0.4);
+    background-color: #33e8ef;
+    box-shadow: 0 10px 15px -3px rgba(51, 232, 239, 0.4);
   }
 
   /* Sticky scroll system */
