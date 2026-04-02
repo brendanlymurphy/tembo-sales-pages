@@ -5,6 +5,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
   }
   ::-webkit-scrollbar {
     width: 6px;
@@ -68,6 +69,9 @@
     background-color: #333333;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
   }
+  [data-cta] {
+    scroll-snap-align: start;
+  }
 
   /* Sticky scroll system */
   .scroll-track {
@@ -78,6 +82,13 @@
     top: 0;
     height: 100vh;
     overflow: hidden;
+    margin-bottom: -100vh; /* collapse flow height so snap targets start at offset 0 */
+    z-index: 1;
+  }
+  .snap-target {
+    height: 150vh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
   }
   .scene {
     position: absolute;
@@ -134,14 +145,21 @@
     }
   }
 
-  /* Reduced motion: disable sticky scroll, show all content stacked */
+  /* Reduced motion: disable sticky scroll and snap, show all content stacked */
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-snap-type: none;
+    }
     .scroll-track {
       height: auto !important;
     }
     .scroll-viewport {
       position: relative;
       height: auto;
+      margin-bottom: 0;
+    }
+    .snap-target {
+      display: none;
     }
     .scene {
       position: relative;
