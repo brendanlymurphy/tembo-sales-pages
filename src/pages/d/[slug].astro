@@ -9,24 +9,14 @@ import SectionAutomations from '../../components/SectionAutomations.astro';
 import SectionFeedback from '../../components/SectionFeedback.astro';
 import SectionProof from '../../components/SectionProof.astro';
 import CTA from '../../components/CTA.astro';
-import { validateProspect } from '../../content/prospects/_schema';
 import type { ProspectConfig } from '../../content/prospects/_schema';
 
 export async function getStaticPaths() {
-  const modules = import.meta.glob<Record<string, unknown>>(
-    '../../content/prospects/*.json',
-    { eager: true, import: 'default' }
-  );
-
-  return Object.entries(modules)
-    .filter(([filePath]) => !filePath.includes('/_'))
-    .map(([_, data]) => {
-      const prospect = validateProspect(data);
-      return {
-        params: { slug: prospect.slug },
-        props: { prospect },
-      };
-    });
+  const files = import.meta.glob('../../content/prospects/*.json', { eager: true });
+  return Object.values(files).map((mod: any) => ({
+    params: { slug: mod.default.slug },
+    props: { prospect: mod.default },
+  }));
 }
 
 interface Props {
