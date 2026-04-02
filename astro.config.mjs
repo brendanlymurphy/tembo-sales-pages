@@ -5,6 +5,7 @@ export default defineConfig({
   integrations: [tailwind()],
   output: 'static',
   site: 'https://sales.tembo.io',
+  trailingSlash: 'always',
   build: {
     format: 'directory',
   },
