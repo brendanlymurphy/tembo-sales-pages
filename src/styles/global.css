@@ -29,17 +29,15 @@
     @apply text-lg md:text-xl text-black/60 leading-relaxed;
   }
   .mockup-frame {
-    @apply rounded-2xl border border-black/[0.08] overflow-hidden shadow-2xl shadow-black/10;
+    @apply rounded-2xl border border-black/[0.08] shadow-2xl shadow-black/10;
     background-color: #212121;
-    display: flex;
-    flex-direction: column;
-    max-height: 65vh;
+    margin-bottom: 2rem;
   }
   .mockup-frame-body {
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    overflow-x: hidden;
+    overflow: hidden;
+  }
+  .mockup-scale-inner {
+    transform-origin: top left;
   }
   .mockup-frame-bar {
     @apply flex items-center gap-2 px-4 py-3 bg-white/[0.04] border-b border-white/[0.06];
@@ -119,16 +117,6 @@
     }
   }
 
-  /* Mockup frames within scenes: fill remaining space, scale to fit */
-  .scene .mockup-frame {
-    flex: 1 1 0;
-    min-height: 0;
-    max-height: 70vh;
-  }
-  .scene .mockup-frame > .mockup-frame-body {
-    zoom: 0.8;
-  }
-
   /* On short viewports, compress scene content further */
   @media (max-height: 700px) {
     .scene .sales-section {
@@ -142,9 +130,6 @@
     .scene .section-body {
       font-size: 0.95rem;
       margin-bottom: 0.75rem;
-    }
-    .scene .mockup-frame {
-      max-height: 60vh;
     }
   }
 
