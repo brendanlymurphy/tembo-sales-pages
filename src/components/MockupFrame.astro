@@ -5,7 +5,7 @@ interface Props {
 }
 const { title = '', variant = 'app' } = Astro.props;
 ---
-<div class="mockup-frame" style="max-height: 70vh; overflow: hidden;">
+<div class="mockup-frame" style="max-height: 65vh; overflow: hidden;">
   <div class="mockup-frame-bar">
     <div class="flex gap-1.5">
       <div class="mockup-frame-dot bg-white/15"></div>
@@ -20,7 +20,7 @@ const { title = '', variant = 'app' } = Astro.props;
     )}
   </div>
   <div class="mockup-scale-wrapper bg-tembo-surface text-white" style="overflow: hidden;">
-    <div class="mockup-scale-inner" style="transform-origin: top left;">
+    <div class="mockup-scale-inner" style="transform: scale(var(--mockup-scale, 1)); transform-origin: top left;">
       <slot />
     </div>
   </div>
@@ -35,30 +35,30 @@ const { title = '', variant = 'app' } = Astro.props;
       if (!inner) return;
 
       const applyScale = () => {
-        // Reset scale to measure natural width
-        inner.style.transform = 'scale(1)';
+        // Reset to natural size to measure
+        inner.style.setProperty('--mockup-scale', '1');
         inner.style.width = '';
+        (wrapper as HTMLElement).style.height = '';
 
         const wrapperWidth = (wrapper as HTMLElement).clientWidth;
         const contentWidth = inner.scrollWidth;
 
-        if (contentWidth > wrapperWidth && contentWidth > 0) {
-          const scale = wrapperWidth / contentWidth;
-          inner.style.transform = `scale(${scale})`;
+        if (contentWidth > 0 && contentWidth > wrapperWidth) {
+          const rawScale = wrapperWidth / contentWidth;
+          const scale = Math.min(1, Math.max(0.3, rawScale));
+          inner.style.setProperty('--mockup-scale', String(scale));
           inner.style.width = `${100 / scale}%`;
           (wrapper as HTMLElement).style.height = `${inner.scrollHeight * scale}px`;
         } else {
-          inner.style.transform = 'scale(1)';
+          inner.style.setProperty('--mockup-scale', '1');
           inner.style.width = '';
           (wrapper as HTMLElement).style.height = '';
         }
       };
 
-      const ro = new ResizeObserver(() => applyScale());
-      ro.observe(wrapper);
-
-      // Initial apply
       applyScale();
+
+      window.addEventListener('resize', applyScale);
     });
   }
 
