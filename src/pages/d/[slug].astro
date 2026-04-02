@@ -25,6 +25,13 @@ interface Props {
 
 const { prospect } = Astro.props;
 const p = prospect;
+const sceneCount = 2
+  + (p.sections.how ? 1 : 0)
+  + (p.sections.codebase ? 1 : 0)
+  + (p.sections.multiRepo ? 1 : 0)
+  + (p.sections.automations ? 1 : 0)
+  + (p.sections.feedback ? 1 : 0)
+  + (p.sections.proof ? 1 : 0);
 ---
 
 <SalesPageLayout
@@ -73,6 +80,10 @@ const p = prospect;
           </div>
         )}
       </div>
+      {/* Snap targets: in normal flow, creating scroll height and snap points */}
+      {Array.from({ length: sceneCount }).map(() => (
+        <div class="snap-target" aria-hidden="true"></div>
+      ))}
     </div>
     <!-- CTA lives outside the scroll track — appears after all scenes -->
     <CTA prospect={p} />
@@ -88,17 +99,14 @@ const p = prospect;
       const count = scenes.length;
       if (!track || count === 0) return;
 
-      const VH_PER_SCENE = 150; // scroll room per scene
-      track.style.height = `${count * VH_PER_SCENE}vh`;
-
       const indicator = document.querySelector('[data-scroll-indicator]') as HTMLElement | null;
       const activated = new Set<number>();
 
       function update() {
         const rect = track.getBoundingClientRect();
         const scrolled = -rect.top;
-        const maxScroll = track.offsetHeight - window.innerHeight;
-        const progress = Math.max(0, Math.min(1, scrolled / maxScroll));
+        const trackHeight = track.offsetHeight;
+        const progress = Math.max(0, Math.min(1, scrolled / trackHeight));
 
         // Fade scroll indicator out quickly
         if (indicator) {
@@ -113,22 +121,17 @@ const p = prospect;
           let opacity = 0;
           let y = 30;
 
-          if (local < 0) {
+          if (local < -0.15) {
             // Not yet reached
             opacity = 0;
             y = 30;
-          } else if (local <= 0.15) {
-            // Fade in (first scene starts fully visible)
-            if (i === 0) {
-              opacity = 1;
-              y = 0;
-            } else {
-              const t = local / 0.15;
-              opacity = t;
-              y = 30 * (1 - t);
-            }
+          } else if (local < 0) {
+            // Fade in (crossfade from previous scene)
+            const t = (local + 0.15) / 0.15;
+            opacity = t;
+            y = 30 * (1 - t);
           } else if (local <= 0.85 || i === count - 1) {
-            // Hold (last scene never fades out)
+            // Hold — scene is fully visible at snap point (local ≈ 0)
             opacity = 1;
             y = 0;
           } else if (local <= 1) {
