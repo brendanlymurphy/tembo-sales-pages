@@ -28,34 +28,31 @@ src/
 │   ├── FadeInSection.astro       # Wrapper: fades children in when scrolled into view
 │   ├── MockupFrame.astro         # Reusable dark browser/app chrome (3-dot title bar)
 │   ├── CalendarTease.astro       # Stats grid: PRs opened, issues closed, hours reclaimed
-│   ├── SectionHow.astro          # "Tag @tembo → get a PR" with Slack mockup (DONE)
-│   ├── SectionCodebase.astro     # "Inside your codebase" — dashboard mockup (PLACEHOLDER)
-│   ├── SectionMultiRepo.astro    # "One task, multiple repos" — multi-PR mockup (PLACEHOLDER)
-│   ├── SectionAutomations.astro  # "Automations" — Sentry auto-fix, scheduled tasks (PLACEHOLDER)
-│   ├── SectionFeedback.astro     # "Feedback loop" — PR review iteration (PLACEHOLDER)
-│   ├── SectionProof.astro        # Social proof — stats, customer logos (PLACEHOLDER)
+│   ├── SectionHow.astro          # "Tag @tembo → get a PR" with Slack mockup
+│   ├── SectionCodebase.astro     # "Deep context" — Tembo dashboard mockup
+│   ├── SectionMultiRepo.astro    # "One task, multiple repos" — GitHub multi-PR mockup
+│   ├── SectionAutomations.astro  # "Bugs fix themselves" — Sentry auto-fix, scheduled tasks
+│   ├── SectionFeedback.astro     # "Iterate like a teammate" — PR review iteration
+│   ├── SectionProof.astro        # "Teams shipping with Tembo" — stats dashboard + customer logos
 │   └── CTA.astro                 # Final call-to-action: "Book a walkthrough"
 ├── styles/global.css             # Tailwind directives + custom component classes
 public/
-├── images/tembo-logo.svg         # Full Tembo wordmark
-├── images/tembo-icon.svg         # Small Tembo icon (for favicon, chat avatars)
-├── images/mockups/               # Shared mockup assets
-└── images/prospects/{slug}/      # Per-prospect custom screenshots
+└── images/tembo-logo.svg         # Full Tembo wordmark
 scripts/
 └── new-prospect.sh               # CLI helper to scaffold a new prospect config
 ```
 
 ## Design System
 
-### Brand Colors (from tembo.io)
+### Colors (b&w design direction)
 
-- Background: `#141414` (Tembo's `--surface-background`)
-- Surface/cards: `#212121` (Tembo's `--surface-raised`)
-- Primary accent: `#0083f5` / hover: `#299bff` (Tembo's blue)
-- Secondary accent: `#00d9e0` (teal)
-- Text hierarchy uses opacity on white: `text-white`, `text-white/80`, `text-white/60`, `text-white/40`
-- Borders: `border-white/[0.06]` (subtle), `border-white/10` (stronger)
-- Tailwind custom classes are defined in `global.css`: `bg-tembo-bg`, `bg-tembo-surface`, `text-accent`, `gradient-text`, etc.
+- Light sections: `#fafafa` background, `#111` text, opacity-based hierarchy (`text-black/[0.92]`, `text-black/60`, `text-black/40`)
+- Dark mockups: `#141414` background, `#212121` (`bg-tembo-surface`) for cards/chrome, white/opacity text
+- Text hierarchy uses opacity on both light (`text-black/XX`) and dark (`text-white/XX`) surfaces
+- Borders: `border-white/[0.06]` (subtle), `border-white/10` (stronger) in dark; `border-black/[0.08]` in light
+- CTA button: `#111111` background, white text
+- Mockup-internal colors (Slack, GitHub themes) use realistic inline styles for those UIs
+- Tailwind custom class: `bg-tembo-surface`. Other custom classes in `global.css`: `.sales-section`, `.section-headline`, `.mockup-frame`, `.gradient-text`, `.cta-button`
 
 ### Typography
 
@@ -113,29 +110,12 @@ Tembo is an **AI coding agent orchestration platform**. Key messaging:
 Product docs: https://docs.tembo.io
 Marketing site: https://tembo.io
 
-## What Still Needs to Be Built
+## Potential Improvements
 
-### Placeholder Sections (Priority)
-
-These 5 section components are stubs that say "Coming Soon." Each needs:
-1. A step number and compelling headline
-2. 2-3 sentences of body copy explaining the feature (personalized with prospect data)
-3. A realistic mockup built in HTML/CSS (not an image) inside a MockupFrame
-
-| Component | Feature | Mockup Idea |
-|-----------|---------|-------------|
-| `SectionCodebase.astro` | Tembo works inside your codebase | Tembo dashboard showing a task in progress — repo selected, agent working, progress indicators |
-| `SectionMultiRepo.astro` | One task, multiple repos | Split view or linked cards showing 3 PRs opened across different repos from a single task |
-| `SectionAutomations.astro` | Automations run while you sleep | Sentry error → Tembo auto-fix flow, or a schedule view showing recurring tasks |
-| `SectionFeedback.astro` | The feedback loop | GitHub PR view with @tembo comment, feedback, and updated commits |
-| `SectionProof.astro` | Social proof / results | Stats bar ("Running thousands of tasks daily"), or testimonial-style proof points |
-
-### Design Polish
-
-- Scroll behavior should match the Orbit reference (sticky parallax scenes, not just simple fade-ins)
-- Mobile responsiveness needs verification at 375px
+- Mobile responsiveness verification at 375px
 - Hover states and micro-interactions throughout
-- The CalendarTease section needs a more visual treatment (week view mockup, not just 3 numbers)
+- CalendarTease could use a more visual treatment (week view mockup, not just 3 numbers)
+- PostHog analytics integration (placeholder in `.env.example`)
 
 ## Commands
 
