@@ -5,7 +5,7 @@ interface Props {
 }
 const { title = '', variant = 'app' } = Astro.props;
 ---
-<div class="mockup-frame">
+<div class="mockup-frame" style="max-height: 70vh; overflow: hidden;">
   <div class="mockup-frame-bar">
     <div class="flex gap-1.5">
       <div class="mockup-frame-dot bg-white/15"></div>
@@ -19,7 +19,54 @@ const { title = '', variant = 'app' } = Astro.props;
       </div>
     )}
   </div>
-  <div class="bg-tembo-surface text-white">
-    <slot />
+  <div class="mockup-scale-wrapper bg-tembo-surface text-white" style="overflow: hidden;">
+    <div class="mockup-scale-inner" style="transform-origin: top left;">
+      <slot />
+    </div>
   </div>
 </div>
+
+<script>
+  function initMockupScaling() {
+    const wrappers = document.querySelectorAll('.mockup-scale-wrapper');
+
+    wrappers.forEach((wrapper) => {
+      const inner = wrapper.querySelector('.mockup-scale-inner') as HTMLElement;
+      if (!inner) return;
+
+      const applyScale = () => {
+        // Reset scale to measure natural width
+        inner.style.transform = 'scale(1)';
+        inner.style.width = '';
+
+        const wrapperWidth = (wrapper as HTMLElement).clientWidth;
+        const contentWidth = inner.scrollWidth;
+
+        if (contentWidth > wrapperWidth && contentWidth > 0) {
+          const scale = wrapperWidth / contentWidth;
+          inner.style.transform = `scale(${scale})`;
+          inner.style.width = `${100 / scale}%`;
+          (wrapper as HTMLElement).style.height = `${inner.scrollHeight * scale}px`;
+        } else {
+          inner.style.transform = 'scale(1)';
+          inner.style.width = '';
+          (wrapper as HTMLElement).style.height = '';
+        }
+      };
+
+      const ro = new ResizeObserver(() => applyScale());
+      ro.observe(wrapper);
+
+      // Initial apply
+      applyScale();
+    });
+  }
+
+  // Run on initial load and after Astro page transitions
+  document.addEventListener('astro:page-load', initMockupScaling);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMockupScaling);
+  } else {
+    initMockupScaling();
+  }
+</script>
