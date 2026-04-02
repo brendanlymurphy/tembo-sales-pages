@@ -25,7 +25,7 @@ interface Props {
 
 const { prospect } = Astro.props;
 const p = prospect;
-const sceneCount = 2
+const sceneCount = 3
   + (p.sections.how ? 1 : 0)
   + (p.sections.codebase ? 1 : 0)
   + (p.sections.multiRepo ? 1 : 0)
@@ -79,14 +79,15 @@ const sceneCount = 2
             <SectionProof prospect={p} />
           </div>
         )}
+        <div class="scene">
+          <CTA prospect={p} />
+        </div>
       </div>
       {/* Snap targets: in normal flow, creating scroll height and snap points */}
       {Array.from({ length: sceneCount }).map(() => (
         <div class="snap-target" aria-hidden="true"></div>
       ))}
     </div>
-    <!-- CTA lives outside the scroll track — appears after all scenes -->
-    <CTA prospect={p} />
   </main>
 
   <script>
@@ -130,8 +131,8 @@ const sceneCount = 2
             const t = (local + 0.15) / 0.15;
             opacity = t;
             y = 30 * (1 - t);
-          } else if (local <= 0.85) {
-            // Hold — scene is fully visible at snap point (local ≈ 0)
+          } else if (local <= 0.85 || i === count - 1) {
+            // Hold — last scene (CTA) never fades out; others hold until 85%
             opacity = 1;
             y = 0;
           } else if (local <= 1) {

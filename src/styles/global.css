@@ -69,10 +69,6 @@
     background-color: #333333;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
   }
-  [data-cta] {
-    scroll-snap-align: start;
-  }
-
   /* Sticky scroll system */
   .scroll-track {
     position: relative;
