@@ -28,11 +28,6 @@ export interface ProspectConfig {
   ctaType: 'calendly' | 'link' | 'email';
   ctaUrl: string;
   ctaLabel: string;
-  mockups?: {
-    calendar?: string;
-    dashboard?: string;
-    slack?: string;
-  };
   senderName: string;
   senderRole: string;
   createdAt: string;

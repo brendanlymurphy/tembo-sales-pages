@@ -36,11 +36,6 @@
   "ctaType": "calendly",
   "ctaUrl": "https://calendly.com/tembo/demo",
   "ctaLabel": "Book a 15-min walkthrough",
-  "mockups": {
-    "calendar": null,
-    "dashboard": null,
-    "slack": null
-  },
   "senderName": "Brendan",
   "senderRole": "Growth @ Tembo",
   "createdAt": "2026-03-31",

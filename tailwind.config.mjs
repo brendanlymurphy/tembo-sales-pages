@@ -5,7 +5,6 @@ export default {
     extend: {
       colors: {
         tembo: {
-          bg: '#141414',
           surface: '#212121',
         },
       },

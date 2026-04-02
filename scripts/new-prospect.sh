@@ -13,14 +13,11 @@ read -p "Calendly or CTA URL: " CTA_URL
 
 SLUG=$(echo "${FIRST_NAME}-${LAST_NAME}" | tr '[:upper:]' '[:lower:]' | tr ' ' '-')
 CONFIG_FILE="src/content/prospects/${SLUG}.json"
-ASSETS_DIR="public/images/prospects/${SLUG}"
 
 if [ -f "$CONFIG_FILE" ]; then
   echo "❌ Config already exists: $CONFIG_FILE"
   exit 1
 fi
-
-mkdir -p "$ASSETS_DIR"
 
 cat > "$CONFIG_FILE" << EOF
 {
@@ -42,7 +39,6 @@ cat > "$CONFIG_FILE" << EOF
   "ctaType": "calendly",
   "ctaUrl": "${CTA_URL}",
   "ctaLabel": "Book a 15-min walkthrough",
-  "mockups": { "calendar": null, "dashboard": null, "slack": null },
   "senderName": "Brendan",
   "senderRole": "Growth @ Tembo",
   "createdAt": "$(date +%Y-%m-%d)",
@@ -51,6 +47,5 @@ cat > "$CONFIG_FILE" << EOF
 EOF
 
 echo "✅ Created: $CONFIG_FILE"
-echo "📁 Created: $ASSETS_DIR"
 echo ""
 echo "Next: edit ${CONFIG_FILE}, then run 'npm run dev' → http://localhost:4321/d/${SLUG}"
