@@ -1,6 +1,4 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
 import SalesPageLayout from '../../layouts/SalesPageLayout.astro';
 import Hero from '../../components/Hero.astro';
 import CalendarTease from '../../components/CalendarTease.astro';
@@ -15,19 +13,20 @@ import { validateProspect } from '../../content/prospects/_schema';
 import type { ProspectConfig } from '../../content/prospects/_schema';
 
 export async function getStaticPaths() {
-  const prospectsDir = path.join(process.cwd(), 'src/content/prospects');
-  const files = fs.readdirSync(prospectsDir)
-    .filter((f: string) => f.endsWith('.json') && !f.startsWith('_'));
+  const modules = import.meta.glob<Record<string, unknown>>(
+    '../../content/prospects/*.json',
+    { eager: true, import: 'default' }
+  );
 
-  return files.map((f: string) => {
-    const raw = fs.readFileSync(path.join(prospectsDir, f), 'utf-8');
-    const data = JSON.parse(raw);
-    const prospect = validateProspect(data);
-    return {
-      params: { slug: prospect.slug },
-      props: { prospect },
-    };
-  });
+  return Object.entries(modules)
+    .filter(([filePath]) => !filePath.includes('/_'))
+    .map(([_, data]) => {
+      const prospect = validateProspect(data);
+      return {
+        params: { slug: prospect.slug },
+        props: { prospect },
+      };
+    });
 }
 
 interface Props {
