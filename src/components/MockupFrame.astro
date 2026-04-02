@@ -5,7 +5,7 @@ interface Props {
 }
 const { title = '', variant = 'app' } = Astro.props;
 ---
-<div class="mockup-frame" style="max-height: 70vh; overflow: hidden;">
+<div class="mockup-frame" style="max-height: 65vh; overflow: hidden;">
   <div class="mockup-frame-bar">
     <div class="flex gap-1.5">
       <div class="mockup-frame-dot bg-white/15"></div>
@@ -20,53 +20,55 @@ const { title = '', variant = 'app' } = Astro.props;
     )}
   </div>
   <div class="mockup-scale-wrapper bg-tembo-surface text-white" style="overflow: hidden;">
-    <div class="mockup-scale-inner" style="transform-origin: top left;">
+    <div class="mockup-scale-inner" style="transform: scale(var(--mockup-scale, 1)); transform-origin: top left;">
       <slot />
     </div>
   </div>
 </div>
 
 <script>
-  function initMockupScaling() {
-    const wrappers = document.querySelectorAll('.mockup-scale-wrapper');
+  function applyMockupScale(wrapper: Element) {
+    const inner = wrapper.querySelector('.mockup-scale-inner') as HTMLElement;
+    if (!inner) return;
 
-    wrappers.forEach((wrapper) => {
-      const inner = wrapper.querySelector('.mockup-scale-inner') as HTMLElement;
-      if (!inner) return;
+    // Temporarily reset to measure natural width
+    inner.style.setProperty('--mockup-scale', '1');
+    inner.style.width = '';
+    (wrapper as HTMLElement).style.height = '';
 
-      const applyScale = () => {
-        // Reset scale to measure natural width
-        inner.style.transform = 'scale(1)';
-        inner.style.width = '';
+    const containerWidth = (wrapper as HTMLElement).clientWidth;
+    const naturalWidth = inner.scrollWidth;
 
-        const wrapperWidth = (wrapper as HTMLElement).clientWidth;
-        const contentWidth = inner.scrollWidth;
+    if (naturalWidth > 0 && containerWidth > 0) {
+      const raw = containerWidth / naturalWidth;
+      const scale = Math.min(1, Math.max(0.3, raw));
+      inner.style.setProperty('--mockup-scale', String(scale));
 
-        if (contentWidth > wrapperWidth && contentWidth > 0) {
-          const scale = wrapperWidth / contentWidth;
-          inner.style.transform = `scale(${scale})`;
-          inner.style.width = `${100 / scale}%`;
-          (wrapper as HTMLElement).style.height = `${inner.scrollHeight * scale}px`;
-        } else {
-          inner.style.transform = 'scale(1)';
-          inner.style.width = '';
-          (wrapper as HTMLElement).style.height = '';
-        }
-      };
-
-      const ro = new ResizeObserver(() => applyScale());
-      ro.observe(wrapper);
-
-      // Initial apply
-      applyScale();
-    });
+      if (scale < 1) {
+        // Expand inner so content renders at full width, then scale down
+        inner.style.width = `${100 / scale}%`;
+        // Collapse wrapper height to match scaled content
+        (wrapper as HTMLElement).style.height = `${inner.scrollHeight * scale}px`;
+      }
+    }
   }
 
+  function initAllMockups() {
+    document.querySelectorAll('.mockup-scale-wrapper').forEach(applyMockupScale);
+  }
+
+  // Debounced resize handler
+  let resizeTimer: ReturnType<typeof setTimeout>;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(initAllMockups, 100);
+  });
+
   // Run on initial load and after Astro page transitions
-  document.addEventListener('astro:page-load', initMockupScaling);
+  document.addEventListener('astro:page-load', initAllMockups);
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initMockupScaling);
+    document.addEventListener('DOMContentLoaded', initAllMockups);
   } else {
-    initMockupScaling();
+    initAllMockups();
   }
 </script>
