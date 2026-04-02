@@ -35,26 +35,51 @@ const { title = '', variant = 'app' } = Astro.props;
       if (!inner) return;
 
       const applyScale = () => {
+        const bodyEl = body as HTMLElement;
+
         // Reset to natural size to measure
-        inner.style.zoom = '1';
+        inner.style.transform = '';
         inner.style.width = '';
+        bodyEl.style.height = '';
 
-        const bodyWidth = (body as HTMLElement).clientWidth;
-        const contentWidth = inner.scrollWidth;
+        const frame = bodyEl.closest('.mockup-frame') as HTMLElement;
+        const bar = frame?.querySelector('.mockup-frame-bar') as HTMLElement;
+        const barHeight = bar ? bar.offsetHeight : 0;
+        const bodyWidth = bodyEl.clientWidth;
+        const maxContentHeight = window.innerHeight * 0.55 - barHeight;
 
-        if (contentWidth > 0 && contentWidth > bodyWidth) {
-          const rawScale = bodyWidth / contentWidth;
-          const scale = Math.min(1, Math.max(0.3, rawScale));
-          inner.style.zoom = String(scale);
+        // Step 1: Width-based scale
+        const naturalWidth = inner.scrollWidth;
+        const widthScale = naturalWidth > bodyWidth ? bodyWidth / naturalWidth : 1;
+
+        // Step 2: Set width for width scale, then measure resulting height
+        if (widthScale < 1) {
+          inner.style.width = `${100 / widthScale}%`;
+        }
+        const heightAtWidth = inner.scrollHeight;
+        const heightScale =
+          maxContentHeight > 0 && heightAtWidth > maxContentHeight
+            ? maxContentHeight / heightAtWidth
+            : 1;
+
+        // Step 3: Final scale = tightest constraint, floored at 0.3
+        const scale = Math.max(0.3, Math.min(widthScale, heightScale));
+
+        if (scale < 1) {
+          // Widen inner to fill body after scale (may widen further if height-constrained)
           inner.style.width = `${100 / scale}%`;
+          const finalHeight = inner.scrollHeight;
+          inner.style.transform = `scale(${scale})`;
+          // Collapse body to the post-scale visual height
+          bodyEl.style.height = `${finalHeight * scale}px`;
         } else {
-          inner.style.zoom = '1';
+          inner.style.transform = '';
           inner.style.width = '';
+          bodyEl.style.height = '';
         }
       };
 
       applyScale();
-
       window.addEventListener('resize', applyScale);
     });
   }
