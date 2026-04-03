@@ -33,7 +33,9 @@ const sceneCount = 3
   + (p.sections.feedback ? 1 : 0)
   + (p.sections.proof ? 1 : 0);
 const heroExtraTargets = 2; // Extra snap-targets for the hero typewriter scroll space
-const sceneExtraTargets = 1; // Extra snap-target per non-hero scene for longer hold time
+// Snap targets: hero gets 1+extra, calendar & CTA get 1 each, content scenes get 2 (start + fully-revealed)
+const contentSectionCount = sceneCount - 3; // sections with mockups (not hero, calendar, CTA)
+const snapTargetCount = (1 + heroExtraTargets) + 1 + contentSectionCount * 2 + 1;
 ---
 
 <SalesPageLayout
@@ -43,7 +45,7 @@ const sceneExtraTargets = 1; // Extra snap-target per non-hero scene for longer 
 >
   <main class="relative">
     <!-- Sticky scroll track: tall container that drives scene transitions -->
-    <div class="scroll-track">
+    <div class="scroll-track" data-hero-extra={heroExtraTargets}>
       <div class="scroll-viewport">
         <div class="scene">
           <Hero prospect={p} />
@@ -86,7 +88,7 @@ const sceneExtraTargets = 1; // Extra snap-target per non-hero scene for longer 
         </div>
       </div>
       {/* Snap targets: in normal flow, creating scroll height and snap points */}
-      {Array.from({ length: sceneCount + heroExtraTargets + (sceneCount - 3) * sceneExtraTargets }).map(() => (
+      {Array.from({ length: snapTargetCount }).map(() => (
         <div class="snap-target" aria-hidden="true"></div>
       ))}
     </div>
@@ -106,13 +108,22 @@ const sceneExtraTargets = 1; // Extra snap-target per non-hero scene for longer 
       const activated = new Set<number>();
 
       // Weighted scene allocation: hero gets extra scroll space for its typewriter effect;
-      // content scenes (not hero, calendar, or CTA) get extra weight for longer hold time.
-      const snapCount = document.querySelectorAll('.snap-target').length;
-      const contentWeight = 2; // Weight for content scenes (sections with mockups)
-      // Hero gets leftover weight after accounting for content scenes
-      const contentSceneCount = Math.max(0, count - 3); // exclude hero, calendar, CTA
-      const heroWeight = Math.max(1, snapCount - (count - 1) - contentSceneCount * (contentWeight - 1));
-      const totalWeight = heroWeight + 2 + contentSceneCount * contentWeight; // hero + calendar + CTA + content scenes
+      // content scenes (mockup sections) get 2 snap targets each for start+end snapping.
+      const heroExtra = parseInt(track.dataset.heroExtra || '0', 10);
+
+      function sceneWeight(idx: number): number {
+        if (idx === 0) return 1 + heroExtra; // hero
+        if (idx === 1) return 1;             // calendar
+        if (idx === count - 1) return 1;     // CTA
+        return 2;                            // content sections with mockups
+      }
+
+      let totalWeight = 0;
+      for (let i = 0; i < count; i++) totalWeight += sceneWeight(i);
+
+      // Shift scene ranges by half a snap target so transitions fall BETWEEN snap points.
+      // This ensures the user never snaps to a blank screen during scene transitions.
+      const shift = 0.5 / totalWeight;
 
       function update() {
         const rect = track.getBoundingClientRect();
@@ -122,60 +133,62 @@ const sceneExtraTargets = 1; // Extra snap-target per non-hero scene for longer 
 
         // Fade scroll indicator during hero scene
         if (indicator) {
-          const heroSize = heroWeight / totalWeight;
+          const heroSize = sceneWeight(0) / totalWeight - shift;
           const heroLocal = Math.min(1, progress / heroSize);
           indicator.style.opacity = String(Math.max(0, 1 - heroLocal * 1.5));
         }
 
-        // Precompute cumulative weights for scene start positions
-        function sceneWeight(idx: number): number {
-          if (idx === 0) return heroWeight;
-          // Content scenes (between calendar/hero and CTA) get extra weight
-          if (idx > 1 && idx < count - 1) return contentWeight;
-          return 1; // calendar (1) and CTA (last)
-        }
-
         scenes.forEach((scene, i) => {
-          const w = sceneWeight(i);
-          const size = w / totalWeight;
-          let startW = 0;
-          for (let j = 0; j < i; j++) startW += sceneWeight(j);
-          const start = startW / totalWeight;
+          // Compute shifted scene range so boundaries fall between snap points
+          let cumW = 0;
+          for (let j = 0; j < i; j++) cumW += sceneWeight(j);
+          const baseStart = cumW / totalWeight;
+          const baseEnd = (cumW + sceneWeight(i)) / totalWeight;
+
+          let start: number, end: number;
+          if (i === 0) {
+            start = 0;
+            end = baseEnd - shift;
+          } else if (i === count - 1) {
+            start = baseStart - shift;
+            end = 1;
+          } else {
+            start = baseStart - shift;
+            end = baseEnd - shift;
+          }
+
+          const size = end - start;
           const local = (progress - start) / size;
 
           let opacity = 0;
           let y = 30;
 
-          // Sequential transitions: each scene fully fades out before the next fades in.
-          // Timeline per scene (local 0–1):
-          //   0.00–0.06  fade in
-          //   0.06–0.88  hold (visible)
-          //   0.88–0.94  fade out
-          //   0.94–1.00  dead zone (gap before next scene)
-          const fadeIn = 0.06;
-          const holdEnd = 0.88;
-          const fadeOut = 0.94;
+          // Sequential transitions: scene N fully fades out, then scene N+1 fades in.
+          // No dead zone — fade-out ends at local=1.0, fade-in starts at local=0.0.
+          // The blank moment between scenes falls between snap points (never snapped to).
+          const fadeInEnd = 0.08;
+          const holdEnd = 0.92;
 
           if (local < 0) {
             // Not yet reached
             opacity = 0;
             y = 30;
-          } else if (local < fadeIn && i > 0) {
-            // Fade in (first scene starts fully visible)
-            const t = local / fadeIn;
+          } else if (local < fadeInEnd && i > 0) {
+            // Fade in (hero starts fully visible, no fade-in needed)
+            const t = local / fadeInEnd;
             opacity = t;
             y = 30 * (1 - t);
           } else if (local <= holdEnd || i === count - 1) {
             // Hold — last scene (CTA) never fades out
             opacity = 1;
             y = 0;
-          } else if (local <= fadeOut) {
+          } else if (local <= 1) {
             // Fade out
-            const t = (local - holdEnd) / (fadeOut - holdEnd);
+            const t = (local - holdEnd) / (1 - holdEnd);
             opacity = 1 - t;
             y = -20 * t;
           } else {
-            // Dead zone / past this scene
+            // Past this scene
             opacity = 0;
             y = -20;
           }
@@ -208,8 +221,10 @@ const sceneExtraTargets = 1; // Extra snap-target per non-hero scene for longer 
                 if (s > maxStep) maxStep = s;
               });
 
-              // Map local progress 0.0–0.65 to progressive step reveals
-              const revealEnd = 0.65;
+              // Map local progress 0.0–0.50 to progressive step reveals;
+              // content scenes have weight 2 so steps complete by the first snap point,
+              // leaving the second snap point showing the fully-rendered mockup.
+              const revealEnd = 0.50;
               const stagger = maxStep > 0 ? revealEnd / maxStep : revealEnd;
 
               animSteps.forEach((el) => {

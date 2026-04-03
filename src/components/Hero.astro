@@ -167,11 +167,17 @@ const scrollTypeText = scrollParts.join(' ');
     const count = scenes.length;
     if (!track || count === 0) return;
 
-    // Compute hero's share of scroll (matches weighted allocation in the scroll handler)
-    const snapCount = document.querySelectorAll('.snap-target').length;
-    const heroWeight = Math.max(1, snapCount - count + 1);
-    const totalWeight = heroWeight + (count - 1);
-    const heroSize = heroWeight / totalWeight;
+    // Compute hero's share of scroll (must match weighted allocation in the scroll controller)
+    const heroExtra = parseInt(track.dataset.heroExtra || '0', 10);
+    const heroW = 1 + heroExtra;
+    let totalW = 0;
+    for (let i = 0; i < count; i++) {
+      if (i === 0) totalW += heroW;
+      else if (i === 1 || i === count - 1) totalW += 1;
+      else totalW += 2; // content scenes with mockups
+    }
+    const heroShift = 0.5 / totalW; // transition shift (matches scroll controller)
+    const heroSize = heroW / totalW - heroShift;
 
     let scrollStarted = false;
 
