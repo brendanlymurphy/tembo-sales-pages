@@ -62,27 +62,45 @@ const stats = prospect.calendarStats;
     requestAnimationFrame(update);
   }
 
+  // The stats grid lives inside a sticky scroll-track where scenes are
+  // position:absolute and cross-fade via opacity. Standard scroll/intersection
+  // checks don't work because the element is always physically at viewport top.
+  //
+  // The scene controller adds "is-visible" to .fade-in-section children once a
+  // scene is on screen. We watch for that class to trigger the count-up — this
+  // is the only reliable signal that the user can actually see the section.
   const grid = document.querySelector('.stats-grid');
   if (grid) {
     let hasAnimated = false;
+    const fadeParent = grid.closest('.fade-in-section');
 
-    // Only trigger on a real scroll event — never on initial page load.
-    // This guarantees the user has scrolled down to the stats and can see
-    // the zeros before the count-up begins.
-    function onScroll() {
+    function startCountUp() {
       if (hasAnimated) return;
-      const rect = grid!.getBoundingClientRect();
-      const windowH = window.innerHeight;
-      // The grid's top must be above the bottom of the viewport and
-      // its bottom must be at least 80px inside the viewport.
-      if (rect.top < windowH && rect.bottom > 80) {
-        hasAnimated = true;
-        window.removeEventListener('scroll', onScroll);
-        const counters = grid!.querySelectorAll<HTMLElement>('.countup');
-        counters.forEach((el) => animateCountUp(el));
-      }
+      hasAnimated = true;
+      grid!.querySelectorAll<HTMLElement>('.countup').forEach((el) => animateCountUp(el));
     }
 
-    window.addEventListener('scroll', onScroll, { passive: true });
+    if (fadeParent) {
+      // If already visible (e.g. reduced-motion fallback), start immediately
+      if (fadeParent.classList.contains('is-visible')) {
+        startCountUp();
+      } else {
+        // Watch for the scene controller to add "is-visible"
+        const mo = new MutationObserver((mutations) => {
+          for (const m of mutations) {
+            if (
+              m.type === 'attributes' &&
+              m.attributeName === 'class' &&
+              (m.target as HTMLElement).classList.contains('is-visible')
+            ) {
+              startCountUp();
+              mo.disconnect();
+              return;
+            }
+          }
+        });
+        mo.observe(fadeParent, { attributes: true, attributeFilter: ['class'] });
+      }
+    }
   }
 </script>
