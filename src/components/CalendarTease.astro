@@ -62,37 +62,27 @@ const stats = prospect.calendarStats;
     requestAnimationFrame(update);
   }
 
-  function initCountUp() {
-    const grid = document.querySelector('.stats-grid');
-    if (!grid) return;
-
+  const grid = document.querySelector('.stats-grid');
+  if (grid) {
     let hasAnimated = false;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !hasAnimated) {
-            hasAnimated = true;
-            const counters = grid.querySelectorAll<HTMLElement>('.countup');
-            counters.forEach((el) => animateCountUp(el));
-            observer.disconnect();
-          }
-        });
-      },
-      {
-        threshold: 0.5,
-        rootMargin: '0px 0px -100px 0px',
+    // Only trigger on a real scroll event — never on initial page load.
+    // This guarantees the user has scrolled down to the stats and can see
+    // the zeros before the count-up begins.
+    function onScroll() {
+      if (hasAnimated) return;
+      const rect = grid!.getBoundingClientRect();
+      const windowH = window.innerHeight;
+      // The grid's top must be above the bottom of the viewport and
+      // its bottom must be at least 80px inside the viewport.
+      if (rect.top < windowH && rect.bottom > 80) {
+        hasAnimated = true;
+        window.removeEventListener('scroll', onScroll);
+        const counters = grid!.querySelectorAll<HTMLElement>('.countup');
+        counters.forEach((el) => animateCountUp(el));
       }
-    );
-    observer.observe(grid);
-  }
+    }
 
-  // Defer initialization so the observer isn't created while the element
-  // might still be in the initial viewport before the user has scrolled.
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initCountUp);
-  } else {
-    // DOM already parsed — wait one frame so layout is settled
-    requestAnimationFrame(() => requestAnimationFrame(initCountUp));
+    window.addEventListener('scroll', onScroll, { passive: true });
   }
 </script>
