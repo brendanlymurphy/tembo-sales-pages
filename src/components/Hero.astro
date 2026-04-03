@@ -9,27 +9,27 @@ interface Props {
 const { prospect } = Astro.props;
 ---
 
-<section class="relative min-h-screen flex flex-col items-center justify-center px-6 bg-[#fafafa]">
-  <div class="mb-10 pt-8">
+<section class="relative min-h-screen flex flex-col items-center justify-center px-6 bg-[#fafafa]" data-hero>
+  <div class="mb-10 pt-8 hero-anim-el">
     <img src="/tembo-logo.svg" alt="Tembo" class="w-[100px]" />
   </div>
   <div class="max-w-2xl text-center">
-    <h1 class="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight mb-6 text-black/[0.92]">
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight mb-6 text-black/[0.92] hero-anim-el">
       {prospect.heroHeadline}
     </h1>
     {prospect.heroSubtext && (
-      <p class="text-lg md:text-xl text-black/60 leading-relaxed mb-4">
+      <p class="text-lg md:text-xl text-black/60 leading-relaxed mb-4 hero-anim-el">
         {prospect.heroSubtext}
       </p>
     )}
-    <p class="text-base text-black/40 leading-relaxed">
+    <p class="text-base text-black/40 leading-relaxed hero-anim-el">
       And rather than give you the pitch in the abstract, we created
       <span class="text-black/80">customized mockups</span> of exactly how
       Tembo would work with <span class="text-black/[0.92] font-medium">{prospect.company}</span>'s
       codebase and workflow.
     </p>
   </div>
-  <div class="mt-16">
+  <div class="mt-16 hero-anim-el">
     <ScrollIndicator variant="light" />
   </div>
 </section>

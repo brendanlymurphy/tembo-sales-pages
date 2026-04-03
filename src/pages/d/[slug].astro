@@ -91,6 +91,11 @@ const sceneCount = 3
   </main>
 
   <script>
+    import gsap from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+    gsap.registerPlugin(ScrollTrigger);
+
     (function () {
       // Bail out for reduced motion — CSS handles the fallback layout
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -101,84 +106,112 @@ const sceneCount = 3
       if (!track || count === 0) return;
 
       const indicator = document.querySelector('[data-scroll-indicator]') as HTMLElement | null;
-      const activated = new Set<number>();
 
-      function update() {
-        const rect = track.getBoundingClientRect();
-        const scrolled = -rect.top;
-        const trackHeight = track.offsetHeight;
-        const progress = Math.max(0, Math.min(1, scrolled / trackHeight));
+      // ── Hero entrance animation ──
+      const heroScene = scenes[0];
+      if (heroScene) {
+        const heroElements = heroScene.querySelectorAll('.hero-anim-el');
 
-        // Fade scroll indicator out quickly
-        if (indicator) {
-          indicator.style.opacity = String(Math.max(0, 1 - progress * count * 0.5));
-        }
+        gsap.set(heroScene, { opacity: 1 });
+        gsap.set(heroElements, { opacity: 0, y: 20 });
 
-        scenes.forEach((scene, i) => {
-          const sceneSize = 1 / count;
-          const sceneStart = i * sceneSize;
-          const local = (progress - sceneStart) / sceneSize;
-
-          let opacity = 0;
-          let y = 30;
-
-          if (local < -0.15) {
-            // Not yet reached
-            opacity = 0;
-            y = 30;
-          } else if (local < 0) {
-            // Fade in (crossfade from previous scene)
-            const t = (local + 0.15) / 0.15;
-            opacity = t;
-            y = 30 * (1 - t);
-          } else if (local <= 0.85 || i === count - 1) {
-            // Hold — last scene (CTA) never fades out; others hold until 85%
-            opacity = 1;
-            y = 0;
-          } else if (local <= 1) {
-            // Fade out
-            const t = (local - 0.85) / 0.15;
-            opacity = 1 - t;
-            y = -20 * t;
-          } else {
-            // Past this scene
-            opacity = 0;
-            y = -20;
-          }
-
-          scene.style.opacity = String(opacity);
-          scene.style.transform = `translateY(${y}px)`;
-          scene.classList.toggle('is-active', opacity > 0.1);
-
-          // Trigger staggered fade-in for child elements
-          if (opacity > 0.5 && !activated.has(i)) {
-            activated.add(i);
-            scene.querySelectorAll('.fade-in-section').forEach((el, j) => {
-              setTimeout(() => el.classList.add('is-visible'), j * 150);
-            });
-          } else if (opacity <= 0.1 && activated.has(i)) {
-            activated.delete(i);
-            scene.querySelectorAll('.fade-in-section').forEach((el) => {
-              el.classList.remove('is-visible');
-            });
-          }
+        gsap.to(heroElements, {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: 'power2.out',
+          delay: 0.3,
         });
       }
 
-      // Throttle with rAF
-      let ticking = false;
-      window.addEventListener('scroll', () => {
-        if (!ticking) {
-          requestAnimationFrame(() => {
-            update();
-            ticking = false;
-          });
-          ticking = true;
-        }
-      }, { passive: true });
+      // ── Fade scroll indicator as user scrolls ──
+      if (indicator) {
+        gsap.to(indicator, {
+          opacity: 0,
+          scrollTrigger: {
+            trigger: track,
+            start: 'top top',
+            end: () => `+=${window.innerHeight * 0.5}`,
+            scrub: true,
+          },
+        });
+      }
 
-      // Initial state
-      update();
+      // ── Scene cross-fade driven by scroll ──
+      // Each snap-target is 150vh. We create a ScrollTrigger per scene
+      // that drives opacity and y-translate based on scroll position.
+      const snapTargets = [...document.querySelectorAll('.snap-target')] as HTMLElement[];
+
+      scenes.forEach((scene, i) => {
+        const isFirst = i === 0;
+        const isLast = i === count - 1;
+        const target = snapTargets[i];
+        if (!target) return;
+
+        // ── ENTER animation (fade in + slide up) ──
+        if (!isFirst) {
+          // Scene starts hidden; fade in over first 15% of its snap-target
+          gsap.set(scene, { opacity: 0, y: 30 });
+
+          gsap.to(scene, {
+            opacity: 1,
+            y: 0,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: target,
+              start: 'top bottom',  // when snap-target top hits viewport bottom
+              end: 'top 85%',       // 15% of viewport travel
+              scrub: true,
+              onEnter: () => scene.classList.add('is-active'),
+              onLeaveBack: () => scene.classList.remove('is-active'),
+            },
+          });
+        } else {
+          // First scene is already visible
+          gsap.set(scene, { opacity: 1, y: 0 });
+          scene.classList.add('is-active');
+        }
+
+        // ── EXIT animation (fade out + slide up) — last scene never fades out ──
+        if (!isLast) {
+          // Fade out over last 15% of the snap-target
+          ScrollTrigger.create({
+            trigger: target,
+            start: 'bottom 15%',  // 85% through the snap-target
+            end: 'bottom top',    // end of snap-target
+            scrub: true,
+            onUpdate: (self) => {
+              const p = self.progress;
+              gsap.set(scene, {
+                opacity: 1 - p,
+                y: -20 * p,
+              });
+              scene.classList.toggle('is-active', p < 0.9);
+            },
+          });
+        }
+
+        // ── Staggered child fade-ins when scene is mostly visible ──
+        const fadeChildren = scene.querySelectorAll('.fade-in-section');
+        if (fadeChildren.length > 0) {
+          ScrollTrigger.create({
+            trigger: target,
+            start: isFirst ? 'top top' : 'top 60%',
+            onEnter: () => {
+              fadeChildren.forEach((el, j) => {
+                setTimeout(() => el.classList.add('is-visible'), j * 150);
+              });
+            },
+            onLeaveBack: () => {
+              fadeChildren.forEach((el) => el.classList.remove('is-visible'));
+            },
+          });
+        }
+      });
+
+      // Refresh after layout settles
+      ScrollTrigger.refresh();
     })();
   </script>
 </SalesPageLayout>

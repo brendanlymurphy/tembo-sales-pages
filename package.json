@@ -10,8 +10,9 @@
     "new-prospect": "bash scripts/new-prospect.sh"
   },
   "dependencies": {
-    "astro": "^5.7.10",
     "@astrojs/tailwind": "^5.1.4",
+    "astro": "^5.7.10",
+    "gsap": "^3.14.2",
     "tailwindcss": "^3.4.17"
   },
   "devDependencies": {
