@@ -7,80 +7,226 @@ interface Props {
 }
 
 const { prospect } = Astro.props;
+
+// Extract auto-type text: everything after the prospect's name in the headline
+const autoTypeText = (() => {
+  const h = prospect.heroHeadline;
+  const name = prospect.firstName;
+  if (h.startsWith(name)) {
+    const rest = h.slice(name.length).replace(/^[,:\s]+/, '');
+    return rest.charAt(0).toUpperCase() + rest.slice(1);
+  }
+  return h;
+})();
+
+// Compose scroll-driven text from subtext + body copy
+const scrollParts: string[] = [];
+if (prospect.heroSubtext) scrollParts.push(prospect.heroSubtext);
+scrollParts.push(
+  `And rather than give you the pitch in the abstract, we created customized mockups of exactly how Tembo would work with ${prospect.company}'s codebase and workflow.`
+);
+const scrollTypeText = scrollParts.join(' ');
 ---
 
 <section class="relative min-h-screen flex flex-col items-center justify-center px-6 bg-[#fafafa]">
-  <div class="mb-10 pt-8 hero-reveal">
-    <img src="/tembo-logo.svg" alt="Tembo" class="w-[100px]" />
-  </div>
-  <div class="max-w-2xl text-center">
-    <h1 class="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight mb-6 text-black/[0.92] hero-reveal">
-      {prospect.heroHeadline}
+  <div class="flex flex-col items-center text-center">
+    <!-- Tembo logo: fades in before typing starts -->
+    <div class="mb-6" data-hero-logo style="opacity: 0;">
+      <img src="/tembo-logo.svg" alt="Tembo" class="w-[80px] opacity-30" />
+    </div>
+
+    <!-- Prospect name: visible immediately -->
+    <h1 class="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-black/[0.92] mb-8">
+      {prospect.firstName}<span class="hero-cursor" data-cursor-name></span>
     </h1>
-    {prospect.heroSubtext && (
-      <p class="text-lg md:text-xl text-black/60 leading-relaxed mb-4 hero-reveal">
-        {prospect.heroSubtext}
+
+    <!-- Typewriter area -->
+    <div
+      class="max-w-2xl"
+      data-hero-typewriter
+      data-auto-text={autoTypeText}
+      data-scroll-text={scrollTypeText}
+    >
+      <!-- Auto-typed subtitle (types itself on page load) -->
+      <p class="text-lg md:text-xl text-black/50 leading-relaxed">
+        <span data-auto-typed></span><span class="hero-cursor" data-cursor-auto style="display: none;"></span>
       </p>
-    )}
-    <p class="text-base text-black/40 leading-relaxed hero-reveal">
-      And rather than give you the pitch in the abstract, we created
-      <span class="text-black/80">customized mockups</span> of exactly how
-      Tembo would work with <span class="text-black/[0.92] font-medium">{prospect.company}</span>'s
-      codebase and workflow.
-    </p>
+      <!-- Scroll-typed body (types as user scrolls) -->
+      <p class="text-base text-black/40 leading-relaxed mt-4" data-scroll-line style="display: none;">
+        <span data-scroll-typed></span><span class="hero-cursor" data-cursor-scroll style="display: none;"></span>
+      </p>
+    </div>
   </div>
-  <div class="mt-16 hero-reveal">
+
+  <!-- Scroll indicator: appears after auto-type completes -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2" data-hero-scroll-cue style="opacity: 0; transition: opacity 0.6s ease-out;">
     <ScrollIndicator variant="light" />
   </div>
 </section>
 
 <style>
-  /* Elements start hidden — CSS ensures no flash of unstyled content */
-  .hero-reveal {
-    opacity: 0;
-    transform: translateY(24px);
+  .hero-cursor {
+    display: inline;
+    animation: cursorBlink 0.85s step-end infinite;
+    color: rgba(0, 0, 0, 0.3);
+    font-weight: 300;
+    margin-left: 1px;
+  }
+  .hero-cursor::after {
+    content: '|';
   }
 
-  /* JS adds this class to trigger the entrance animation */
-  .hero-reveal.is-visible {
-    animation: heroFadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  @keyframes cursorBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
   }
 
-  @keyframes heroFadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(24px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* Reduced motion: show content immediately, no animation */
+  /* Reduced motion: show all text, hide cursors */
   @media (prefers-reduced-motion: reduce) {
-    .hero-reveal {
-      opacity: 1;
-      transform: none;
-    }
-    .hero-reveal.is-visible {
-      animation: none;
+    .hero-cursor {
+      display: none !important;
     }
   }
 </style>
 
 <script>
   (function () {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const els = document.querySelectorAll('.hero-reveal');
-    if (els.length === 0) return;
+    const container = document.querySelector('[data-hero-typewriter]') as HTMLElement;
+    if (!container) return;
 
-    // Stagger each element's entrance with increasing delay
-    els.forEach((el, i) => {
-      setTimeout(() => {
-        el.classList.add('is-visible');
-      }, 350 + i * 180);
-    });
+    const autoText = container.dataset.autoText || '';
+    const scrollText = container.dataset.scrollText || '';
+
+    const autoTyped = document.querySelector('[data-auto-typed]') as HTMLElement;
+    const scrollTyped = document.querySelector('[data-scroll-typed]') as HTMLElement;
+    const scrollLine = document.querySelector('[data-scroll-line]') as HTMLElement;
+    const cursorName = document.querySelector('[data-cursor-name]') as HTMLElement;
+    const cursorAuto = document.querySelector('[data-cursor-auto]') as HTMLElement;
+    const cursorScroll = document.querySelector('[data-cursor-scroll]') as HTMLElement;
+    const logo = document.querySelector('[data-hero-logo]') as HTMLElement;
+    const scrollCue = document.querySelector('[data-hero-scroll-cue]') as HTMLElement;
+
+    if (!autoTyped || !scrollTyped || !cursorName || !cursorAuto || !cursorScroll) return;
+
+    function showCursor(active: HTMLElement | null) {
+      [cursorName, cursorAuto, cursorScroll].forEach(c => {
+        (c as HTMLElement).style.display = 'none';
+      });
+      if (active) active.style.display = 'inline';
+    }
+
+    // ── Reduced motion: show everything immediately ──
+    if (reduced) {
+      autoTyped.textContent = autoText;
+      scrollTyped.textContent = scrollText;
+      scrollLine.style.display = 'block';
+      showCursor(null);
+      if (logo) { logo.style.opacity = '1'; logo.style.transition = 'none'; }
+      if (scrollCue) { scrollCue.style.opacity = '1'; scrollCue.style.transition = 'none'; }
+      return;
+    }
+
+    // ── Phase 0: Only the name + blinking cursor visible ──
+    showCursor(cursorName);
+
+    let autoComplete = false;
+    let autoIndex = 0;
+
+    // ── Phase 1: Auto-type the subtitle ──
+    function typeNextChar() {
+      if (autoIndex >= autoText.length) {
+        autoComplete = true;
+        if (scrollCue) scrollCue.style.opacity = '1';
+        return;
+      }
+      autoTyped.textContent = autoText.slice(0, autoIndex + 1);
+      autoIndex++;
+      const ch = autoText[autoIndex - 1];
+      const delay = ch === ' ' ? 20 : (ch === '.' || ch === ',') ? 80 : 30 + Math.random() * 30;
+      setTimeout(typeNextChar, delay);
+    }
+
+    // Fade in logo, then begin typing
+    setTimeout(() => {
+      if (logo) {
+        logo.style.transition = 'opacity 0.5s ease-out';
+        logo.style.opacity = '1';
+      }
+    }, 400);
+
+    setTimeout(() => {
+      showCursor(cursorAuto);
+      typeNextChar();
+    }, 800);
+
+    // ── Phase 2: Scroll-driven typewriter ──
+    const track = document.querySelector('.scroll-track') as HTMLElement;
+    const scenes = document.querySelectorAll('.scene');
+    const count = scenes.length;
+    if (!track || count === 0) return;
+
+    // Compute hero's share of scroll (matches weighted allocation in the scroll handler)
+    const snapCount = document.querySelectorAll('.snap-target').length;
+    const heroWeight = Math.max(1, snapCount - count + 1);
+    const totalWeight = heroWeight + (count - 1);
+    const heroSize = heroWeight / totalWeight;
+
+    let scrollStarted = false;
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          ticking = false;
+
+          const rect = track.getBoundingClientRect();
+          const scrolled = -rect.top;
+          const trackHeight = track.offsetHeight;
+          const progress = Math.max(0, Math.min(1, scrolled / trackHeight));
+
+          // Hero local progress: 0 (top) to 1 (fully scrolled through)
+          const local = Math.max(0, Math.min(1, progress / heroSize));
+
+          // If user scrolls before auto-type finishes, complete it instantly
+          if (local > 0.03 && !autoComplete) {
+            autoTyped.textContent = autoText;
+            autoComplete = true;
+            if (scrollCue) scrollCue.style.opacity = '1';
+          }
+
+          if (!autoComplete) return;
+
+          // Activate scroll-type phase
+          if (!scrollStarted && local > 0.03) {
+            scrollStarted = true;
+            scrollLine.style.display = 'block';
+            showCursor(cursorScroll);
+          }
+
+          // Map local 0.05–0.7 → 0–100% of scroll text
+          const typeProgress = Math.max(0, Math.min(1, (local - 0.05) / 0.65));
+          const charsToShow = Math.floor(typeProgress * scrollText.length);
+          scrollTyped.textContent = scrollText.slice(0, charsToShow);
+
+          // Hide cursor when all text is typed
+          if (charsToShow >= scrollText.length) {
+            showCursor(null);
+          } else if (scrollStarted) {
+            showCursor(cursorScroll);
+          }
+
+          // Reset if scrolled back to the very top
+          if (local < 0.01) {
+            scrollStarted = false;
+            scrollLine.style.display = 'none';
+            scrollTyped.textContent = '';
+            showCursor(autoComplete ? cursorAuto : cursorName);
+          }
+        });
+        ticking = true;
+      }
+    }, { passive: true });
   })();
 </script>

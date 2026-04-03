@@ -32,6 +32,7 @@ const sceneCount = 3
   + (p.sections.automations ? 1 : 0)
   + (p.sections.feedback ? 1 : 0)
   + (p.sections.proof ? 1 : 0);
+const heroExtraTargets = 2; // Extra snap-targets for the hero typewriter scroll space
 ---
 
 <SalesPageLayout
@@ -84,7 +85,7 @@ const sceneCount = 3
         </div>
       </div>
       {/* Snap targets: in normal flow, creating scroll height and snap points */}
-      {Array.from({ length: sceneCount }).map(() => (
+      {Array.from({ length: sceneCount + heroExtraTargets }).map(() => (
         <div class="snap-target" aria-hidden="true"></div>
       ))}
     </div>
@@ -103,20 +104,29 @@ const sceneCount = 3
       const indicator = document.querySelector('[data-scroll-indicator]') as HTMLElement | null;
       const activated = new Set<number>();
 
+      // Weighted scene allocation: hero gets extra scroll space for its typewriter effect.
+      // Extra snap-targets increase total scroll height; the hero scene gets a proportionally
+      // larger share of the progress range. Other scenes are unaffected.
+      const snapCount = document.querySelectorAll('.snap-target').length;
+      const heroWeight = Math.max(1, snapCount - count + 1);
+      const totalWeight = heroWeight + (count - 1);
+
       function update() {
         const rect = track.getBoundingClientRect();
         const scrolled = -rect.top;
         const trackHeight = track.offsetHeight;
         const progress = Math.max(0, Math.min(1, scrolled / trackHeight));
 
-        // Fade scroll indicator out quickly
+        // Fade scroll indicator during hero scene
         if (indicator) {
-          indicator.style.opacity = String(Math.max(0, 1 - progress * count * 0.5));
+          const heroSize = heroWeight / totalWeight;
+          const heroLocal = Math.min(1, progress / heroSize);
+          indicator.style.opacity = String(Math.max(0, 1 - heroLocal * 1.5));
         }
 
         scenes.forEach((scene, i) => {
-          const sceneSize = 1 / count;
-          const sceneStart = i * sceneSize;
+          const sceneSize = (i === 0 ? heroWeight : 1) / totalWeight;
+          const sceneStart = (i === 0 ? 0 : heroWeight + (i - 1)) / totalWeight;
           const local = (progress - sceneStart) / sceneSize;
 
           let opacity = 0;
