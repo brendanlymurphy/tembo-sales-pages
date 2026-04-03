@@ -172,6 +172,32 @@ const heroExtraTargets = 2; // Extra snap-targets for the hero typewriter scroll
               el.classList.remove('is-visible');
             });
           }
+
+          // Drive scroll-based mockup element step animations
+          const animSteps = scene.querySelectorAll('[data-anim-step]');
+          if (animSteps.length > 0) {
+            if (opacity > 0.3) {
+              // Find max step number in this scene
+              let maxStep = 0;
+              animSteps.forEach((el) => {
+                const s = parseInt((el as HTMLElement).dataset.animStep || '0', 10);
+                if (s > maxStep) maxStep = s;
+              });
+
+              // Map local progress 0.0–0.55 to progressive step reveals
+              const revealEnd = 0.55;
+              const stagger = maxStep > 0 ? revealEnd / maxStep : revealEnd;
+
+              animSteps.forEach((el) => {
+                const step = parseInt((el as HTMLElement).dataset.animStep || '0', 10);
+                const threshold = (step - 1) * stagger;
+                el.classList.toggle('step-active', local >= threshold);
+              });
+            } else {
+              // Scene not visible — reset all steps
+              animSteps.forEach((el) => el.classList.remove('step-active'));
+            }
+          }
         });
       }
 

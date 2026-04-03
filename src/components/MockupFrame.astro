@@ -2,10 +2,11 @@
 interface Props {
   title?: string;
   variant?: 'browser' | 'app';
+  entrance?: 'tilt-3d' | 'scale-blur' | 'slide-right' | 'flip-in' | 'slide-left' | 'float-up';
 }
-const { title = '', variant = 'app' } = Astro.props;
+const { title = '', variant = 'app', entrance } = Astro.props;
 ---
-<div class="mockup-frame">
+<div class="mockup-frame" data-entrance={entrance}>
   <div class="mockup-frame-bar">
     <div class="flex gap-1.5">
       <div class="mockup-frame-dot bg-white/15"></div>

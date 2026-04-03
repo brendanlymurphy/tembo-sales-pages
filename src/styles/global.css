@@ -141,6 +141,138 @@
     }
   }
 
+  /* ================================================================
+     MOCKUP ENTRANCE ANIMATIONS
+     Each MockupFrame gets a unique scroll-triggered entrance.
+     The parent .fade-in-section handles opacity; the mockup handles transforms.
+     ================================================================ */
+
+  /* Override parent fade-in-section: let mockup handle its own transforms */
+  .fade-in-section:has(.mockup-frame[data-entrance]),
+  .fade-in-section.is-visible:has(.mockup-frame[data-entrance]) {
+    transform: none;
+  }
+
+  /* Base transition for all entrance-animated mockups */
+  .mockup-frame[data-entrance] {
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), filter 0.9s ease-out;
+    will-change: transform, filter;
+  }
+
+  /* --- tilt-3d: Slack mockup rises with 3D perspective --- */
+  .mockup-frame[data-entrance="tilt-3d"] {
+    transform: perspective(1200px) rotateX(10deg) translateY(40px) scale(0.93);
+  }
+  .fade-in-section.is-visible .mockup-frame[data-entrance="tilt-3d"] {
+    transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1);
+  }
+
+  /* --- scale-blur: Dashboard sharpens into focus --- */
+  .mockup-frame[data-entrance="scale-blur"] {
+    transform: scale(0.88) translateY(20px);
+    filter: blur(6px);
+  }
+  .fade-in-section.is-visible .mockup-frame[data-entrance="scale-blur"] {
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+
+  /* --- slide-right: GitHub PR slides in from right --- */
+  .mockup-frame[data-entrance="slide-right"] {
+    transform: translateX(60px) translateY(10px);
+  }
+  .fade-in-section.is-visible .mockup-frame[data-entrance="slide-right"] {
+    transform: translateX(0) translateY(0);
+  }
+
+  /* --- flip-in: Automations flips up into view --- */
+  .mockup-frame[data-entrance="flip-in"] {
+    transform: perspective(1200px) rotateX(-8deg) translateY(35px) scale(0.95);
+  }
+  .fade-in-section.is-visible .mockup-frame[data-entrance="flip-in"] {
+    transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1);
+  }
+
+  /* --- slide-left: Feedback slides in from left --- */
+  .mockup-frame[data-entrance="slide-left"] {
+    transform: translateX(-60px) translateY(10px);
+  }
+  .fade-in-section.is-visible .mockup-frame[data-entrance="slide-left"] {
+    transform: translateX(0) translateY(0);
+  }
+
+  /* --- float-up: Proof dashboard gently rises --- */
+  .mockup-frame[data-entrance="float-up"] {
+    transform: translateY(50px) scale(0.95);
+  }
+  .fade-in-section.is-visible .mockup-frame[data-entrance="float-up"] {
+    transform: translateY(0) scale(1);
+  }
+
+  /* Mobile: reduce entrance intensity for performance */
+  @media (max-width: 768px) {
+    .mockup-frame[data-entrance="tilt-3d"] {
+      transform: translateY(30px) scale(0.95);
+    }
+    .mockup-frame[data-entrance="scale-blur"] {
+      transform: scale(0.92) translateY(15px);
+      filter: blur(3px);
+    }
+    .mockup-frame[data-entrance="slide-right"] {
+      transform: translateX(30px) translateY(10px);
+    }
+    .mockup-frame[data-entrance="flip-in"] {
+      transform: translateY(30px) scale(0.96);
+    }
+    .mockup-frame[data-entrance="slide-left"] {
+      transform: translateX(-30px) translateY(10px);
+    }
+    .mockup-frame[data-entrance="float-up"] {
+      transform: translateY(30px) scale(0.97);
+    }
+  }
+
+  /* ================================================================
+     SCROLL-DRIVEN STEP ANIMATIONS
+     Elements within mockups progressively reveal as you scroll
+     through the scene, simulating real-time process.
+     ================================================================ */
+
+  [data-anim-step] {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+  }
+  [data-anim-step].step-active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Pop variant — emoji reactions, badges */
+  [data-anim-step][data-anim-type="pop"] {
+    transform: scale(0.7) translateY(0);
+  }
+  [data-anim-step][data-anim-type="pop"].step-active {
+    transform: scale(1) translateY(0);
+  }
+
+  /* Slide-right variant — cards that enter from right */
+  [data-anim-step][data-anim-type="slide-right"] {
+    transform: translateX(20px) translateY(0);
+  }
+  [data-anim-step][data-anim-type="slide-right"].step-active {
+    transform: translateX(0) translateY(0);
+  }
+
+  /* Grow-bar variant — chart bars that grow from bottom */
+  [data-anim-step][data-anim-type="grow"] {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+  [data-anim-step][data-anim-type="grow"].step-active {
+    transform: scaleY(1);
+  }
+
   /* Reduced motion: disable sticky scroll and snap, show all content stacked */
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -171,6 +303,16 @@
       opacity: 1;
       transform: none;
       transition: none;
+    }
+    .mockup-frame[data-entrance] {
+      transform: none !important;
+      filter: none !important;
+      transition: none !important;
+    }
+    [data-anim-step] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
     }
   }
 }
