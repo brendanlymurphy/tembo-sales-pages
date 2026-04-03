@@ -5,6 +5,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
   }
   ::-webkit-scrollbar {
     width: 6px;
@@ -82,6 +83,8 @@
   }
   .snap-target {
     height: 150vh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
   }
   .scene {
     position: absolute;
@@ -138,8 +141,17 @@
     }
   }
 
-  /* Reduced motion: disable sticky scroll, show all content stacked */
+  /* Hero entrance: elements start hidden, GSAP animates them in */
+  .hero-anim-el {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  /* Reduced motion: disable sticky scroll and snap, show all content stacked */
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-snap-type: none;
+    }
     .scroll-track {
       height: auto !important;
     }
@@ -161,7 +173,8 @@
     .scene > * {
       max-height: none;
     }
-    .fade-in-section {
+    .fade-in-section,
+    .hero-anim-el {
       opacity: 1;
       transform: none;
       transition: none;
