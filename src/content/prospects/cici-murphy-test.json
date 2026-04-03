@@ -1,0 +1,43 @@
+{
+  "slug": "cici-murphy-test",
+  "firstName": "CiCi",
+  "lastName": "Murphy",
+  "fullName": "CiCi Murphy",
+  "role": "AI Consultant",
+  "company": "GE Aerospace",
+  "companyLogo": null,
+  "targetAudience": [
+    "Engineering teams managing complex aerospace software systems",
+    "Platform teams coordinating across multiple technical domains",
+    "Engineering leaders looking to accelerate delivery velocity"
+  ],
+  "painPoints": [
+    "Engineers context-switching between Slack, Jira, and GitHub",
+    "Production issues sitting untriaged across large codebases",
+    "Cross-repo changes requiring manual coordination across teams"
+  ],
+  "repos": ["core-platform", "flight-systems", "data-pipeline", "infra"],
+  "techStack": ["Java", "Python", "Kubernetes", "Terraform"],
+  "heroHeadline": "CiCi, scroll to see exactly how Tembo would work alongside GE Aerospace's engineering team...",
+  "heroSubtext": "We built this walkthrough specifically for your stack and workflow.",
+  "calendarStats": {
+    "prsOpened": 18,
+    "issuesClosed": 11,
+    "hoursReclaimed": 27
+  },
+  "sections": {
+    "how": true,
+    "codebase": true,
+    "multiRepo": true,
+    "automations": true,
+    "feedback": true,
+    "proof": true
+  },
+  "ctaType": "calendly",
+  "ctaUrl": "https://calendly.com/tembo/demo",
+  "ctaLabel": "Book a 15-min walkthrough",
+  "senderName": "Brendan",
+  "senderRole": "Growth @ Tembo",
+  "createdAt": "2026-04-03",
+  "expiresAt": null
+}
