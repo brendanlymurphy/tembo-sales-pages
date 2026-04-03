@@ -128,23 +128,31 @@ const scrollTypeText = scrollParts.join(' ');
       return;
     }
 
-    // ── Phase 0: Only the name + blinking cursor visible ──
+    // ── Phase 0: Lock scrolling until auto-type finishes ──
     showCursor(cursorName);
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
 
     let autoComplete = false;
     let autoIndex = 0;
 
-    // ── Phase 1: Auto-type the subtitle ──
+    function unlockScroll() {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    }
+
+    // ── Phase 1: Auto-type the subtitle (~1.5x faster) ──
     function typeNextChar() {
       if (autoIndex >= autoText.length) {
         autoComplete = true;
+        unlockScroll();
         if (scrollCue) scrollCue.style.opacity = '1';
         return;
       }
       autoTyped.textContent = autoText.slice(0, autoIndex + 1);
       autoIndex++;
       const ch = autoText[autoIndex - 1];
-      const delay = ch === ' ' ? 20 : (ch === '.' || ch === ',') ? 80 : 30 + Math.random() * 30;
+      const delay = ch === ' ' ? 12 : (ch === '.' || ch === ',') ? 50 : 20 + Math.random() * 20;
       setTimeout(typeNextChar, delay);
     }
 
@@ -195,24 +203,25 @@ const scrollTypeText = scrollParts.join(' ');
           // Hero local progress: 0 (top) to 1 (fully scrolled through)
           const local = Math.max(0, Math.min(1, progress / heroSize));
 
-          // If user scrolls before auto-type finishes, complete it instantly
+          // Safety: if user somehow scrolls before auto-type finishes, complete it
           if (local > 0.03 && !autoComplete) {
             autoTyped.textContent = autoText;
             autoComplete = true;
+            unlockScroll();
             if (scrollCue) scrollCue.style.opacity = '1';
           }
 
           if (!autoComplete) return;
 
           // Activate scroll-type phase
-          if (!scrollStarted && local > 0.03) {
+          if (!scrollStarted && local > 0.02) {
             scrollStarted = true;
             scrollLine.style.display = 'block';
             showCursor(cursorScroll);
           }
 
-          // Map local 0.05–0.7 → 0–100% of scroll text
-          const typeProgress = Math.max(0, Math.min(1, (local - 0.05) / 0.65));
+          // Map local 0.02–0.55 → 0–100% of scroll text (completes in one scroll)
+          const typeProgress = Math.max(0, Math.min(1, (local - 0.02) / 0.53));
           const charsToShow = Math.floor(typeProgress * scrollText.length);
           scrollTyped.textContent = scrollText.slice(0, charsToShow);
 
