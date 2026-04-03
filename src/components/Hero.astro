@@ -10,26 +10,77 @@ const { prospect } = Astro.props;
 ---
 
 <section class="relative min-h-screen flex flex-col items-center justify-center px-6 bg-[#fafafa]">
-  <div class="mb-10 pt-8">
+  <div class="mb-10 pt-8 hero-reveal">
     <img src="/tembo-logo.svg" alt="Tembo" class="w-[100px]" />
   </div>
   <div class="max-w-2xl text-center">
-    <h1 class="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight mb-6 text-black/[0.92]">
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-tight mb-6 text-black/[0.92] hero-reveal">
       {prospect.heroHeadline}
     </h1>
     {prospect.heroSubtext && (
-      <p class="text-lg md:text-xl text-black/60 leading-relaxed mb-4">
+      <p class="text-lg md:text-xl text-black/60 leading-relaxed mb-4 hero-reveal">
         {prospect.heroSubtext}
       </p>
     )}
-    <p class="text-base text-black/40 leading-relaxed">
+    <p class="text-base text-black/40 leading-relaxed hero-reveal">
       And rather than give you the pitch in the abstract, we created
       <span class="text-black/80">customized mockups</span> of exactly how
       Tembo would work with <span class="text-black/[0.92] font-medium">{prospect.company}</span>'s
       codebase and workflow.
     </p>
   </div>
-  <div class="mt-16">
+  <div class="mt-16 hero-reveal">
     <ScrollIndicator variant="light" />
   </div>
 </section>
+
+<style>
+  /* Elements start hidden — CSS ensures no flash of unstyled content */
+  .hero-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  /* JS adds this class to trigger the entrance animation */
+  .hero-reveal.is-visible {
+    animation: heroFadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes heroFadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Reduced motion: show content immediately, no animation */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-reveal {
+      opacity: 1;
+      transform: none;
+    }
+    .hero-reveal.is-visible {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const els = document.querySelectorAll('.hero-reveal');
+    if (els.length === 0) return;
+
+    // Stagger each element's entrance with increasing delay
+    els.forEach((el, i) => {
+      setTimeout(() => {
+        el.classList.add('is-visible');
+      }, 350 + i * 180);
+    });
+  })();
+</script>
