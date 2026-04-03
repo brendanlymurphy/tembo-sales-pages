@@ -33,6 +33,9 @@ const sceneCount = 3
   + (p.sections.feedback ? 1 : 0)
   + (p.sections.proof ? 1 : 0);
 const heroExtraTargets = 2; // Extra snap-targets for the hero typewriter scroll space
+// Snap targets: hero gets 1+extra, calendar & CTA get 1 each, content scenes get 2 (start + fully-revealed)
+const contentSectionCount = sceneCount - 3; // sections with mockups (not hero, calendar, CTA)
+const snapTargetCount = (1 + heroExtraTargets) + 1 + contentSectionCount * 2 + 1;
 ---
 
 <SalesPageLayout
@@ -42,7 +45,7 @@ const heroExtraTargets = 2; // Extra snap-targets for the hero typewriter scroll
 >
   <main class="relative">
     <!-- Sticky scroll track: tall container that drives scene transitions -->
-    <div class="scroll-track">
+    <div class="scroll-track" data-hero-extra={heroExtraTargets}>
       <div class="scroll-viewport">
         <div class="scene">
           <Hero prospect={p} />
@@ -85,7 +88,7 @@ const heroExtraTargets = 2; // Extra snap-targets for the hero typewriter scroll
         </div>
       </div>
       {/* Snap targets: in normal flow, creating scroll height and snap points */}
-      {Array.from({ length: sceneCount + heroExtraTargets }).map(() => (
+      {Array.from({ length: snapTargetCount }).map(() => (
         <div class="snap-target" aria-hidden="true"></div>
       ))}
     </div>
@@ -104,12 +107,23 @@ const heroExtraTargets = 2; // Extra snap-targets for the hero typewriter scroll
       const indicator = document.querySelector('[data-scroll-indicator]') as HTMLElement | null;
       const activated = new Set<number>();
 
-      // Weighted scene allocation: hero gets extra scroll space for its typewriter effect.
-      // Extra snap-targets increase total scroll height; the hero scene gets a proportionally
-      // larger share of the progress range. Other scenes are unaffected.
-      const snapCount = document.querySelectorAll('.snap-target').length;
-      const heroWeight = Math.max(1, snapCount - count + 1);
-      const totalWeight = heroWeight + (count - 1);
+      // Weighted scene allocation: hero gets extra scroll space for its typewriter effect;
+      // content scenes (mockup sections) get 2 snap targets each for start+end snapping.
+      const heroExtra = parseInt(track.dataset.heroExtra || '0', 10);
+
+      function sceneWeight(idx: number): number {
+        if (idx === 0) return 1 + heroExtra; // hero
+        if (idx === 1) return 1;             // calendar
+        if (idx === count - 1) return 1;     // CTA
+        return 2;                            // content sections with mockups
+      }
+
+      let totalWeight = 0;
+      for (let i = 0; i < count; i++) totalWeight += sceneWeight(i);
+
+      // Shift scene ranges by half a snap target so transitions fall BETWEEN snap points.
+      // This ensures the user never snaps to a blank screen during scene transitions.
+      const shift = 0.5 / totalWeight;
 
       function update() {
         const rect = track.getBoundingClientRect();
@@ -119,35 +133,58 @@ const heroExtraTargets = 2; // Extra snap-targets for the hero typewriter scroll
 
         // Fade scroll indicator during hero scene
         if (indicator) {
-          const heroSize = heroWeight / totalWeight;
+          const heroSize = sceneWeight(0) / totalWeight - shift;
           const heroLocal = Math.min(1, progress / heroSize);
           indicator.style.opacity = String(Math.max(0, 1 - heroLocal * 1.5));
         }
 
         scenes.forEach((scene, i) => {
-          const sceneSize = (i === 0 ? heroWeight : 1) / totalWeight;
-          const sceneStart = (i === 0 ? 0 : heroWeight + (i - 1)) / totalWeight;
-          const local = (progress - sceneStart) / sceneSize;
+          // Compute shifted scene range so boundaries fall between snap points
+          let cumW = 0;
+          for (let j = 0; j < i; j++) cumW += sceneWeight(j);
+          const baseStart = cumW / totalWeight;
+          const baseEnd = (cumW + sceneWeight(i)) / totalWeight;
+
+          let start: number, end: number;
+          if (i === 0) {
+            start = 0;
+            end = baseEnd - shift;
+          } else if (i === count - 1) {
+            start = baseStart - shift;
+            end = 1;
+          } else {
+            start = baseStart - shift;
+            end = baseEnd - shift;
+          }
+
+          const size = end - start;
+          const local = (progress - start) / size;
 
           let opacity = 0;
           let y = 30;
 
-          if (local < -0.15) {
+          // Sequential transitions: scene N fully fades out, then scene N+1 fades in.
+          // No dead zone — fade-out ends at local=1.0, fade-in starts at local=0.0.
+          // The blank moment between scenes falls between snap points (never snapped to).
+          const fadeInEnd = 0.08;
+          const holdEnd = 0.92;
+
+          if (local < 0) {
             // Not yet reached
             opacity = 0;
             y = 30;
-          } else if (local < 0) {
-            // Fade in (crossfade from previous scene)
-            const t = (local + 0.15) / 0.15;
+          } else if (local < fadeInEnd && i > 0) {
+            // Fade in (hero starts fully visible, no fade-in needed)
+            const t = local / fadeInEnd;
             opacity = t;
             y = 30 * (1 - t);
-          } else if (local <= 0.85 || i === count - 1) {
-            // Hold — last scene (CTA) never fades out; others hold until 85%
+          } else if (local <= holdEnd || i === count - 1) {
+            // Hold — last scene (CTA) never fades out
             opacity = 1;
             y = 0;
           } else if (local <= 1) {
             // Fade out
-            const t = (local - 0.85) / 0.15;
+            const t = (local - holdEnd) / (1 - holdEnd);
             opacity = 1 - t;
             y = -20 * t;
           } else {
@@ -184,8 +221,10 @@ const heroExtraTargets = 2; // Extra snap-targets for the hero typewriter scroll
                 if (s > maxStep) maxStep = s;
               });
 
-              // Map local progress 0.0–0.55 to progressive step reveals
-              const revealEnd = 0.55;
+              // Map local progress 0.0–0.50 to progressive step reveals;
+              // content scenes have weight 2 so steps complete by the first snap point,
+              // leaving the second snap point showing the fully-rendered mockup.
+              const revealEnd = 0.50;
               const stagger = maxStep > 0 ? revealEnd / maxStep : revealEnd;
 
               animSteps.forEach((el) => {
