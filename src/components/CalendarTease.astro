@@ -45,7 +45,7 @@ const stats = prospect.calendarStats;
   function animateCountUp(el: HTMLElement) {
     const target = parseInt(el.dataset.target || '0', 10);
     const suffix = el.dataset.suffix || '';
-    const duration = 1800;
+    const duration = 4500;
     const start = performance.now();
 
     function update(now: number) {
@@ -62,20 +62,37 @@ const stats = prospect.calendarStats;
     requestAnimationFrame(update);
   }
 
-  const grid = document.querySelector('.stats-grid');
-  if (grid) {
+  function initCountUp() {
+    const grid = document.querySelector('.stats-grid');
+    if (!grid) return;
+
+    let hasAnimated = false;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting && !hasAnimated) {
+            hasAnimated = true;
             const counters = grid.querySelectorAll<HTMLElement>('.countup');
             counters.forEach((el) => animateCountUp(el));
-            observer.unobserve(entry.target);
+            observer.disconnect();
           }
         });
       },
-      { threshold: 0.5 }
+      {
+        threshold: 0.5,
+        rootMargin: '0px 0px -100px 0px',
+      }
     );
     observer.observe(grid);
+  }
+
+  // Defer initialization so the observer isn't created while the element
+  // might still be in the initial viewport before the user has scrolled.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCountUp);
+  } else {
+    // DOM already parsed — wait one frame so layout is settled
+    requestAnimationFrame(() => requestAnimationFrame(initCountUp));
   }
 </script>
