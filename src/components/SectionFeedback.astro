@@ -27,10 +27,10 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
   </FadeInSection>
 
   <FadeInSection>
-    <MockupFrame title={`GitHub — ${org}/${repo} #247`}>
+    <MockupFrame title={`GitHub — ${org}/${repo} #247`} entrance="slide-left">
       <div>
         <!-- PR header bar -->
-        <div class="flex items-center gap-2 px-4 pt-2.5 pb-1.5 border-b border-white/[0.06]">
+        <div class="flex items-center gap-2 px-4 pt-2.5 pb-1.5 border-b border-white/[0.06]" data-anim-step="1">
           <svg class="w-3.5 h-3.5 text-white/50 flex-shrink-0" viewBox="0 0 16 16" fill="currentColor">
             <path d="M1.5 3.25a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zm5.677-.177L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5z" />
           </svg>
@@ -50,7 +50,7 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
         </div>
 
         <!-- Diff view -->
-        <div class="text-[9px] font-mono leading-4 border-b border-white/[0.06]">
+        <div class="text-[9px] font-mono leading-4 border-b border-white/[0.06]" data-anim-step="2">
           <div class="px-2.5 py-0.5 bg-white/[0.02] text-white/25">
             <span class="select-none mr-1.5 text-white/15">38</span>
             <span class="text-white/50">export async function</span> <span class="text-white/70">handleWebhook</span>(event: Stripe.Event) {'{'}
@@ -80,7 +80,7 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
         <!-- Review conversation -->
         <div class="px-4 py-3 space-y-3">
           <!-- Reviewer comment on code -->
-          <div class="flex items-start gap-2">
+          <div class="flex items-start gap-2" data-anim-step="3">
             <div class="w-6 h-6 rounded-full bg-white/20 flex-shrink-0 flex items-center justify-center text-[8px] font-bold text-white">{initial}</div>
             <div class="flex-1 min-w-0">
               <div class="border border-white/10 rounded-lg overflow-hidden">
@@ -99,7 +99,7 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
           </div>
 
           <!-- Tembo response with commits -->
-          <div class="flex items-start gap-2">
+          <div class="flex items-start gap-2" data-anim-step="4">
             <div class="w-6 h-6 rounded-full bg-white/20 flex-shrink-0 flex items-center justify-center text-[8px]">🐘</div>
             <div class="flex-1 min-w-0">
               <div class="border border-white/10 rounded-lg overflow-hidden">
@@ -110,14 +110,14 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
                 <div class="px-2.5 py-2">
                   <!-- Commit list -->
                   <div class="space-y-1 mb-2">
-                    <div class="flex items-center gap-1.5 text-[9px]">
+                    <div class="flex items-center gap-1.5 text-[9px]" data-anim-step="5">
                       <svg class="w-2.5 h-2.5 text-white/50 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                       </svg>
                       <code class="text-white/50 font-mono">a3f8d2c</code>
                       <span class="text-white/60">Add email fallback + handle missing customer fields</span>
                     </div>
-                    <div class="flex items-center gap-1.5 text-[9px]">
+                    <div class="flex items-center gap-1.5 text-[9px]" data-anim-step="6">
                       <svg class="w-2.5 h-2.5 text-white/50 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                       </svg>
@@ -131,7 +131,7 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
                   </p>
 
                   <!-- CI status -->
-                  <div class="mt-2 pt-2 border-t border-white/[0.06] flex items-center gap-2 text-[9px]">
+                  <div class="mt-2 pt-2 border-t border-white/[0.06] flex items-center gap-2 text-[9px]" data-anim-step="7">
                     <div class="flex items-center gap-1">
                       <svg class="w-2.5 h-2.5 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />

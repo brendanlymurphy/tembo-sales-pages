@@ -26,7 +26,7 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
   </FadeInSection>
 
   <FadeInSection>
-    <MockupFrame title="Slack">
+    <MockupFrame title="Slack" entrance="tilt-3d">
       <!-- Slack dark mode: bg #1A1D21, text #D1D2D3, muted #818385, border #35373B -->
       <div class="flex" style="background:#1A1D21; font-family: 'Lato', 'Inter', system-ui, sans-serif;">
 
@@ -81,7 +81,7 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
           <div class="flex-1 px-4 py-3 space-y-3">
 
             <!-- ===== Message 1: User ===== -->
-            <div class="flex items-start gap-2">
+            <div class="flex items-start gap-2" data-anim-step="1">
               <!-- Avatar: Slack uses rounded square, 36px, border-radius 4px -->
               <div class="w-[36px] h-[36px] flex-shrink-0 flex items-center justify-center text-[14px] font-bold" style="background:#6B4C9A; color:#fff; border-radius:4px;">
                 {initial}
@@ -98,7 +98,7 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
                   can you add rate limiting to the <code class="text-[12px] px-1 py-px rounded" style="background:#D1D2D30F; color:#D1D2D3; border-radius:3px; font-family:Monaco,Menlo,Consolas,monospace;">/users</code> endpoint in the <code class="text-[12px] px-1 py-px rounded" style="background:#D1D2D30F; color:#D1D2D3; border-radius:3px; font-family:Monaco,Menlo,Consolas,monospace;">{repo}</code> repo? We're getting hammered by scrapers and need a 100 req/min cap per API key.
                 </p>
                 <!-- Reactions -->
-                <div class="flex items-center gap-1.5 mt-1.5">
+                <div class="flex items-center gap-1.5 mt-1.5" data-anim-step="2" data-anim-type="pop">
                   <span class="inline-flex items-center gap-1 text-[12px] rounded-full px-1.5 py-0.5" style="background:#D1D2D30F; border:1px solid #D1D2D30F; border-radius:12px;">
                     👀 <span style="color:#818385;">1</span>
                   </span>
@@ -110,7 +110,7 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
             </div>
 
             <!-- ===== Message 2: Tembo Bot ===== -->
-            <div class="flex items-start gap-2">
+            <div class="flex items-start gap-2" data-anim-step="3">
               <!-- Tembo bot avatar -->
               <div class="w-[36px] h-[36px] flex-shrink-0 flex items-center justify-center" style="background:#2D6B4A; border-radius:4px;">
                 <span class="text-[16px]">🐘</span>
@@ -129,26 +129,26 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
                 <div class="mt-2 pl-3 py-1.5" style="border-left:4px solid #35373B;">
                   <p class="text-[13px] font-bold mb-1.5" style="color:#D1D2D3;">Task: Add rate limiting to /users endpoint</p>
                   <div class="space-y-0.5">
-                    <p class="text-[13px]" style="color:#ABABAB;">
+                    <p class="text-[13px]" style="color:#ABABAB;" data-anim-step="4">
                       <span style="color:#007a5a;">✓</span> Cloned <span class="font-mono" style="color:#D1D2D3;">{org}/{repo}</span>
                     </p>
-                    <p class="text-[13px]" style="color:#ABABAB;">
+                    <p class="text-[13px]" style="color:#ABABAB;" data-anim-step="5">
                       <span style="color:#007a5a;">✓</span> Added Redis-backed rate limiter middleware
                     </p>
-                    <p class="text-[13px]" style="color:#ABABAB;">
+                    <p class="text-[13px]" style="color:#ABABAB;" data-anim-step="6">
                       <span style="color:#007a5a;">✓</span> Configured 100 req/min per API key
                     </p>
-                    <p class="text-[13px]" style="color:#ABABAB;">
+                    <p class="text-[13px]" style="color:#ABABAB;" data-anim-step="7">
                       <span style="color:#007a5a;">✓</span> Tests passing — 8/8 assertions
                     </p>
-                    <p class="text-[13px]" style="color:#ABABAB;">
+                    <p class="text-[13px]" style="color:#ABABAB;" data-anim-step="8">
                       <span style="color:#007a5a;">✓</span> CI checks green
                     </p>
                   </div>
                 </div>
 
                 <!-- PR link attachment -->
-                <div class="mt-2 inline-flex items-center gap-2 rounded-lg px-3 py-2" style="background:#222529; border:1px solid #35373B; border-radius:8px;">
+                <div class="mt-2 inline-flex items-center gap-2 rounded-lg px-3 py-2" data-anim-step="9" style="background:#222529; border:1px solid #35373B; border-radius:8px;">
                   <!-- Git PR icon -->
                   <svg class="w-4 h-4 flex-shrink-0" style="color:#818385;" viewBox="0 0 16 16" fill="currentColor">
                     <path fill-rule="evenodd" d="M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z" />
@@ -160,7 +160,7 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
                 </div>
 
                 <!-- Thread reply indicator -->
-                <div class="flex items-center gap-1.5 mt-2 text-[12px] cursor-pointer">
+                <div class="flex items-center gap-1.5 mt-2 text-[12px] cursor-pointer" data-anim-step="10">
                   <div class="flex -space-x-1">
                     <div class="w-[18px] h-[18px] flex items-center justify-center text-[8px] font-bold" style="background:#6B4C9A; color:#fff; border-radius:3px; border:2px solid #1A1D21;">{initial}</div>
                     <div class="w-[18px] h-[18px] flex items-center justify-center text-[8px]" style="background:#2D6B4A; border-radius:3px; border:2px solid #1A1D21;">🐘</div>
