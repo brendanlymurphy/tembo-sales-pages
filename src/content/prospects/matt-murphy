@@ -1,0 +1,43 @@
+{
+  "slug": "matt-murphy",
+  "firstName": "Matt",
+  "lastName": "Murphy",
+  "fullName": "Matt Murphy",
+  "role": "Outreach Director",
+  "company": "Crossroads Church",
+  "companyLogo": null,
+  "targetAudience": [
+    "Engineering teams managing digital ministry platforms",
+    "Teams building and maintaining church apps and websites",
+    "Leaders looking to scale digital outreach without scaling headcount"
+  ],
+  "painPoints": [
+    "Small dev teams stretched thin across too many projects",
+    "Bug fixes and updates sitting in backlog for weeks",
+    "Manual coordination slowing down new feature launches"
+  ],
+  "repos": ["church-app", "website", "giving-platform", "volunteer-portal"],
+  "techStack": ["React", "Node.js", "PostgreSQL", "AWS"],
+  "heroHeadline": "Matt, scroll to see exactly how Tembo would work alongside Crossroads Church's engineering team...",
+  "heroSubtext": "We built this walkthrough specifically for your stack and workflow.",
+  "calendarStats": {
+    "prsOpened": 12,
+    "issuesClosed": 8,
+    "hoursReclaimed": 20
+  },
+  "sections": {
+    "how": true,
+    "codebase": true,
+    "multiRepo": true,
+    "automations": true,
+    "feedback": true,
+    "proof": true
+  },
+  "ctaType": "calendly",
+  "ctaUrl": "https://calendly.com/tembo/demo",
+  "ctaLabel": "Book a 15-min walkthrough",
+  "senderName": "Brendan",
+  "senderRole": "Growth @ Tembo",
+  "createdAt": "2026-04-03",
+  "expiresAt": null
+}
