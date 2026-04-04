@@ -16,17 +16,17 @@ const stats = prospect.calendarStats;
       If you want your team's output to look like this by the end of next week...
     </p>
 
-    <div class="grid grid-cols-3 gap-6 max-w-md mx-auto mb-12">
+    <div class="stats-grid grid grid-cols-3 gap-6 max-w-md mx-auto mb-12">
       <div class="text-center">
-        <p class="text-4xl font-bold text-black/[0.92]">{stats.prsOpened}</p>
+        <p class="text-4xl font-bold text-black/[0.92] countup" data-target={stats.prsOpened}>0</p>
         <p class="text-sm text-black/40 mt-1">PRs opened</p>
       </div>
       <div class="text-center">
-        <p class="text-4xl font-bold text-black/[0.92]">{stats.issuesClosed}</p>
+        <p class="text-4xl font-bold text-black/[0.92] countup" data-target={stats.issuesClosed}>0</p>
         <p class="text-sm text-black/40 mt-1">Issues closed</p>
       </div>
       <div class="text-center">
-        <p class="text-4xl font-bold text-black/[0.92]">{stats.hoursReclaimed}h</p>
+        <p class="text-4xl font-bold text-black/[0.92] countup" data-target={stats.hoursReclaimed} data-suffix="h">0h</p>
         <p class="text-sm text-black/40 mt-1">Reclaimed</p>
       </div>
     </div>
@@ -36,3 +36,71 @@ const stats = prospect.calendarStats;
     </p>
   </FadeInSection>
 </section>
+
+<script>
+  function easeOutQuart(t: number): number {
+    return 1 - Math.pow(1 - t, 4);
+  }
+
+  function animateCountUp(el: HTMLElement) {
+    const target = parseInt(el.dataset.target || '0', 10);
+    const suffix = el.dataset.suffix || '';
+    const duration = 4500;
+    const start = performance.now();
+
+    function update(now: number) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = easeOutQuart(progress);
+      const current = Math.round(eased * target);
+      el.textContent = current + suffix;
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      }
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  // The stats grid lives inside a sticky scroll-track where scenes are
+  // position:absolute and cross-fade via opacity. Standard scroll/intersection
+  // checks don't work because the element is always physically at viewport top.
+  //
+  // The scene controller adds "is-visible" to .fade-in-section children once a
+  // scene is on screen. We watch for that class to trigger the count-up — this
+  // is the only reliable signal that the user can actually see the section.
+  const grid = document.querySelector('.stats-grid');
+  if (grid) {
+    let hasAnimated = false;
+    const fadeParent = grid.closest('.fade-in-section');
+
+    function startCountUp() {
+      if (hasAnimated) return;
+      hasAnimated = true;
+      grid!.querySelectorAll<HTMLElement>('.countup').forEach((el) => animateCountUp(el));
+    }
+
+    if (fadeParent) {
+      // If already visible (e.g. reduced-motion fallback), start immediately
+      if (fadeParent.classList.contains('is-visible')) {
+        startCountUp();
+      } else {
+        // Watch for the scene controller to add "is-visible"
+        const mo = new MutationObserver((mutations) => {
+          for (const m of mutations) {
+            if (
+              m.type === 'attributes' &&
+              m.attributeName === 'class' &&
+              (m.target as HTMLElement).classList.contains('is-visible')
+            ) {
+              startCountUp();
+              mo.disconnect();
+              return;
+            }
+          }
+        });
+        mo.observe(fadeParent, { attributes: true, attributeFilter: ['class'] });
+      }
+    }
+  }
+</script>
