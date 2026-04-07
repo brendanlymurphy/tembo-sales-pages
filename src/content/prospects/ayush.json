@@ -1,0 +1,43 @@
+{
+  "slug": "ayush-parmar-test",
+  "firstName": "Ayush",
+  "lastName": "Parmar",
+  "fullName": "Ayush Parmar",
+  "role": "Consultant",
+  "company": "Deloitte",
+  "companyLogo": null,
+  "targetAudience": [
+    "Engineering teams delivering client software projects at scale",
+    "Platform teams managing multi-client technical infrastructure",
+    "Engineering leaders looking to accelerate delivery without growing headcount"
+  ],
+  "painPoints": [
+    "Developer time lost to repetitive boilerplate and manual PR workflows",
+    "Cross-project changes requiring coordination across multiple repositories",
+    "Client deadlines slipping due to slow code review and iteration cycles"
+  ],
+  "repos": ["client-portal", "data-platform", "api-gateway", "shared-components"],
+  "techStack": ["React", "Python", "Azure", "Terraform"],
+  "heroHeadline": "Ayush, scroll to see exactly how Tembo would work alongside Deloitte's engineering team...",
+  "heroSubtext": "We built this walkthrough specifically for your stack and workflow.",
+  "calendarStats": {
+    "prsOpened": 16,
+    "issuesClosed": 10,
+    "hoursReclaimed": 25
+  },
+  "sections": {
+    "how": true,
+    "codebase": true,
+    "multiRepo": true,
+    "automations": true,
+    "feedback": true,
+    "proof": true
+  },
+  "ctaType": "calendly",
+  "ctaUrl": "https://calendly.com/tembo/demo",
+  "ctaLabel": "Book a 15-min walkthrough",
+  "senderName": "Brendan",
+  "senderRole": "Growth @ Tembo",
+  "createdAt": "2026-04-03",
+  "expiresAt": null
+}
