@@ -18,7 +18,7 @@
   ],
   "repos": ["client-portal", "data-platform", "api-gateway", "shared-components"],
   "techStack": ["React", "Python", "Azure", "Terraform"],
-  "heroHeadline": "Ayush, scroll to see exactly how Tembo would work alongside Deloitte's engineering team...",
+  "heroHeadline": "hello how are you",
   "heroSubtext": "We built this walkthrough specifically for your stack and workflow.",
   "calendarStats": {
     "prsOpened": 16,
