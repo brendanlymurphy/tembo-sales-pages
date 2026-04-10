@@ -7,19 +7,19 @@
   "company": "Acme Corp",
   "companyLogo": null,
   "targetAudience": [
-    "Engineering teams shipping 50+ PRs/week",
-    "Platform teams managing multi-service architectures",
-    "Engineering leaders looking to 3x sprint velocity"
+    "Engineering teams looking to delegate more work to coding agents",
+    "Platform teams coordinating changes across multiple repositories",
+    "Engineering leaders who want their team reviewing PRs, not writing boilerplate"
   ],
   "painPoints": [
-    "Engineers context-switching between Slack, Linear, and GitHub",
-    "Production bugs sitting untriaged for hours",
-    "Cross-repo changes requiring manual coordination"
+    "Engineers spending time on repetitive tasks instead of high-leverage work",
+    "Production bugs sitting in the queue while the team sleeps",
+    "Cross-repo changes requiring manual coordination across teams"
   ],
   "repos": ["api", "web-app", "shared-lib", "docs"],
   "techStack": ["Next.js", "TypeScript", "PostgreSQL", "Terraform"],
-  "heroHeadline": "Connor, scroll to see exactly how Tembo would work alongside your engineering team...",
-  "heroSubtext": "We built this walkthrough specifically for your stack and workflow.",
+  "heroHeadline": "Connor, here's how your team would delegate engineering work to Tembo.",
+  "heroSubtext": "We built this walkthrough for your stack and workflow — no abstract pitch.",
   "calendarStats": {
     "prsOpened": 14,
     "issuesClosed": 9,
