@@ -32,10 +32,9 @@ const sceneCount = 3
   + (p.sections.automations ? 1 : 0)
   + (p.sections.feedback ? 1 : 0)
   + (p.sections.proof ? 1 : 0);
-const heroExtraTargets = 1; // Extra snap-targets for the hero (auto-type is scroll-locked, so 1 extra is enough)
-// Snap targets: hero gets 1+extra, calendar & CTA get 1 each, content scenes get 1 each (auto-animated, no second checkpoint needed)
-const contentSectionCount = sceneCount - 3; // sections with mockups (not hero, calendar, CTA)
-const snapTargetCount = (1 + heroExtraTargets) + 1 + contentSectionCount + 1;
+const heroExtraTargets = 0; // One snap target per scene — one mandatory stop each
+// Snap targets: exactly 1 per scene (hero, calendar, each content section, CTA)
+const snapTargetCount = sceneCount;
 ---
 
 <SalesPageLayout
