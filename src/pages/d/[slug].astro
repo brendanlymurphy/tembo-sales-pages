@@ -32,9 +32,9 @@ const sceneCount = 3
   + (p.sections.automations ? 1 : 0)
   + (p.sections.feedback ? 1 : 0)
   + (p.sections.proof ? 1 : 0);
-const heroExtraTargets = 0; // One snap target per scene — one mandatory stop each
-// Snap targets: exactly 1 per scene (hero, calendar, each content section, CTA)
-const snapTargetCount = sceneCount;
+const heroExtraTargets = 1; // Extra snap target so hero text finishes before transition
+// Snap targets: 1 per scene + extra for hero's scroll-typed text stop
+const snapTargetCount = sceneCount + heroExtraTargets;
 ---
 
 <SalesPageLayout
