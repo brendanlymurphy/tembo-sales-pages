@@ -49,6 +49,11 @@ const { title = '', variant = 'app', entrance } = Astro.props;
         const frame = bodyEl.closest('.mockup-frame') as HTMLElement;
         const bar = frame?.querySelector('.mockup-frame-bar') as HTMLElement;
         const barHeight = bar ? bar.offsetHeight : 0;
+        const section = frame?.closest('.sales-section') as HTMLElement;
+
+        // Reset aside layout so we measure in column mode first
+        if (section) section.classList.remove('layout-aside');
+
         const bodyWidth = bodyEl.clientWidth;
 
         // Width-based scale only (no height-based shrinking)
@@ -73,7 +78,6 @@ const { title = '', variant = 'app', entrance } = Astro.props;
 
         // Calculate max visible height for the mockup body so the frame
         // fits within the viewport with rounded corners and edge buffers.
-        const section = frame?.closest('.sales-section') as HTMLElement;
         let otherContentHeight = 0;
         if (section) {
           // Sum heights of siblings before the mockup's wrapper
@@ -89,9 +93,25 @@ const { title = '', variant = 'app', entrance } = Astro.props;
         const maxBodyHeight = Math.max(150, window.innerHeight - otherContentHeight - barHeight - screenBuffer);
 
         if (visualHeight > maxBodyHeight) {
-          bodyEl.style.maxHeight = `${maxBodyHeight}px`;
-          // Store the visual overflow so the scroll handler can drive scrollTop
-          bodyEl.dataset.mockupOverflow = String(Math.round(visualHeight - maxBodyHeight));
+          // On wide viewports, switch to side-by-side layout so the mockup
+          // can use the full viewport height instead of being squished below text.
+          if (window.innerWidth >= 768 && section) {
+            section.classList.add('layout-aside');
+            // In row layout, text is beside the mockup — only section padding limits height
+            const cs = getComputedStyle(section);
+            const sectionPadding = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+            const asideMaxBody = Math.max(150, window.innerHeight - barHeight - screenBuffer - sectionPadding);
+
+            if (visualHeight > asideMaxBody) {
+              bodyEl.style.maxHeight = `${asideMaxBody}px`;
+              // Store the visual overflow so the scroll handler can drive scrollTop
+              bodyEl.dataset.mockupOverflow = String(Math.round(visualHeight - asideMaxBody));
+            }
+          } else {
+            bodyEl.style.maxHeight = `${maxBodyHeight}px`;
+            // Store the visual overflow so the scroll handler can drive scrollTop
+            bodyEl.dataset.mockupOverflow = String(Math.round(visualHeight - maxBodyHeight));
+          }
         }
       };
 
