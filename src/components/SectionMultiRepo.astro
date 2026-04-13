@@ -32,119 +32,127 @@ const prData = [
 
   <FadeInSection>
     <MockupFrame title="GitHub" entrance="slide-right">
-      <!-- GitHub dark mode: bg #0d1117, surface #151b23, border #3d444d, text #f0f6fc, muted #9198a1 -->
-      <div style="background:#0d1117; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;">
+      <!-- GitHub dark mode: exact Primer dark theme colors -->
+      <div style="background:#0d1117; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; color:#e6edf3;">
 
         <!-- ===== PR HEADER ===== -->
-        <div class="px-5 pt-4 pb-3 border-b" style="border-color:#3d444d;" data-anim-step="1">
+        <div class="px-5 pt-4 pb-3" style="border-bottom:1px solid #30363d;" data-anim-step="1">
           <!-- Title row -->
           <div class="flex items-start gap-2">
-            <!-- PR icon (open = green) -->
-            <svg class="w-5 h-5 mt-0.5 flex-shrink-0" style="color:#3fb950;" viewBox="0 0 16 16" fill="currentColor">
-              <path d="M1.5 3.25a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zm5.677-.177L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z" />
-            </svg>
             <div class="flex-1 min-w-0">
-              <h3 class="text-[20px] leading-snug" style="color:#f0f6fc; font-weight:400;">
+              <h3 class="text-[20px] leading-snug" style="color:#e6edf3; font-weight:normal;">
                 Add user pagination across all services
-                <span class="ml-1" style="color:#9198a1; font-weight:300;">#247</span>
+                <span class="ml-1" style="color:#7d8590; font-weight:300;">#247</span>
               </h3>
               <!-- Status badge + branch info -->
-              <div class="flex items-center gap-2 mt-1.5 flex-wrap text-[12px]">
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-medium" style="background:#238636; color:#ffffff; border-radius:2em;">
-                  <svg class="w-3 h-3" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 3.25a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zm5.677-.177L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354z"/></svg>
+              <div class="flex items-center gap-2 mt-2 flex-wrap text-[14px]">
+                <span class="inline-flex items-center gap-[6px] px-[12px] py-[3px] rounded-full text-[14px] font-medium" style="background:#238636; color:#ffffff; border-radius:2em;">
+                  <!-- Open PR octicon -->
+                  <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854v4.792a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0-8.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"/><path d="M11 2.5h-1V4h1a1 1 0 0 1 1 1v5.628a2.251 2.251 0 1 0 1.5 0V5A2.5 2.5 0 0 0 11 2.5Zm1 10.25a.75.75 0 1 1 1.5 0 .75.75 0 0 1-1.5 0Z"/></svg>
                   Open
                 </span>
-                <span style="color:#9198a1;">
-                  <span class="font-semibold" style="color:#9198a1;">tembo[bot]</span> wants to merge into
-                  <code class="px-1.5 py-0.5 rounded text-[12px]" style="background:#388bfd1a; color:#4493f8; border-radius:6px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">main</code>
+                <span class="text-[14px]" style="color:#7d8590;">
+                  <span class="font-semibold" style="color:#e6edf3;">tembo[bot]</span> wants to merge into
+                  <span class="inline-flex items-center">
+                    <code class="px-[6px] py-[2px] text-[12px] font-normal" style="background:rgba(56,139,253,0.1); color:#58a6ff; border-radius:6px; font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;">main</code>
+                  </span>
                   from
-                  <code class="px-1.5 py-0.5 rounded text-[12px]" style="background:#388bfd1a; color:#4493f8; border-radius:6px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">tembo/eng-394</code>
+                  <span class="inline-flex items-center">
+                    <code class="px-[6px] py-[2px] text-[12px] font-normal" style="background:rgba(56,139,253,0.1); color:#58a6ff; border-radius:6px; font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;">tembo/eng-394</code>
+                  </span>
                 </span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- ===== TABS ===== -->
-        <div class="flex items-center gap-0 px-5 border-b" style="border-color:#3d444d;" data-anim-step="2">
-          <div class="px-3 py-2 text-[13px] font-semibold border-b-2" style="color:#f0f6fc; border-color:#f78166;">
+        <!-- ===== TABS (GitHub UnderlineNav) ===== -->
+        <div class="flex items-center gap-0 px-5" style="border-bottom:1px solid #30363d; background:#010409;" data-anim-step="2">
+          <!-- Active tab -->
+          <div class="flex items-center gap-[6px] px-4 py-[10px] text-[14px] font-semibold relative" style="color:#e6edf3;">
+            <svg class="w-4 h-4" style="color:#e6edf3;" fill="currentColor" viewBox="0 0 16 16"><path d="M1.5 2.75a.25.25 0 0 1 .25-.25h8.5a.25.25 0 0 1 .25.25v5.5a.25.25 0 0 1-.25.25h-3.5a.75.75 0 0 0-.53.22L3.5 11.44V9.25a.75.75 0 0 0-.75-.75h-1a.25.25 0 0 1-.25-.25Zm.25-1.75A1.75 1.75 0 0 0 0 2.75v5.5C0 9.216.784 10 1.75 10H2v1.543a1.458 1.458 0 0 0 2.487 1.03L7.061 10h3.189A1.75 1.75 0 0 0 12 8.25v-5.5A1.75 1.75 0 0 0 10.25 1ZM14.5 4.75a.25.25 0 0 0-.25-.25h-.5a.75.75 0 0 1 0-1.5h.5c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 14.25 12H14v1.543a1.457 1.457 0 0 1-2.487 1.03L9.22 12.28a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215l2.22 2.224V11.25a.75.75 0 0 1 .75-.75h.5a.25.25 0 0 0 .25-.25Z"/></svg>
             Conversation
+            <!-- Active indicator bar -->
+            <div class="absolute bottom-0 left-4 right-4 h-[2px] rounded-full" style="background:#f78166;"></div>
           </div>
-          <div class="px-3 py-2 text-[13px]" style="color:#9198a1;">
-            Commits <span class="ml-1 text-[11px] px-1.5 py-px rounded-full" style="background:#656c7633; color:#9198a1; border-radius:2em;">3</span>
+          <div class="flex items-center gap-[6px] px-4 py-[10px] text-[14px]" style="color:#7d8590;">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16"><path d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/></svg>
+            Commits
+            <span class="text-[12px] px-[6px] py-0 rounded-full min-w-[20px] text-center" style="background:#30363d; color:#e6edf3; border-radius:2em;">3</span>
           </div>
-          <div class="px-3 py-2 text-[13px]" style="color:#9198a1;">
-            Checks <span class="ml-1 text-[11px] px-1.5 py-px rounded-full" style="background:#656c7633; color:#9198a1; border-radius:2em;">9</span>
+          <div class="flex items-center gap-[6px] px-4 py-[10px] text-[14px]" style="color:#7d8590;">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16Zm3.78-9.72a.751.751 0 0 0-.018-1.042.751.751 0 0 0-1.042-.018L6.75 9.19 5.28 7.72a.751.751 0 0 0-1.042.018.751.751 0 0 0-.018 1.042l2 2a.75.75 0 0 0 1.06 0Z"/></svg>
+            Checks
+            <span class="text-[12px] px-[6px] py-0 rounded-full min-w-[20px] text-center" style="background:#30363d; color:#e6edf3; border-radius:2em;">9</span>
           </div>
-          <div class="px-3 py-2 text-[13px]" style="color:#9198a1;">
-            Files changed <span class="ml-1 text-[11px] px-1.5 py-px rounded-full" style="background:#656c7633; color:#9198a1; border-radius:2em;">12</span>
+          <div class="flex items-center gap-[6px] px-4 py-[10px] text-[14px]" style="color:#7d8590;">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16"><path d="M1 1.75C1 .784 1.784 0 2.75 0h7.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16H2.75A1.75 1.75 0 0 1 1 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25V4.664a.25.25 0 0 0-.073-.177l-2.914-2.914a.25.25 0 0 0-.177-.073ZM8 3.25a.75.75 0 0 1 .75.75v1.5h1.5a.75.75 0 0 1 0 1.5h-1.5v1.5a.75.75 0 0 1-1.5 0V7h-1.5a.75.75 0 0 1 0-1.5h1.5V4A.75.75 0 0 1 8 3.25Zm-3 8a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1-.75-.75Z"/></svg>
+            Files changed
+            <span class="text-[12px] px-[6px] py-0 rounded-full min-w-[20px] text-center" style="background:#30363d; color:#e6edf3; border-radius:2em;">12</span>
           </div>
         </div>
 
         <!-- ===== BODY: linked repos section ===== -->
-        <div class="px-5 py-3">
+        <div class="px-5 py-4">
           <!-- Linked repos header -->
-          <div class="flex items-center gap-2 mb-2.5" data-anim-step="3">
-            <svg class="w-4 h-4" style="color:#9198a1;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101" />
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.172 13.828a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.102 1.101" />
-            </svg>
-            <span class="text-[13px]" style="color:#9198a1;">Coordinated changes across {prData.length} repositories</span>
-            <code class="text-[11px] px-1.5 py-0.5 rounded" style="background:#388bfd1a; color:#4493f8; border-radius:6px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">ENG-394</code>
+          <div class="flex items-center gap-2 mb-3" data-anim-step="3">
+            <!-- Link icon (Octicon) -->
+            <svg class="w-4 h-4" style="color:#7d8590;" fill="currentColor" viewBox="0 0 16 16"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"/></svg>
+            <span class="text-[14px]" style="color:#7d8590;">Coordinated changes across {prData.length} repositories</span>
+            <code class="text-[12px] px-[6px] py-[2px]" style="background:rgba(56,139,253,0.1); color:#58a6ff; border-radius:6px; font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;">ENG-394</code>
           </div>
 
           <!-- PR rows -->
           <div class="space-y-2">
             {prData.map((pr, idx) => (
-              <div class="flex items-center gap-3 px-3 py-2.5 rounded-md" style="background:#151b23; border:1px solid #3d444d; border-radius:6px;" data-anim-step={String(4 + idx)} data-anim-type="slide-right">
+              <div class="flex items-center gap-3 px-4 py-3 rounded-md" style="background:#161b22; border:1px solid #30363d; border-radius:6px;" data-anim-step={String(4 + idx)} data-anim-type="slide-right">
                 <!-- Status icon -->
                 <div class="flex-shrink-0">
                   {pr.status === 'merged' ? (
-                    <svg class="w-4 h-4" style="color:#ab7df8;" viewBox="0 0 16 16" fill="currentColor">
-                      <path d="M5.45 5.154A4.25 4.25 0 004.25 7.5h1.5a2.75 2.75 0 01.896-2.03l-1.196-.316zM8 12.5a4.25 4.25 0 01-3.75-2.25l-1.299.75A5.75 5.75 0 008 14v-1.5zm3.75-5A4.25 4.25 0 008 5V3.5a5.75 5.75 0 015.049 3l-1.299.75A4.25 4.25 0 008 5z" />
-                      <circle cx="8" cy="3" r="1.5" /><circle cx="5" cy="13" r="1.5" /><circle cx="11" cy="13" r="1.5" />
+                    <svg class="w-[16px] h-[16px]" style="color:#a371f7;" viewBox="0 0 16 16" fill="currentColor">
+                      <path d="M5.45 5.154A4.25 4.25 0 0 0 4.75 6.5a.75.75 0 0 1-1.5 0 5.75 5.75 0 0 1 .692-2.708l.57 1.362ZM2.902 4.222a5.75 5.75 0 0 0-.882 3.028.75.75 0 0 1-1.5 0c0-1.378.312-2.693.884-3.862l1.498.834ZM8.25 12.75a.75.75 0 0 1 0 1.5 5.75 5.75 0 0 1-5.166-3.2l1.342-.67A4.25 4.25 0 0 0 8.25 12.75ZM14.5 7.5a.75.75 0 0 0-1.5 0 4.25 4.25 0 0 1-4.25 4.25.75.75 0 0 0 0 1.5A5.75 5.75 0 0 0 14.5 7.5Z"/>
+                      <circle cx="4.25" cy="2.5" r="2" /><circle cx="13.25" cy="2.5" r="2" /><circle cx="8.25" cy="14" r="2" />
                     </svg>
                   ) : (
-                    <svg class="w-4 h-4" style="color:#3fb950;" viewBox="0 0 16 16" fill="currentColor">
-                      <path d="M1.5 3.25a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zm5.677-.177L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5z" />
-                    </svg>
+                    <svg class="w-[16px] h-[16px]" style="color:#3fb950;" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854v4.792a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0-8.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"/><path d="M11 2.5h-1V4h1a1 1 0 0 1 1 1v5.628a2.251 2.251 0 1 0 1.5 0V5A2.5 2.5 0 0 0 11 2.5Zm1 10.25a.75.75 0 1 1 1.5 0 .75.75 0 0 1-1.5 0Z"/></svg>
                   )}
                 </div>
 
                 <!-- PR info -->
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center gap-2 text-[12px]">
-                    <span style="color:#9198a1; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">{org}/{pr.repo}</span>
-                    <span class="font-medium" style="color:#f0f6fc;">#{pr.num}</span>
+                    <span style="color:#7d8590; font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;">{org}/{pr.repo}</span>
+                    <span class="font-semibold" style="color:#e6edf3;">#{pr.num}</span>
                     {pr.status === 'merged' && (
-                      <span class="text-[10px] px-1.5 py-px rounded-full font-medium" style="background:#8957e5; color:#ffffff; border-radius:2em;">Merged</span>
+                      <span class="text-[12px] px-[8px] py-[1px] rounded-full font-medium" style="background:#8957e5; color:#ffffff; border-radius:2em;">Merged</span>
                     )}
                   </div>
-                  <p class="text-[13px] mt-0.5 truncate" style="color:#f0f6fc;">{pr.title}</p>
+                  <p class="text-[14px] mt-0.5 truncate" style="color:#e6edf3;">{pr.title}</p>
                 </div>
 
                 <!-- Checks + diff stats -->
                 <div class="flex items-center gap-3 flex-shrink-0">
                   <!-- Check status -->
                   <div class="flex items-center gap-1 text-[12px]" style="color:#3fb950;">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor">
-                      <path fill-rule="evenodd" d="M8 16A8 8 0 108 0a8 8 0 000 16zm3.78-9.72a.75.75 0 00-1.06-1.06L6.75 9.19 5.28 7.72a.75.75 0 00-1.06 1.06l2 2a.75.75 0 001.06 0l4.5-4.5z" />
+                    <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor">
+                      <path d="M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16Zm3.78-9.72a.751.751 0 0 0-.018-1.042.751.751 0 0 0-1.042-.018L6.75 9.19 5.28 7.72a.751.751 0 0 0-1.042.018.751.751 0 0 0-.018 1.042l2 2a.75.75 0 0 0 1.06 0Z" />
                     </svg>
                     <span>{pr.checks}/{pr.checks}</span>
                   </div>
                   <!-- Diff stat -->
-                  <div class="text-[12px]" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
+                  <div class="text-[12px]" style="font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;">
                     <span style="color:#3fb950;">+{pr.additions}</span>
-                    <span style="color:#9198a1;"> / </span>
+                    <span style="color:#7d8590;"> </span>
                     <span style="color:#f85149;">-{pr.deletions}</span>
                   </div>
-                  <!-- Diff stat bar -->
-                  <div class="flex gap-px flex-shrink-0">
+                  <!-- Diff stat bar (GitHub's 5-block indicator) -->
+                  <div class="flex gap-[2px] flex-shrink-0">
                     {Array.from({ length: 5 }).map((_, i) => {
                       const total = pr.additions + pr.deletions;
                       const greenBlocks = total > 0 ? Math.round((pr.additions / total) * 5) : 5;
-                      const color = i < greenBlocks ? '#3fb950' : '#f85149';
-                      return <div class="w-[6px] h-[6px] rounded-sm" style={`background:${color}; border-radius:1px;`} />;
+                      const isEmpty = pr.deletions === 0 && i >= Math.min(greenBlocks, 4);
+                      const color = isEmpty ? '#30363d' : (i < greenBlocks ? '#3fb950' : '#f85149');
+                      return <div class="w-[8px] h-[8px]" style={`background:${color}; border-radius:2px;`} />;
                     })}
                   </div>
                 </div>
@@ -153,24 +161,33 @@ const prData = [
           </div>
 
           <!-- All checks passed banner -->
-          <div class="mt-3 flex items-center gap-2 px-3 py-2 rounded-md" data-anim-step="7" style="background:#151b23; border:1px solid #3d444d; border-radius:6px;">
-            <svg class="w-4 h-4 flex-shrink-0" style="color:#3fb950;" viewBox="0 0 16 16" fill="currentColor">
-              <path fill-rule="evenodd" d="M8 16A8 8 0 108 0a8 8 0 000 16zm3.78-9.72a.75.75 0 00-1.06-1.06L6.75 9.19 5.28 7.72a.75.75 0 00-1.06 1.06l2 2a.75.75 0 001.06 0l4.5-4.5z" />
+          <div class="mt-3 flex items-center gap-2 px-4 py-3 rounded-md" data-anim-step="7" style="background:#161b22; border:1px solid #238636; border-radius:6px;">
+            <svg class="w-[16px] h-[16px] flex-shrink-0" style="color:#3fb950;" viewBox="0 0 16 16" fill="currentColor">
+              <path d="M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16Zm3.78-9.72a.751.751 0 0 0-.018-1.042.751.751 0 0 0-1.042-.018L6.75 9.19 5.28 7.72a.751.751 0 0 0-1.042.018.751.751 0 0 0-.018 1.042l2 2a.75.75 0 0 0 1.06 0Z" />
             </svg>
-            <span class="text-[13px] font-semibold" style="color:#f0f6fc;">All checks have passed</span>
-            <span class="ml-auto text-[12px]" style="color:#9198a1;">9 successful checks</span>
+            <div class="flex-1">
+              <span class="text-[14px] font-semibold" style="color:#e6edf3;">All checks have passed</span>
+              <span class="text-[14px] ml-2" style="color:#7d8590;">— 9 successful checks</span>
+            </div>
           </div>
 
           <!-- Merge button area -->
-          <div class="mt-3 flex items-center gap-2" data-anim-step="8">
-            <button class="inline-flex items-center gap-1.5 px-4 py-1.5 text-[13px] font-medium rounded-md" style="background:#238636; color:#ffffff; border:1px solid rgba(255,255,255,0.15); border-radius:6px;">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor"><path d="M5.45 5.154A4.25 4.25 0 004.25 7.5h1.5a2.75 2.75 0 01.896-2.03l-1.196-.316zM8 12.5a4.25 4.25 0 01-3.75-2.25l-1.299.75A5.75 5.75 0 008 14v-1.5zm3.75-5A4.25 4.25 0 008 5V3.5a5.75 5.75 0 015.049 3l-1.299.75z"/><circle cx="8" cy="3" r="1.5"/><circle cx="5" cy="13" r="1.5"/><circle cx="11" cy="13" r="1.5"/></svg>
-              Merge pull request
-            </button>
+          <div class="mt-3 flex items-center gap-3" data-anim-step="8">
+            <!-- Merge button with dropdown (GitHub style) -->
+            <div class="inline-flex items-center rounded-md overflow-hidden" style="border-radius:6px;">
+              <button class="inline-flex items-center gap-[6px] px-4 py-[5px] text-[14px] font-medium" style="background:#238636; color:#ffffff; border:1px solid rgba(240,246,252,0.1); border-right:none; border-radius:6px 0 0 6px;">
+                <!-- Merge icon -->
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="currentColor"><path d="M5.45 5.154A4.25 4.25 0 0 0 4.75 6.5a.75.75 0 0 1-1.5 0 5.75 5.75 0 0 1 .692-2.708l.57 1.362Z"/><circle cx="4.25" cy="2.5" r="2" /><circle cx="13.25" cy="2.5" r="2" /><circle cx="8.25" cy="14" r="2" /></svg>
+                Merge pull request
+              </button>
+              <button class="px-[10px] py-[5px]" style="background:#238636; color:#ffffff; border:1px solid rgba(240,246,252,0.1); border-left:1px solid rgba(255,255,255,0.2); border-radius:0 6px 6px 0;">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16"><path d="m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z"/></svg>
+              </button>
+            </div>
             <!-- Bot attribution -->
-            <div class="flex items-center gap-1.5 ml-2 text-[11px]" style="color:#9198a1;">
-              <div class="w-[16px] h-[16px] rounded-full flex items-center justify-center text-[8px]" style="background:rgba(255,255,255,0.1); border-radius:50%;">🐘</div>
-              <span>Opened by <span style="color:#f0f6fc;">tembo[bot]</span> · Linked to ENG-394</span>
+            <div class="flex items-center gap-2 text-[12px]" style="color:#7d8590;">
+              <img class="w-[20px] h-[20px] rounded-full" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff' style='background:%23333'%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='central' font-size='14'%3E🐘%3C/text%3E%3C/svg%3E" alt="tembo bot" style="border-radius:50%; background:#30363d;" />
+              <span>Opened by <span class="font-semibold" style="color:#e6edf3;">tembo[bot]</span> · Linked to ENG-394</span>
             </div>
           </div>
         </div>
