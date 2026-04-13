@@ -7,19 +7,19 @@
   "company": "Crossroads Church",
   "companyLogo": null,
   "targetAudience": [
-    "Engineering teams managing digital ministry platforms",
+    "Engineering teams running digital ministry platforms",
     "Teams building and maintaining church apps and websites",
-    "Leaders looking to scale digital outreach without scaling headcount"
+    "Leaders scaling digital outreach without scaling headcount"
   ],
   "painPoints": [
-    "Small dev teams stretched thin across too many projects",
-    "Bug fixes and updates sitting in backlog for weeks",
-    "Manual coordination slowing down new feature launches"
+    "Small dev team stretched thin across too many projects",
+    "Bug fixes and updates stuck in the backlog for weeks",
+    "Manual coordination slowing down feature launches"
   ],
   "repos": ["church-app", "website", "giving-platform", "volunteer-portal"],
   "techStack": ["React", "Node.js", "PostgreSQL", "AWS"],
-  "heroHeadline": "Matt, scroll to see exactly how Tembo would work alongside Crossroads Church's engineering team...",
-  "heroSubtext": "We built this walkthrough specifically for your stack and workflow.",
+  "heroHeadline": "Matt, this is Tembo working across Crossroads Church's repos.",
+  "heroSubtext": "Built for your stack and workflow. Not a generic demo.",
   "calendarStats": {
     "prsOpened": 12,
     "issuesClosed": 8,

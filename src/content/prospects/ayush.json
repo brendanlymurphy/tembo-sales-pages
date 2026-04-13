@@ -7,19 +7,19 @@
   "company": "Deloitte",
   "companyLogo": null,
   "targetAudience": [
-    "Engineering teams delivering client software projects at scale",
-    "Platform teams managing multi-client technical infrastructure",
-    "Engineering leaders looking to accelerate delivery without growing headcount"
+    "Engineering teams delivering client projects at scale",
+    "Platform teams managing multi-client infrastructure",
+    "Engineering leaders shipping faster without growing headcount"
   ],
   "painPoints": [
-    "Developer time lost to repetitive boilerplate and manual PR workflows",
-    "Cross-project changes requiring coordination across multiple repositories",
-    "Client deadlines slipping due to slow code review and iteration cycles"
+    "Developer hours burned on boilerplate and manual PR workflows",
+    "Cross-project changes that need coordination across repos",
+    "Client deadlines slipping because code review and iteration take too long"
   ],
   "repos": ["client-portal", "data-platform", "api-gateway", "shared-components"],
   "techStack": ["React", "Python", "Azure", "Terraform"],
-  "heroHeadline": "Ayush, scroll to see exactly how Tembo would work alongside Deloitte's engineering team...",
-  "heroSubtext": "We built this walkthrough specifically for your stack and workflow.",
+  "heroHeadline": "Ayush, this is Tembo running alongside Deloitte's engineering team.",
+  "heroSubtext": "Built for your stack and workflow. Not a generic demo.",
   "calendarStats": {
     "prsOpened": 16,
     "issuesClosed": 10,
