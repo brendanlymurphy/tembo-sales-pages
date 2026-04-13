@@ -24,76 +24,75 @@ const { prospect } = Astro.props;
 
   <FadeInSection>
     <MockupFrame title={`Tembo — ${prospect.company} Dashboard`} entrance="float-up">
-      <div>
+      <div style="background:#0F0F0F; font-family: Inter, system-ui, sans-serif; color:#fff;">
         <!-- Dashboard header -->
-        <div class="flex items-center justify-between px-5 pt-4 pb-3 border-b border-white/[0.06]" data-anim-step="1">
+        <div class="flex items-center justify-between px-5 pt-4 pb-3" style="border-bottom:1px solid rgba(255,255,255,0.06);" data-anim-step="1">
           <div class="flex items-center gap-3">
-            <h3 class="text-[14px] font-medium text-white">Weekly Report</h3>
-            <span class="text-[11px] text-white/30">Mar 24 – Mar 30, 2026</span>
+            <h3 class="text-[15px] font-semibold" style="color:#f0f0f0;">Weekly Report</h3>
+            <span class="text-[12px]" style="color:rgba(255,255,255,0.3);">Mar 24 – Mar 30, 2026</span>
           </div>
-          <div class="flex items-center gap-2 text-[11px] text-white/40">
-            <span class="px-2 py-1 rounded bg-white/[0.06] text-white/60">This week</span>
-            <span class="px-2 py-1 rounded hover:bg-white/[0.06]">Last week</span>
-            <span class="px-2 py-1 rounded hover:bg-white/[0.06]">30 days</span>
+          <div class="flex items-center gap-[2px] text-[12px] rounded-md overflow-hidden" style="border:1px solid rgba(255,255,255,0.08); border-radius:6px;">
+            <span class="px-3 py-[5px]" style="background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.7);">This week</span>
+            <span class="px-3 py-[5px]" style="color:rgba(255,255,255,0.35);">Last week</span>
+            <span class="px-3 py-[5px]" style="color:rgba(255,255,255,0.35);">30 days</span>
           </div>
         </div>
 
         <div class="px-5 py-4">
           <!-- Stats grid -->
-          <div class="grid grid-cols-4 gap-2.5 mb-5">
-            <div class="p-3 rounded-lg bg-white/[0.03] border border-white/[0.06]" data-anim-step="2" data-anim-type="pop">
-              <div class="flex items-center gap-1.5 mb-1">
-                <svg class="w-3.5 h-3.5 text-white/40" viewBox="0 0 16 16" fill="currentColor">
-                  <path d="M1.5 3.25a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zm5.677-.177L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5z" />
+          <div class="grid grid-cols-4 gap-3 mb-5">
+            <div class="p-3 rounded-lg" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:8px;" data-anim-step="2" data-anim-type="pop">
+              <div class="flex items-center gap-[6px] mb-1.5">
+                <svg class="w-[14px] h-[14px]" style="color:#0083f5;" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854v4.792a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0-8.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"/><path d="M11 2.5h-1V4h1a1 1 0 0 1 1 1v5.628a2.251 2.251 0 1 0 1.5 0V5A2.5 2.5 0 0 0 11 2.5Zm1 10.25a.75.75 0 1 1 1.5 0 .75.75 0 0 1-1.5 0Z"/>
                 </svg>
-                <span class="text-[10px] text-white/40">PRs merged</span>
+                <span class="text-[11px]" style="color:rgba(255,255,255,0.4);">PRs merged</span>
               </div>
-              <p class="text-xl font-semibold text-white">47</p>
-              <p class="text-[10px] text-white/40 mt-0.5">↑ 18% vs last week</p>
+              <p class="text-[22px] font-semibold" style="color:#f0f0f0;">47</p>
+              <p class="text-[11px] mt-1" style="color:#3fb950;">↑ 18% <span style="color:rgba(255,255,255,0.3);">vs last week</span></p>
             </div>
-            <div class="p-3 rounded-lg bg-white/[0.03] border border-white/[0.06]" data-anim-step="3" data-anim-type="pop">
-              <div class="flex items-center gap-1.5 mb-1">
-                <svg class="w-3.5 h-3.5 text-white/40" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2L1.5 20h21L12 2zm0 3.462L18.93 18.5H5.076L12 5.462zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/>
-                </svg>
-                <span class="text-[10px] text-white/40">Bugs auto-fixed</span>
+            <div class="p-3 rounded-lg" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:8px;" data-anim-step="3" data-anim-type="pop">
+              <div class="flex items-center gap-[6px] mb-1.5">
+                <!-- Sentry-style bug icon -->
+                <svg class="w-[14px] h-[14px]" style="color:#FB4226;" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                <span class="text-[11px]" style="color:rgba(255,255,255,0.4);">Bugs auto-fixed</span>
               </div>
-              <p class="text-xl font-semibold text-white">23</p>
-              <p class="text-[10px] text-white/40 mt-0.5">↑ 8% vs last week</p>
+              <p class="text-[22px] font-semibold" style="color:#f0f0f0;">23</p>
+              <p class="text-[11px] mt-1" style="color:#3fb950;">↑ 8% <span style="color:rgba(255,255,255,0.3);">vs last week</span></p>
             </div>
-            <div class="p-3 rounded-lg bg-white/[0.03] border border-white/[0.06]" data-anim-step="4" data-anim-type="pop">
-              <div class="flex items-center gap-1.5 mb-1">
-                <svg class="w-3.5 h-3.5 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <div class="p-3 rounded-lg" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:8px;" data-anim-step="4" data-anim-type="pop">
+              <div class="flex items-center gap-[6px] mb-1.5">
+                <svg class="w-[14px] h-[14px]" style="color:#00d9e0;" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                 </svg>
-                <span class="text-[10px] text-white/40">Hours saved</span>
+                <span class="text-[11px]" style="color:rgba(255,255,255,0.4);">Hours saved</span>
               </div>
-              <p class="text-xl font-semibold text-white">156</p>
-              <p class="text-[10px] text-white/30 mt-0.5">~$23k eng cost saved</p>
+              <p class="text-[22px] font-semibold" style="color:#f0f0f0;">156</p>
+              <p class="text-[11px] mt-1" style="color:rgba(255,255,255,0.3);">~$23k eng cost saved</p>
             </div>
-            <div class="p-3 rounded-lg bg-white/[0.03] border border-white/[0.06]" data-anim-step="5" data-anim-type="pop">
-              <div class="flex items-center gap-1.5 mb-1">
-                <svg class="w-3.5 h-3.5 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            <div class="p-3 rounded-lg" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:8px;" data-anim-step="5" data-anim-type="pop">
+              <div class="flex items-center gap-[6px] mb-1.5">
+                <svg class="w-[14px] h-[14px]" style="color:#3fb950;" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
                 </svg>
-                <span class="text-[10px] text-white/40">Incidents</span>
+                <span class="text-[11px]" style="color:rgba(255,255,255,0.4);">Incidents</span>
               </div>
-              <p class="text-xl font-semibold text-white">0</p>
-              <p class="text-[10px] text-white/30 mt-0.5">From generated code</p>
+              <p class="text-[22px] font-semibold" style="color:#f0f0f0;">0</p>
+              <p class="text-[11px] mt-1" style="color:rgba(255,255,255,0.3);">From generated code</p>
             </div>
           </div>
 
           <!-- Activity chart (CSS-only bar chart) -->
-          <div class="mb-5" data-anim-step="6">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] text-white/40 font-medium">Tasks completed per day</span>
-              <div class="flex items-center gap-3 text-[10px]">
-                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-white/50"></span> <span class="text-white/30">PRs</span></span>
-                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-white/30"></span> <span class="text-white/30">Bug fixes</span></span>
-                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-white/15"></span> <span class="text-white/30">Reviews</span></span>
+          <div class="mb-5 p-4 rounded-lg" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); border-radius:8px;" data-anim-step="6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[12px] font-medium" style="color:rgba(255,255,255,0.5);">Tasks completed per day</span>
+              <div class="flex items-center gap-4 text-[11px]">
+                <span class="flex items-center gap-[6px]"><span class="w-[8px] h-[8px] rounded-sm" style="background:#0083f5;"></span> <span style="color:rgba(255,255,255,0.35);">PRs</span></span>
+                <span class="flex items-center gap-[6px]"><span class="w-[8px] h-[8px] rounded-sm" style="background:#FB4226;"></span> <span style="color:rgba(255,255,255,0.35);">Bug fixes</span></span>
+                <span class="flex items-center gap-[6px]"><span class="w-[8px] h-[8px] rounded-sm" style="background:#00d9e0;"></span> <span style="color:rgba(255,255,255,0.35);">Reviews</span></span>
               </div>
             </div>
-            <div class="flex items-end gap-1.5 h-16">
+            <div class="flex items-end gap-2 h-20">
               {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, i) => {
                 const heights = [
                   [28, 12, 16],
@@ -106,13 +105,13 @@ const { prospect } = Astro.props;
                 ];
                 const [pr, bug, review] = heights[i];
                 return (
-                  <div class="flex-1 flex flex-col items-center gap-0.5">
-                    <div class="w-full flex flex-col gap-[1px]">
-                      <div class="w-full rounded-t-sm bg-white/15" style={`height: ${review}%`}></div>
-                      <div class="w-full bg-white/30" style={`height: ${bug}%`}></div>
-                      <div class="w-full rounded-b-sm bg-white/50" style={`height: ${pr}%`}></div>
+                  <div class="flex-1 flex flex-col items-center gap-1">
+                    <div class="w-full flex flex-col gap-[1px] rounded-sm overflow-hidden" data-anim-type="grow">
+                      <div class="w-full" style={`height: ${review}%; background:#00d9e0; border-radius:2px 2px 0 0;`}></div>
+                      <div class="w-full" style={`height: ${bug}%; background:#FB4226;`}></div>
+                      <div class="w-full" style={`height: ${pr}%; background:#0083f5; border-radius:0 0 2px 2px;`}></div>
                     </div>
-                    <span class="text-[9px] text-white/25 mt-1">{day}</span>
+                    <span class="text-[10px] mt-[2px]" style="color:rgba(255,255,255,0.2);">{day}</span>
                   </div>
                 );
               })}
@@ -120,63 +119,55 @@ const { prospect } = Astro.props;
           </div>
 
           <!-- Recent activity feed -->
-          <div class="border-t border-white/[0.06] pt-3" data-anim-step="7">
-            <p class="text-[11px] text-white/40 font-medium uppercase tracking-wider mb-2.5">Latest activity</p>
-            <div class="space-y-2">
-              <div class="flex items-start gap-2.5 text-[11px]">
-                <div class="w-5 h-5 rounded bg-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <svg class="w-2.5 h-2.5 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                  </svg>
+          <div class="pt-0" data-anim-step="7">
+            <p class="text-[12px] font-medium uppercase tracking-wider mb-3" style="color:rgba(255,255,255,0.35);">Latest activity</p>
+            <div class="space-y-[6px]">
+              <div class="flex items-start gap-3 text-[12px] p-2.5 rounded-md" style="background:rgba(255,255,255,0.02);">
+                <div class="w-[22px] h-[22px] rounded-md flex items-center justify-center flex-shrink-0 mt-[1px]" style="background:rgba(63,185,80,0.1); border-radius:5px;">
+                  <svg class="w-3 h-3" style="color:#3fb950;" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
                 </div>
                 <div class="flex-1">
-                  <span class="text-white/60">Auto-fixed <span class="text-white font-medium font-mono">TypeError</span> in payment webhook</span>
-                  <span class="text-white/25 ml-1">· PR #251 merged</span>
+                  <span style="color:rgba(255,255,255,0.6);">Auto-fixed <span class="font-medium" style="color:rgba(255,255,255,0.8); font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,monospace; font-size:11px;">TypeError</span> in payment webhook</span>
+                  <span style="color:rgba(255,255,255,0.2);"> · PR #251 merged</span>
                 </div>
-                <span class="text-white/25 flex-shrink-0">2h ago</span>
+                <span class="flex-shrink-0" style="color:rgba(255,255,255,0.2);">2h ago</span>
               </div>
-              <div class="flex items-start gap-2.5 text-[11px]">
-                <div class="w-5 h-5 rounded bg-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <svg class="w-2.5 h-2.5 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                  </svg>
+              <div class="flex items-start gap-3 text-[12px] p-2.5 rounded-md" style="background:rgba(255,255,255,0.02);">
+                <div class="w-[22px] h-[22px] rounded-md flex items-center justify-center flex-shrink-0 mt-[1px]" style="background:rgba(0,131,245,0.1); border-radius:5px;">
+                  <svg class="w-3 h-3" style="color:#0083f5;" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg>
                 </div>
                 <div class="flex-1">
-                  <span class="text-white/60">Reviewed 3 PRs — approved 2, left comments on 1</span>
+                  <span style="color:rgba(255,255,255,0.6);">Reviewed 3 PRs — approved 2, left comments on 1</span>
                 </div>
-                <span class="text-white/25 flex-shrink-0">4h ago</span>
+                <span class="flex-shrink-0" style="color:rgba(255,255,255,0.2);">4h ago</span>
               </div>
-              <div class="flex items-start gap-2.5 text-[11px]">
-                <div class="w-5 h-5 rounded bg-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <svg class="w-2.5 h-2.5 text-white/40" viewBox="0 0 16 16" fill="currentColor">
-                    <path d="M5.45 5.154A4.25 4.25 0 004.25 7.5h1.5a2.75 2.75 0 01.896-2.03l-1.196-.316zM8 12.5a4.25 4.25 0 01-3.75-2.25l-1.299.75A5.75 5.75 0 008 14v-1.5z" />
-                    <circle cx="8" cy="3" r="1.5" /><circle cx="5" cy="13" r="1.5" /><circle cx="11" cy="13" r="1.5" />
+              <div class="flex items-start gap-3 text-[12px] p-2.5 rounded-md" style="background:rgba(255,255,255,0.02);">
+                <div class="w-[22px] h-[22px] rounded-md flex items-center justify-center flex-shrink-0 mt-[1px]" style="background:rgba(0,131,245,0.1); border-radius:5px;">
+                  <svg class="w-3 h-3" style="color:#0083f5;" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Z"/><path d="M11 2.5h-1V4h1a1 1 0 0 1 1 1v5.628a2.251 2.251 0 1 0 1.5 0V5A2.5 2.5 0 0 0 11 2.5Z"/>
                   </svg>
                 </div>
                 <div class="flex-1">
-                  <span class="text-white/60">Shipped pagination across <span class="font-medium text-white/80">4 repos</span> from Linear ENG-394</span>
+                  <span style="color:rgba(255,255,255,0.6);">Shipped pagination across <span class="font-medium" style="color:rgba(255,255,255,0.8);">4 repos</span> from Linear ENG-394</span>
                 </div>
-                <span class="text-white/25 flex-shrink-0">6h ago</span>
+                <span class="flex-shrink-0" style="color:rgba(255,255,255,0.2);">6h ago</span>
               </div>
-              <div class="flex items-start gap-2.5 text-[11px]">
-                <div class="w-5 h-5 rounded bg-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <svg class="w-2.5 h-2.5 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                  </svg>
+              <div class="flex items-start gap-3 text-[12px] p-2.5 rounded-md" style="background:rgba(255,255,255,0.02);">
+                <div class="w-[22px] h-[22px] rounded-md flex items-center justify-center flex-shrink-0 mt-[1px]" style="background:rgba(63,185,80,0.1); border-radius:5px;">
+                  <svg class="w-3 h-3" style="color:#3fb950;" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
                 </div>
                 <div class="flex-1">
-                  <span class="text-white/60">Security scan complete — <span class="font-medium text-white/70">0 vulnerabilities</span> found</span>
+                  <span style="color:rgba(255,255,255,0.6);">Security scan complete — <span class="font-medium" style="color:rgba(255,255,255,0.7);">0 vulnerabilities</span> found</span>
                 </div>
-                <span class="text-white/25 flex-shrink-0">1d ago</span>
+                <span class="flex-shrink-0" style="color:rgba(255,255,255,0.2);">1d ago</span>
               </div>
             </div>
           </div>
 
           <!-- Customer logos -->
-          <div class="border-t border-white/[0.06] mt-4 pt-3" data-anim-step="8">
-            <p class="text-[11px] text-white/25 text-center">
-              Running thousands of daily tasks for teams at <span class="text-white/40">Tilt</span>, <span class="text-white/40">Firework</span>, <span class="text-white/40">Conduit</span>, <span class="text-white/40">Kernel</span>, and more
+          <div class="mt-4 pt-3" style="border-top:1px solid rgba(255,255,255,0.06);" data-anim-step="8">
+            <p class="text-[12px] text-center" style="color:rgba(255,255,255,0.2);">
+              Running thousands of daily tasks for teams at <span style="color:rgba(255,255,255,0.35);">Tilt</span>, <span style="color:rgba(255,255,255,0.35);">Firework</span>, <span style="color:rgba(255,255,255,0.35);">Conduit</span>, <span style="color:rgba(255,255,255,0.35);">Kernel</span>, and more
             </p>
           </div>
         </div>
