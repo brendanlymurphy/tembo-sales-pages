@@ -7,19 +7,19 @@
   "company": "Acme Corp",
   "companyLogo": null,
   "targetAudience": [
-    "Engineering teams looking to delegate more work to coding agents",
-    "Platform teams coordinating changes across multiple repositories",
+    "Engineering teams that want agents shipping code, not just suggesting it",
+    "Platform teams coordinating changes across multiple repos",
     "Engineering leaders who want their team reviewing PRs, not writing boilerplate"
   ],
   "painPoints": [
-    "Engineers spending time on repetitive tasks instead of high-leverage work",
+    "Engineers stuck on repetitive work instead of high-leverage problems",
     "Production bugs sitting in the queue while the team sleeps",
-    "Cross-repo changes requiring manual coordination across teams"
+    "Cross-repo changes that take days of manual coordination"
   ],
   "repos": ["api", "web-app", "shared-lib", "docs"],
   "techStack": ["Next.js", "TypeScript", "PostgreSQL", "Terraform"],
-  "heroHeadline": "Connor, here's how your team would delegate engineering work to Tembo.",
-  "heroSubtext": "We built this walkthrough for your stack and workflow — no abstract pitch.",
+  "heroHeadline": "Connor, this is how your team delegates to Tembo.",
+  "heroSubtext": "Built for your stack. Your workflow. No generic demo.",
   "calendarStats": {
     "prsOpened": 14,
     "issuesClosed": 9,
