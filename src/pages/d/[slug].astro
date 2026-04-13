@@ -212,7 +212,8 @@ const snapTargetCount = (1 + heroExtraTargets) + 1 + contentSectionCount * 2 + 1
 
           // Drive scroll-based mockup element step animations
           const animSteps = scene.querySelectorAll('[data-anim-step]');
-          if (animSteps.length > 0) {
+          const hasSteps = animSteps.length > 0;
+          if (hasSteps) {
             if (opacity > 0.3) {
               // Find max step number in this scene
               let maxStep = 0;
@@ -237,6 +238,26 @@ const snapTargetCount = (1 + heroExtraTargets) + 1 + contentSectionCount * 2 + 1
               animSteps.forEach((el) => el.classList.remove('step-active'));
             }
           }
+
+          // Scroll-driven mockup content reveal: when a mockup body is taller
+          // than its max-height, drive scrollTop from page scroll so the viewer
+          // sees all content without a nested scrollbar.
+          const mockupBodies = scene.querySelectorAll<HTMLElement>('.mockup-frame-body[data-mockup-overflow]');
+          mockupBodies.forEach((bodyEl) => {
+            const overflow = parseFloat(bodyEl.dataset.mockupOverflow || '0');
+            if (overflow <= 0) return;
+
+            if (opacity > 0.3) {
+              // Start scrolling after step animations finish (0.5) or right
+              // after fade-in (0.08) if there are no step animations.
+              const scrollStart = hasSteps ? 0.5 : fadeInEnd;
+              const scrollEnd = 0.85;
+              const scrollProgress = Math.max(0, Math.min(1, (local - scrollStart) / (scrollEnd - scrollStart)));
+              bodyEl.scrollTop = overflow * scrollProgress;
+            } else {
+              bodyEl.scrollTop = 0;
+            }
+          });
         });
       }
 

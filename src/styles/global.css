@@ -37,6 +37,7 @@
   .mockup-frame-body {
     overflow: hidden;
     border-radius: 0 0 1rem 1rem;
+    scroll-behavior: auto;
   }
   .mockup-scale-inner {
     transform-origin: top left;
@@ -116,6 +117,20 @@
     flex-direction: column;
     max-height: calc(100vh - 2rem);
     box-sizing: border-box;
+  }
+  /* Let mockup wrapper + frame shrink within the scene flex layout */
+  .scene .fade-in-section:has(.mockup-frame) {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .scene .mockup-frame {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .scene .mockup-frame-body {
+    min-height: 0;
   }
   @media (min-height: 800px) {
     .scene .sales-section {
