@@ -37,6 +37,7 @@
   .mockup-frame-body {
     overflow: hidden;
     border-radius: 0 0 1rem 1rem;
+    scroll-behavior: auto;
   }
   .mockup-scale-inner {
     transform-origin: top left;
@@ -116,6 +117,40 @@
     flex-direction: column;
     max-height: calc(100vh - 2rem);
     box-sizing: border-box;
+  }
+  /* Let mockup wrapper + frame shrink within the scene flex layout */
+  .scene .fade-in-section:has(.mockup-frame) {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .scene .mockup-frame {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .scene .mockup-frame-body {
+    min-height: 0;
+  }
+  /* Side-by-side layout when mockup overflows vertical stacking (desktop) */
+  @media (min-width: 768px) {
+    .scene .sales-section.layout-aside {
+      flex-direction: row;
+      align-items: center;
+      gap: 2rem;
+      max-width: 72rem;
+    }
+    .scene .sales-section.layout-aside > .fade-in-section:first-child {
+      flex: 0 0 35%;
+      max-width: 35%;
+    }
+    .scene .sales-section.layout-aside > .fade-in-section:has(.mockup-frame) {
+      flex: 1 1 0%;
+      min-width: 0;
+    }
+    .scene .sales-section.layout-aside .mockup-frame {
+      margin-bottom: 0;
+    }
   }
   @media (min-height: 800px) {
     .scene .sales-section {
