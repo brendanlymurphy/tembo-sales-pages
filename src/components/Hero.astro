@@ -181,8 +181,7 @@ const scrollTypeText = scrollParts.join(' ');
     let totalW = 0;
     for (let i = 0; i < count; i++) {
       if (i === 0) totalW += heroW;
-      else if (i === 1 || i === count - 1) totalW += 1;
-      else totalW += 2; // content scenes with mockups
+      else totalW += 1; // all scenes: 1 snap target each
     }
     const heroShift = 0.5 / totalW; // transition shift (matches scroll controller)
     const heroSize = heroW / totalW - heroShift;

@@ -15,14 +15,12 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
 
 <section class="sales-section">
   <FadeInSection>
-    <p class="text-sm font-medium text-black/50 uppercase tracking-widest mb-4">Step 5</p>
+    <p class="text-sm font-medium text-black/50 uppercase tracking-widest mb-3">Step 5</p>
     <h2 class="section-headline">
       Iterate like you would<br /><span class="gradient-text">with any teammate.</span>
     </h2>
-    <p class="section-body mb-6">
-      Not quite right? Just tag @tembo on the PR. It reads your feedback,
-      updates the code, and pushes new commits. Your team's role shifts from
-      writing code to reviewing completed work.
+    <p class="section-body mb-3">
+      Tag @tembo on the PR with feedback. It updates the code and pushes new commits.
     </p>
   </FadeInSection>
 
@@ -96,17 +94,12 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
           <div class="flex" style="background:rgba(63,185,80,0.15);">
             <span class="inline-block w-[40px] text-right px-2 py-[1px] select-none" style="border-right:1px solid #30363d; min-width:40px;"></span>
             <span class="inline-block w-[40px] text-right px-2 py-[1px] select-none" style="color:#3fb950; border-right:1px solid #30363d; background:rgba(63,185,80,0.1); min-width:40px;">40</span>
-            <span class="flex-1 px-3 py-[1px]" style="color:#3fb950;">{'+ '}if (!customer) {'{'}</span>
-          </div>
-          <div class="flex" style="background:rgba(63,185,80,0.15);">
-            <span class="inline-block w-[40px] text-right px-2 py-[1px] select-none" style="border-right:1px solid #30363d; min-width:40px;"></span>
-            <span class="inline-block w-[40px] text-right px-2 py-[1px] select-none" style="color:#3fb950; border-right:1px solid #30363d; background:rgba(63,185,80,0.1); min-width:40px;">41</span>
-            <span class="flex-1 px-3 py-[1px]" style="color:#3fb950;">{'+ '}  logger.<span style="color:#d2a8ff;">warn</span>(<span style="color:#a5d6ff;">'Webhook missing customer'</span>, {'{'} eventId: event.id {'}'});</span>
+            <span class="flex-1 px-3 py-[1px]" style="color:#3fb950;">{'+ '}if (!customer) return logger.<span style="color:#d2a8ff;">warn</span>(<span style="color:#a5d6ff;">'Missing customer'</span>, {'{'} eventId {'}'});</span>
           </div>
         </div>
 
         <!-- Review conversation (GitHub timeline) -->
-        <div class="px-5 py-4 space-y-3">
+        <div class="px-5 py-3 space-y-2">
           <!-- Reviewer comment — GitHub review comment card -->
           <div class="flex items-start gap-3" data-anim-step="3">
             <!-- GitHub uses circular avatars -->
@@ -133,7 +126,7 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
 
           <!-- Tembo bot response with commits -->
           <div class="flex items-start gap-3" data-anim-step="4">
-            <div class="w-[32px] h-[32px] rounded-full flex-shrink-0 flex items-center justify-center text-[14px]" style="background:#30363d; border-radius:50%;">🐘</div>
+            <div class="w-[32px] h-[32px] rounded-full flex-shrink-0 flex items-center justify-center" style="background:#30363d; border-radius:50%;"><svg class="w-[16px] h-[16px]" viewBox="0 0 153 152" fill="#fff"><path fill-rule="evenodd" clip-rule="evenodd" d="M68.165 68.028C71.979 21.556 33.794-3.367.163.367V32.497c21.898-4.98 41.114 13.83 35.807 35.531h32.195Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M84.835 68.028c-3.814-46.472 34.371-71.395 68.002-67.661V32.497c-21.897-4.98-41.113 13.83-35.807 35.531H84.835Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M60.929 83.972c-3.815 46.472 34.371 71.395 68.002 67.661V119.503c-21.898 4.98-41.114-13.829-35.807-35.531H60.929Z"/></svg></div>
             <div class="flex-1 min-w-0 rounded-md overflow-hidden" style="border:1px solid #30363d; border-radius:6px;">
               <!-- Comment header -->
               <div class="flex items-center gap-2 px-4 py-2" style="background:#161b22; border-bottom:1px solid #30363d;">

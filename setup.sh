@@ -115,8 +115,10 @@ ENDOFFILE
 
 # --- Placeholder favicon ---
 cat > public/favicon.svg << 'ENDOFFILE'
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <text y="28" font-size="28">🐘</text>
+<svg width="32" height="32" viewBox="0 0 153 152" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M68.165 68.0282C71.9794 21.5562 33.7938 -3.36698 0.162743 0.366863V32.4975C22.0604 27.5172 41.2765 46.3265 35.9699 68.0282H68.165Z" fill="#111111"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M84.8352 68.028C81.0207 21.5561 119.206 -3.36706 152.837 0.366784V32.4973C130.94 27.517 111.724 46.3263 117.03 68.028H84.8352Z" fill="#111111"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M60.9285 83.972C57.1141 130.444 95.2997 155.367 128.931 151.633V119.503C107.033 124.483 87.817 105.674 93.1236 83.972H60.9285Z" fill="#111111"/>
 </svg>
 ENDOFFILE
 
@@ -543,7 +545,7 @@ const { prospect } = Astro.props;
           </div>
         </div>
         <div class="flex items-start gap-3">
-          <div class="w-9 h-9 rounded-md bg-emerald-600 flex-shrink-0 flex items-center justify-center text-xs font-bold">🐘</div>
+          <div class="w-9 h-9 rounded-md bg-emerald-600 flex-shrink-0 flex items-center justify-center"><svg class="w-5 h-5" viewBox="0 0 153 152" fill="#fff"><path fill-rule="evenodd" clip-rule="evenodd" d="M68.165 68.028C71.979 21.556 33.794-3.367.163.367V32.497c21.898-4.98 41.114 13.83 35.807 35.531h32.195Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M84.835 68.028c-3.814-46.472 34.371-71.395 68.002-67.661V32.497c-21.897-4.98-41.113 13.83-35.807 35.531H84.835Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M60.929 83.972c-3.815 46.472 34.371 71.395 68.002 67.661V119.503c-21.898 4.98-41.114-13.829-35.807-35.531H60.929Z"/></svg></div>
           <div>
             <p class="text-sm">
               <span class="font-semibold text-white">Tembo</span>

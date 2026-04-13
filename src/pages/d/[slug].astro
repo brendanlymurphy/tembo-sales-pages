@@ -32,10 +32,9 @@ const sceneCount = 3
   + (p.sections.automations ? 1 : 0)
   + (p.sections.feedback ? 1 : 0)
   + (p.sections.proof ? 1 : 0);
-const heroExtraTargets = 1; // Extra snap-targets for the hero (auto-type is scroll-locked, so 1 extra is enough)
-// Snap targets: hero gets 1+extra, calendar & CTA get 1 each, content scenes get 2 (start + fully-revealed)
-const contentSectionCount = sceneCount - 3; // sections with mockups (not hero, calendar, CTA)
-const snapTargetCount = (1 + heroExtraTargets) + 1 + contentSectionCount * 2 + 1;
+const heroExtraTargets = 1; // Extra snap target so hero text finishes before transition
+// Snap targets: 1 per scene + extra for hero's scroll-typed text stop
+const snapTargetCount = sceneCount + heroExtraTargets;
 ---
 
 <SalesPageLayout
@@ -106,16 +105,15 @@ const snapTargetCount = (1 + heroExtraTargets) + 1 + contentSectionCount * 2 + 1
 
       const indicator = document.querySelector('[data-scroll-indicator]') as HTMLElement | null;
       const activated = new Set<number>();
+      const autoAnimCleanup = new Map<number, () => void>();
 
       // Weighted scene allocation: hero gets extra scroll space for its typewriter effect;
-      // content scenes (mockup sections) get 2 snap targets each for start+end snapping.
+      // all other scenes (including content mockup sections) get 1 snap target each.
       const heroExtra = parseInt(track.dataset.heroExtra || '0', 10);
 
       function sceneWeight(idx: number): number {
         if (idx === 0) return 1 + heroExtra; // hero
-        if (idx === 1) return 1;             // calendar
-        if (idx === count - 1) return 1;     // CTA
-        return 2;                            // content sections with mockups
+        return 1;                            // all other scenes: calendar, content, CTA
       }
 
       let totalWeight = 0;
@@ -166,7 +164,7 @@ const snapTargetCount = (1 + heroExtraTargets) + 1 + contentSectionCount * 2 + 1
           // Sequential transitions: scene N fully fades out, then scene N+1 fades in.
           // No dead zone — fade-out ends at local=1.0, fade-in starts at local=0.0.
           // The blank moment between scenes falls between snap points (never snapped to).
-          const fadeInEnd = 0.08;
+          const fadeInEnd = (i === count - 1) ? 0.25 : 0.08; // CTA fades in gradually
           const holdEnd = 0.92;
 
           if (local < 0) {
@@ -210,54 +208,80 @@ const snapTargetCount = (1 + heroExtraTargets) + 1 + contentSectionCount * 2 + 1
             });
           }
 
-          // Drive scroll-based mockup element step animations
+          // Auto-animate mockup step reveals and content scroll (timer-based).
+          // Steps and mockup scroll play automatically once the scene is visible,
+          // rather than being driven by scroll position.
           const animSteps = scene.querySelectorAll('[data-anim-step]');
-          const hasSteps = animSteps.length > 0;
-          if (hasSteps) {
-            if (opacity > 0.3) {
-              // Find max step number in this scene
+
+          if (opacity > 0.5 && !autoAnimCleanup.has(i)) {
+            const timers: number[] = [];
+            const rafTrackers: { id: number }[] = [];
+
+            if (animSteps.length > 0) {
               let maxStep = 0;
               animSteps.forEach((el) => {
                 const s = parseInt((el as HTMLElement).dataset.animStep || '0', 10);
                 if (s > maxStep) maxStep = s;
               });
 
-              // Map local progress 0.0–0.50 to progressive step reveals;
-              // content scenes have weight 2 so steps complete by the first snap point,
-              // leaving the second snap point showing the fully-rendered mockup.
-              const revealEnd = 0.50;
-              const stagger = maxStep > 0 ? revealEnd / maxStep : revealEnd;
+              // Wait for mockup entrance animation before revealing steps
+              const initialDelay = 1000;
+              const stepInterval = 250;
 
               animSteps.forEach((el) => {
                 const step = parseInt((el as HTMLElement).dataset.animStep || '0', 10);
-                const threshold = (step - 1) * stagger;
-                el.classList.toggle('step-active', local >= threshold);
+                timers.push(window.setTimeout(
+                  () => el.classList.add('step-active'),
+                  initialDelay + (step - 1) * stepInterval
+                ));
+              });
+
+              // Auto-scroll mockup content after all steps have revealed
+              const scrollDelay = initialDelay + (maxStep - 1) * stepInterval + 500;
+              scene.querySelectorAll<HTMLElement>('.mockup-frame-body[data-mockup-overflow]').forEach((bodyEl) => {
+                const overflow = parseFloat(bodyEl.dataset.mockupOverflow || '0');
+                if (overflow <= 0) return;
+                const tracker = { id: 0 };
+                rafTrackers.push(tracker);
+                timers.push(window.setTimeout(() => {
+                  const t0 = performance.now();
+                  (function tick(now: number) {
+                    const p = Math.min(1, (now - t0) / 2000);
+                    bodyEl.scrollTop = overflow * (1 - Math.pow(1 - p, 3));
+                    if (p < 1) tracker.id = requestAnimationFrame(tick);
+                  })(performance.now());
+                }, scrollDelay));
               });
             } else {
-              // Scene not visible — reset all steps
+              // No steps — auto-scroll mockup content after a short delay
+              scene.querySelectorAll<HTMLElement>('.mockup-frame-body[data-mockup-overflow]').forEach((bodyEl) => {
+                const overflow = parseFloat(bodyEl.dataset.mockupOverflow || '0');
+                if (overflow <= 0) return;
+                const tracker = { id: 0 };
+                rafTrackers.push(tracker);
+                timers.push(window.setTimeout(() => {
+                  const t0 = performance.now();
+                  (function tick(now: number) {
+                    const p = Math.min(1, (now - t0) / 2000);
+                    bodyEl.scrollTop = overflow * (1 - Math.pow(1 - p, 3));
+                    if (p < 1) tracker.id = requestAnimationFrame(tick);
+                  })(performance.now());
+                }, 500));
+              });
+            }
+
+            autoAnimCleanup.set(i, () => {
+              timers.forEach(clearTimeout);
+              rafTrackers.forEach((t) => cancelAnimationFrame(t.id));
               animSteps.forEach((el) => el.classList.remove('step-active'));
-            }
+              scene.querySelectorAll<HTMLElement>('.mockup-frame-body[data-mockup-overflow]').forEach((bodyEl) => {
+                bodyEl.scrollTop = 0;
+              });
+            });
+          } else if (opacity <= 0.1 && autoAnimCleanup.has(i)) {
+            autoAnimCleanup.get(i)!();
+            autoAnimCleanup.delete(i);
           }
-
-          // Scroll-driven mockup content reveal: when a mockup body is taller
-          // than its max-height, drive scrollTop from page scroll so the viewer
-          // sees all content without a nested scrollbar.
-          const mockupBodies = scene.querySelectorAll<HTMLElement>('.mockup-frame-body[data-mockup-overflow]');
-          mockupBodies.forEach((bodyEl) => {
-            const overflow = parseFloat(bodyEl.dataset.mockupOverflow || '0');
-            if (overflow <= 0) return;
-
-            if (opacity > 0.3) {
-              // Start scrolling after step animations finish (0.5) or right
-              // after fade-in (0.08) if there are no step animations.
-              const scrollStart = hasSteps ? 0.5 : fadeInEnd;
-              const scrollEnd = 0.85;
-              const scrollProgress = Math.max(0, Math.min(1, (local - scrollStart) / (scrollEnd - scrollStart)));
-              bodyEl.scrollTop = overflow * scrollProgress;
-            } else {
-              bodyEl.scrollTop = 0;
-            }
-          });
         });
       }
 

@@ -21,7 +21,7 @@
 
 @layer components {
   .sales-section {
-    @apply mx-auto max-w-3xl px-6 py-24 md:py-32;
+    @apply mx-auto max-w-2xl px-6 py-24 md:py-32 lg:px-8;
   }
   .section-headline {
     @apply text-3xl md:text-4xl font-medium tracking-tight text-black/[0.92] mb-6;
@@ -32,12 +32,11 @@
   .mockup-frame {
     @apply rounded-2xl border border-black/[0.08] shadow-2xl shadow-black/10;
     background-color: #212121;
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
   }
   .mockup-frame-body {
     overflow: hidden;
     border-radius: 0 0 1rem 1rem;
-    scroll-behavior: auto;
   }
   .mockup-scale-inner {
     transform-origin: top left;
@@ -111,11 +110,11 @@
   }
   /* Constrain sections inside scenes to fit within viewport */
   .scene .sales-section {
-    padding-top: 1rem;
-    padding-bottom: 1rem;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
     display: flex;
     flex-direction: column;
-    max-height: calc(100vh - 2rem);
+    max-height: calc(100vh - 3rem);
     box-sizing: border-box;
   }
   /* Let mockup wrapper + frame shrink within the scene flex layout */
@@ -132,17 +131,17 @@
   .scene .mockup-frame-body {
     min-height: 0;
   }
-  /* Side-by-side layout when mockup overflows vertical stacking (desktop) */
-  @media (min-width: 768px) {
+  /* Side-by-side layout ONLY on very wide + vertically short screens */
+  @media (min-width: 1400px) and (max-height: 800px) {
     .scene .sales-section.layout-aside {
       flex-direction: row;
       align-items: center;
-      gap: 2rem;
+      gap: 3rem;
       max-width: 72rem;
     }
     .scene .sales-section.layout-aside > .fade-in-section:first-child {
-      flex: 0 0 35%;
-      max-width: 35%;
+      flex: 0 0 32%;
+      max-width: 32%;
     }
     .scene .sales-section.layout-aside > .fade-in-section:has(.mockup-frame) {
       flex: 1 1 0%;
@@ -154,9 +153,9 @@
   }
   @media (min-height: 800px) {
     .scene .sales-section {
-      padding-top: 1.5rem;
-      padding-bottom: 1.5rem;
-      max-height: calc(100vh - 2rem);
+      padding-top: 2rem;
+      padding-bottom: 2rem;
+      max-height: calc(100vh - 3rem);
     }
   }
 
