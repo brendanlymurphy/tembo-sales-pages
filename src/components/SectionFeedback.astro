@@ -94,17 +94,12 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
           <div class="flex" style="background:rgba(63,185,80,0.15);">
             <span class="inline-block w-[40px] text-right px-2 py-[1px] select-none" style="border-right:1px solid #30363d; min-width:40px;"></span>
             <span class="inline-block w-[40px] text-right px-2 py-[1px] select-none" style="color:#3fb950; border-right:1px solid #30363d; background:rgba(63,185,80,0.1); min-width:40px;">40</span>
-            <span class="flex-1 px-3 py-[1px]" style="color:#3fb950;">{'+ '}if (!customer) {'{'}</span>
-          </div>
-          <div class="flex" style="background:rgba(63,185,80,0.15);">
-            <span class="inline-block w-[40px] text-right px-2 py-[1px] select-none" style="border-right:1px solid #30363d; min-width:40px;"></span>
-            <span class="inline-block w-[40px] text-right px-2 py-[1px] select-none" style="color:#3fb950; border-right:1px solid #30363d; background:rgba(63,185,80,0.1); min-width:40px;">41</span>
-            <span class="flex-1 px-3 py-[1px]" style="color:#3fb950;">{'+ '}  logger.<span style="color:#d2a8ff;">warn</span>(<span style="color:#a5d6ff;">'Webhook missing customer'</span>, {'{'} eventId: event.id {'}'});</span>
+            <span class="flex-1 px-3 py-[1px]" style="color:#3fb950;">{'+ '}if (!customer) return logger.<span style="color:#d2a8ff;">warn</span>(<span style="color:#a5d6ff;">'Missing customer'</span>, {'{'} eventId {'}'});</span>
           </div>
         </div>
 
         <!-- Review conversation (GitHub timeline) -->
-        <div class="px-5 py-4 space-y-3">
+        <div class="px-5 py-3 space-y-2">
           <!-- Reviewer comment — GitHub review comment card -->
           <div class="flex items-start gap-3" data-anim-step="3">
             <!-- GitHub uses circular avatars -->

@@ -36,10 +36,7 @@
   }
   .mockup-frame-body {
     overflow: hidden;
-    overflow-y: auto;
     border-radius: 0 0 1rem 1rem;
-    scroll-behavior: auto;
-    -webkit-overflow-scrolling: touch;
   }
   .mockup-scale-inner {
     transform-origin: top left;
@@ -133,7 +130,6 @@
   }
   .scene .mockup-frame-body {
     min-height: 0;
-    overflow-y: auto;
   }
   /* Side-by-side layout ONLY on very wide + vertically short screens */
   @media (min-width: 1400px) and (max-height: 800px) {
