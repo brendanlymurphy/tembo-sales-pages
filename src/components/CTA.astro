@@ -10,22 +10,32 @@ const { prospect } = Astro.props;
 
 <section class="sales-section text-center" data-cta>
   <div class="max-w-xl mx-auto">
-    <div class="w-16 h-px bg-black/10 mx-auto mb-16"></div>
-    <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-6 text-black/[0.92]">
-      Ready to start delegating?
-    </h2>
-    <p class="section-body mb-10">
-      {prospect.firstName}, I'd love to show you how Tembo's coding agents would work
-      across {prospect.company}'s repos. Pick a time — start free, scale when ready.
-    </p>
-    <a href={prospect.ctaUrl} target="_blank" rel="noopener noreferrer" class="cta-button">
-      {prospect.ctaLabel}
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-      </svg>
-    </a>
-    <div class="mt-16 text-sm text-black/40">
-      <p>— {prospect.senderName}, {prospect.senderRole}</p>
+    <div class="fade-in-section">
+      <div class="w-16 h-px bg-black/10 mx-auto mb-16"></div>
+    </div>
+    <div class="fade-in-section">
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-6 text-black/[0.92]">
+        Ready to start delegating?
+      </h2>
+    </div>
+    <div class="fade-in-section">
+      <p class="section-body mb-10">
+        {prospect.firstName}, I'd love to show you how Tembo's coding agents would work
+        across {prospect.company}'s repos. Pick a time — start free, scale when ready.
+      </p>
+    </div>
+    <div class="fade-in-section">
+      <a href={prospect.ctaUrl} target="_blank" rel="noopener noreferrer" class="cta-button">
+        {prospect.ctaLabel}
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </a>
+    </div>
+    <div class="fade-in-section">
+      <div class="mt-16 text-sm text-black/40">
+        <p>— {prospect.senderName}, {prospect.senderRole}</p>
+      </div>
     </div>
   </div>
 </section>

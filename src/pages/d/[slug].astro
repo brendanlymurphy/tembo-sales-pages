@@ -164,7 +164,7 @@ const snapTargetCount = sceneCount + heroExtraTargets;
           // Sequential transitions: scene N fully fades out, then scene N+1 fades in.
           // No dead zone — fade-out ends at local=1.0, fade-in starts at local=0.0.
           // The blank moment between scenes falls between snap points (never snapped to).
-          const fadeInEnd = 0.08;
+          const fadeInEnd = (i === count - 1) ? 0.25 : 0.08; // CTA fades in gradually
           const holdEnd = 0.92;
 
           if (local < 0) {
