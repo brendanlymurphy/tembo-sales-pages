@@ -93,23 +93,22 @@ const { title = '', variant = 'app', entrance } = Astro.props;
         const maxBodyHeight = Math.max(150, window.innerHeight - otherContentHeight - barHeight - screenBuffer);
 
         if (visualHeight > maxBodyHeight) {
-          // On wide viewports, switch to side-by-side layout so the mockup
-          // can use the full viewport height instead of being squished below text.
-          if (window.innerWidth >= 768 && section) {
+          // Side-by-side layout ONLY on very wide + vertically short screens
+          const isWideShort = window.innerWidth >= 1400 && window.innerHeight <= 800;
+          if (isWideShort && section) {
             section.classList.add('layout-aside');
-            // In row layout, text is beside the mockup — only section padding limits height
             const cs = getComputedStyle(section);
             const sectionPadding = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
             const asideMaxBody = Math.max(150, window.innerHeight - barHeight - screenBuffer - sectionPadding);
 
             if (visualHeight > asideMaxBody) {
               bodyEl.style.maxHeight = `${asideMaxBody}px`;
-              // Store the visual overflow so the scroll handler can drive scrollTop
+              bodyEl.style.overflowY = 'auto';
               bodyEl.dataset.mockupOverflow = String(Math.round(visualHeight - asideMaxBody));
             }
           } else {
             bodyEl.style.maxHeight = `${maxBodyHeight}px`;
-            // Store the visual overflow so the scroll handler can drive scrollTop
+            bodyEl.style.overflowY = 'auto';
             bodyEl.dataset.mockupOverflow = String(Math.round(visualHeight - maxBodyHeight));
           }
         }

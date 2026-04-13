@@ -19,9 +19,8 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
     <h2 class="section-headline mb-2">
       Tag <span class="gradient-text">@tembo</span> anywhere.<br />Get a pull request back.
     </h2>
-    <p class="section-body mb-4 text-base">
-      Tembo's coding agents work where your team already does — Slack, Linear, GitHub.
-      Describe a task, and Tembo handles it in the background. You review the PR when it's ready.
+    <p class="section-body mb-3 text-base">
+      Describe a task in Slack, and Tembo handles it. You review the PR when it's ready.
     </p>
   </FadeInSection>
 
@@ -86,31 +85,10 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
               </div>
               <div class="flex items-center gap-[6px] px-[10px] py-[4px] rounded-md" style="color:#BCABBC; font-size:15px; border-radius:6px;">
                 <span class="text-[14px] font-light" style="color:#797C80; font-family: 'Lato', sans-serif;">#</span>
-                <span class="text-[13px]" style="color:#BCABBC;">incidents</span>
-              </div>
-              <div class="flex items-center gap-[6px] px-[10px] py-[4px] rounded-md" style="color:#BCABBC; font-size:15px; border-radius:6px;">
-                <span class="text-[14px] font-light" style="color:#797C80; font-family: 'Lato', sans-serif;">#</span>
                 <span class="text-[13px]" style="color:#BCABBC;">product</span>
               </div>
             </div>
 
-            <!-- Direct Messages section -->
-            <div class="mb-1">
-              <div class="flex items-center gap-1 px-2 py-[3px] cursor-pointer" style="color:#ABABAD;">
-                <svg class="w-[10px] h-[10px]" fill="currentColor" viewBox="0 0 10 10"><path d="M3 2l4 3-4 3V2z"/></svg>
-                <span class="text-[13px] font-medium tracking-wide" style="letter-spacing:0.02em;">Direct messages</span>
-              </div>
-            </div>
-            <div class="space-y-[1px]">
-              <div class="flex items-center gap-[6px] px-[10px] py-[4px] rounded-md" style="color:#BCABBC; font-size:15px; border-radius:6px;">
-                <span class="w-[9px] h-[9px] rounded-full flex-shrink-0" style="background:#007a5a;"></span>
-                <span class="text-[13px]">Tembo</span>
-              </div>
-              <div class="flex items-center gap-[6px] px-[10px] py-[4px] rounded-md" style="color:#BCABBC; font-size:15px; border-radius:6px;">
-                <span class="w-[9px] h-[9px] rounded-full flex-shrink-0" style="background:#007a5a;"></span>
-                <span class="text-[13px]">{prospect.firstName} (you)</span>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -173,7 +151,7 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
             <div class="flex items-start gap-2 py-2 group" data-anim-step="3">
               <!-- Tembo bot avatar -->
               <div class="w-[36px] h-[36px] flex-shrink-0 flex items-center justify-center mt-0.5" style="background:#2D6B4A; border-radius:8px;">
-                <span class="text-[16px]">🐘</span>
+                <svg class="w-[18px] h-[18px]" viewBox="0 0 153 152" fill="#fff"><path fill-rule="evenodd" clip-rule="evenodd" d="M68.165 68.028C71.979 21.556 33.794-3.367.163.367V32.497c21.898-4.98 41.114 13.83 35.807 35.531h32.195Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M84.835 68.028c-3.814-46.472 34.371-71.395 68.002-67.661V32.497c-21.897-4.98-41.113 13.83-35.807 35.531H84.835Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M60.929 83.972c-3.815 46.472 34.371 71.395 68.002 67.661V119.503c-21.898 4.98-41.114-13.829-35.807-35.531H60.929Z"/></svg>
               </div>
               <div class="flex-1 min-w-0">
                 <!-- Name + APP badge + timestamp -->
@@ -225,7 +203,7 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
                 <div class="flex items-center gap-[6px] mt-2 py-[4px] px-[4px] rounded-md text-[13px] cursor-pointer hover:bg-white/[0.04]" data-anim-step="10">
                   <div class="flex -space-x-1">
                     <div class="w-[20px] h-[20px] flex items-center justify-center text-[9px] font-bold" style="background:#6B4C9A; color:#fff; border-radius:5px; border:2px solid #1A1D21;">{initial}</div>
-                    <div class="w-[20px] h-[20px] flex items-center justify-center text-[9px]" style="background:#2D6B4A; border-radius:5px; border:2px solid #1A1D21;">🐘</div>
+                    <div class="w-[20px] h-[20px] flex items-center justify-center" style="background:#2D6B4A; border-radius:5px; border:2px solid #1A1D21;"><svg class="w-[10px] h-[10px]" viewBox="0 0 153 152" fill="#fff"><path fill-rule="evenodd" clip-rule="evenodd" d="M68.165 68.028C71.979 21.556 33.794-3.367.163.367V32.497c21.898-4.98 41.114 13.83 35.807 35.531h32.195Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M84.835 68.028c-3.814-46.472 34.371-71.395 68.002-67.661V32.497c-21.897-4.98-41.113 13.83-35.807 35.531H84.835Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M60.929 83.972c-3.815 46.472 34.371 71.395 68.002 67.661V119.503c-21.898 4.98-41.114-13.829-35.807-35.531H60.929Z"/></svg></div>
                   </div>
                   <span class="font-bold" style="color:#1D9BD1;">2 replies</span>
                   <span style="color:#ABABAD;">Last reply 4 min ago</span>
@@ -235,51 +213,10 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
 
           </div>
 
-          <!-- Message composer bar (matches Slack's compose box) -->
+          <!-- Message composer bar (simplified) -->
           <div class="mx-4 mb-3">
-            <div class="rounded-lg" style="border:1px solid #565856; border-radius:8px; background:#222529;">
-              <!-- Input area -->
-              <div class="px-3 py-[10px]">
-                <span class="text-[13px]" style="color:#ABABAD;">Message #engineering</span>
-              </div>
-              <!-- Toolbar row -->
-              <div class="flex items-center gap-[2px] px-1.5 py-[4px] border-t" style="border-color:#35373B;">
-                <!-- Bold -->
-                <div class="w-7 h-7 flex items-center justify-center rounded cursor-pointer" style="color:#ABABAD;">
-                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M15.6 10.79c.97-.67 1.65-1.77 1.65-2.79 0-2.26-1.75-4-4-4H7v14h7.04c2.09 0 3.71-1.7 3.71-3.79 0-1.52-.86-2.82-2.15-3.42zM10 6.5h3c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-3v-3zm3.5 9H10v-3h3.5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5z"/></svg>
-                </div>
-                <!-- Italic -->
-                <div class="w-7 h-7 flex items-center justify-center rounded cursor-pointer" style="color:#ABABAD;">
-                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M10 4v3h2.21l-3.42 8H6v3h8v-3h-2.21l3.42-8H18V4z"/></svg>
-                </div>
-                <!-- Strikethrough -->
-                <div class="w-7 h-7 flex items-center justify-center rounded cursor-pointer" style="color:#ABABAD;">
-                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M10 19h4v-3h-4v3zM5 4v3h5v3h4V7h5V4H5zM3 14h18v-2H3v2z"/></svg>
-                </div>
-                <div class="w-px h-4 mx-1" style="background:#35373B;"></div>
-                <!-- Link -->
-                <div class="w-7 h-7 flex items-center justify-center rounded cursor-pointer" style="color:#ABABAD;">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>
-                </div>
-                <!-- List -->
-                <div class="w-7 h-7 flex items-center justify-center rounded cursor-pointer" style="color:#ABABAD;">
-                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
-                </div>
-
-                <!-- Right side: mention, emoji, attachments, send -->
-                <div class="flex items-center gap-[2px] ml-auto">
-                  <div class="w-7 h-7 flex items-center justify-center rounded cursor-pointer" style="color:#ABABAD;">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zm0 0c0 1.657 1.007 3 2.25 3S21 13.657 21 12a9 9 0 10-2.636 6.364M16.5 12V8.25"/></svg>
-                  </div>
-                  <div class="w-7 h-7 flex items-center justify-center rounded cursor-pointer" style="color:#ABABAD;">
-                    <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z"/></svg>
-                  </div>
-                  <div class="w-px h-4 mx-1" style="background:#35373B;"></div>
-                  <div class="w-7 h-7 flex items-center justify-center rounded cursor-pointer" style="color:#ABABAD;">
-                    <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-                  </div>
-                </div>
-              </div>
+            <div class="rounded-lg px-3 py-[8px]" style="border:1px solid #565856; border-radius:8px; background:#222529;">
+              <span class="text-[13px]" style="color:#ABABAD;">Message #engineering</span>
             </div>
           </div>
         </div>
