@@ -33,9 +33,9 @@ const sceneCount = 3
   + (p.sections.feedback ? 1 : 0)
   + (p.sections.proof ? 1 : 0);
 const heroExtraTargets = 1; // Extra snap-targets for the hero (auto-type is scroll-locked, so 1 extra is enough)
-// Snap targets: hero gets 1+extra, calendar & CTA get 1 each, content scenes get 2 (start + fully-revealed)
+// Snap targets: hero gets 1+extra, calendar & CTA get 1 each, content scenes get 1 each (auto-animated, no second checkpoint needed)
 const contentSectionCount = sceneCount - 3; // sections with mockups (not hero, calendar, CTA)
-const snapTargetCount = (1 + heroExtraTargets) + 1 + contentSectionCount * 2 + 1;
+const snapTargetCount = (1 + heroExtraTargets) + 1 + contentSectionCount + 1;
 ---
 
 <SalesPageLayout
@@ -109,14 +109,12 @@ const snapTargetCount = (1 + heroExtraTargets) + 1 + contentSectionCount * 2 + 1
       const autoAnimCleanup = new Map<number, () => void>();
 
       // Weighted scene allocation: hero gets extra scroll space for its typewriter effect;
-      // content scenes (mockup sections) get 2 snap targets each for start+end snapping.
+      // all other scenes (including content mockup sections) get 1 snap target each.
       const heroExtra = parseInt(track.dataset.heroExtra || '0', 10);
 
       function sceneWeight(idx: number): number {
         if (idx === 0) return 1 + heroExtra; // hero
-        if (idx === 1) return 1;             // calendar
-        if (idx === count - 1) return 1;     // CTA
-        return 2;                            // content sections with mockups
+        return 1;                            // all other scenes: calendar, content, CTA
       }
 
       let totalWeight = 0;
