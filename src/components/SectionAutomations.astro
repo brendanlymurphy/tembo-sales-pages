@@ -27,121 +27,133 @@ const org = prospect.company.toLowerCase().replace(/\s+/g, '-');
 
   <FadeInSection>
     <MockupFrame title="Tembo — Automations" entrance="flip-in">
-      <div>
+      <div style="background:#141414; font-family: Inter, system-ui, sans-serif;">
         <!-- Tabs / header -->
-        <div class="flex items-center justify-between px-5 pt-4 pb-3 border-b border-white/[0.06]" data-anim-step="1">
-          <div class="flex items-center gap-4 text-[12px]">
-            <span class="text-white font-medium pb-2 border-b-2 border-white/50 flex items-center gap-1.5">
+        <div class="flex items-center justify-between px-5 pt-4 pb-3" style="border-bottom:1px solid rgba(255,255,255,0.06);" data-anim-step="1">
+          <div class="flex items-center gap-4 text-[13px]">
+            <span class="text-white font-medium pb-2 flex items-center gap-1.5" style="border-bottom:2px solid rgba(255,255,255,0.5);">
               Active
-              <span class="bg-white/10 text-white/60 px-1.5 rounded-full text-[10px]">4</span>
+              <span class="text-[11px] px-[6px] py-0 rounded-full" style="background:rgba(255,255,255,0.1); color:rgba(255,255,255,0.6); border-radius:2em;">4</span>
             </span>
-            <span class="text-white/30 pb-2">History</span>
-            <span class="text-white/30 pb-2">Settings</span>
+            <span class="pb-2" style="color:rgba(255,255,255,0.3);">History</span>
+            <span class="pb-2" style="color:rgba(255,255,255,0.3);">Settings</span>
           </div>
-          <button class="text-[11px] bg-white/10 text-white/60 px-2.5 py-1 rounded-lg border border-white/[0.06]">+ New Automation</button>
+          <button class="text-[12px] px-3 py-[6px] rounded-md font-medium" style="background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.7); border:1px solid rgba(255,255,255,0.06); border-radius:6px;">+ New Automation</button>
         </div>
 
         <div class="px-5 py-4 space-y-2.5">
-          <!-- Sentry automation (with live event) -->
-          <div class="rounded-lg border border-white/[0.06] overflow-hidden" data-anim-step="2">
-            <div class="flex items-center gap-3 p-3 bg-white/[0.03]">
-              <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0 border border-white/[0.06]">
-                <svg class="w-4 h-4 text-white/50" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12.003 2L1.5 20h21l-10.497-18zm0 3.462L18.93 18.5H5.076L12.003 5.462zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/>
+          <!-- ===== Sentry automation (with live event) ===== -->
+          <div class="rounded-lg overflow-hidden" style="border:1px solid rgba(255,255,255,0.06); border-radius:8px;" data-anim-step="2">
+            <div class="flex items-center gap-3 p-3" style="background:rgba(255,255,255,0.03);">
+              <!-- Sentry's actual logo icon -->
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#362D59; border:1px solid rgba(255,255,255,0.06); border-radius:8px;">
+                <svg class="w-5 h-5" viewBox="0 0 72 66" fill="none">
+                  <path d="M29 2.26a3.68 3.68 0 0 0-6.38 0L1.22 40.94a3.68 3.68 0 0 0 3.19 5.52h8.71a3.68 3.68 0 0 0 3.19-1.84l10.5-18.19a13.47 13.47 0 0 1 6.3 7.32 13.47 13.47 0 0 1 .45 3.73H26a2.45 2.45 0 0 0 0 4.91h11.27a18.38 18.38 0 0 0-1.09-9.27 18.38 18.38 0 0 0-5.81-7.88l7.18-12.44a28 28 0 0 1 8.2 12.55 28 28 0 0 1 1.34 10.13v2h-5.52a2.45 2.45 0 0 0 0 4.91h8a3.68 3.68 0 0 0 3.68-3.68v-3.23A32.9 32.9 0 0 0 41.1 12.68L29 2.26z" fill="#FB4226"/>
                 </svg>
               </div>
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2">
-                  <p class="text-[13px] text-white font-medium">Sentry → Auto-fix Production Bugs</p>
-                  <span class="w-1.5 h-1.5 rounded-full bg-white/40 animate-pulse"></span>
+                  <p class="text-[14px] text-white font-medium">Sentry → Auto-fix Production Bugs</p>
+                  <!-- Live pulsing dot -->
+                  <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background:#3fb950;"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2" style="background:#3fb950;"></span>
+                  </span>
                 </div>
-                <p class="text-[11px] text-white/40 mt-0.5">Triggered by <span class="font-mono text-white/50">sentry.issue.created</span> · Repo: <span class="font-mono text-white/50">{org}/{repo}</span></p>
+                <p class="text-[12px] mt-0.5" style="color:rgba(255,255,255,0.4);">Triggered by <span style="color:rgba(255,255,255,0.5); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px;">sentry.issue.created</span> · Repo: <span style="color:rgba(255,255,255,0.5); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px;">{org}/{repo}</span></p>
               </div>
               <div class="flex items-center gap-1 flex-shrink-0">
-                <div class="w-8 h-4 rounded-full bg-white/20 flex items-center justify-end px-0.5">
-                  <div class="w-3 h-3 rounded-full bg-white/60"></div>
+                <!-- Toggle switch (active state) -->
+                <div class="w-9 h-5 rounded-full flex items-center px-[2px]" style="background:#238636;">
+                  <div class="w-[16px] h-[16px] rounded-full ml-auto" style="background:#fff;"></div>
                 </div>
               </div>
             </div>
-            <!-- Live event -->
-            <div class="px-3 py-2.5 bg-white/[0.015] border-t border-white/[0.06]" data-anim-step="3">
-              <div class="flex items-center gap-2 text-[11px]">
-                <span class="text-white/50">⚡</span>
-                <span class="text-white/50">Triggered 18 min ago</span>
-                <span class="text-white/20">·</span>
-                <span class="text-white/60 font-mono">TypeError: Cannot read property 'id' of undefined</span>
+            <!-- Live event detail -->
+            <div class="px-3 py-2.5" style="background:rgba(255,255,255,0.015); border-top:1px solid rgba(255,255,255,0.06);" data-anim-step="3">
+              <div class="flex items-center gap-2 text-[12px]">
+                <span style="color:#FB4226;">⚡</span>
+                <span style="color:rgba(255,255,255,0.5);">Triggered 18 min ago</span>
+                <span style="color:rgba(255,255,255,0.15);">·</span>
+                <span style="color:rgba(255,255,255,0.6); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px;">TypeError: Cannot read property 'id' of undefined</span>
               </div>
               <div class="flex items-center gap-3 mt-2">
-                <div class="flex items-center gap-1.5 text-[10px]">
-                  <span class="text-white/50">✓</span><span class="text-white/40">Analyzed</span>
+                <div class="flex items-center gap-[6px] text-[11px]">
+                  <svg class="w-3 h-3" style="color:#3fb950;" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16Zm3.78-9.72a.751.751 0 0 0-.018-1.042.751.751 0 0 0-1.042-.018L6.75 9.19 5.28 7.72a.751.751 0 0 0-1.042.018.751.751 0 0 0-.018 1.042l2 2a.75.75 0 0 0 1.06 0Z"/></svg>
+                  <span style="color:rgba(255,255,255,0.5);">Analyzed</span>
                 </div>
-                <div class="flex items-center gap-1.5 text-[10px]">
-                  <span class="text-white/50">✓</span><span class="text-white/40">Fixed</span>
+                <div class="flex items-center gap-[6px] text-[11px]">
+                  <svg class="w-3 h-3" style="color:#3fb950;" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16Zm3.78-9.72a.751.751 0 0 0-.018-1.042.751.751 0 0 0-1.042-.018L6.75 9.19 5.28 7.72a.751.751 0 0 0-1.042.018.751.751 0 0 0-.018 1.042l2 2a.75.75 0 0 0 1.06 0Z"/></svg>
+                  <span style="color:rgba(255,255,255,0.5);">Fixed</span>
                 </div>
-                <div class="flex items-center gap-1.5 text-[10px]">
-                  <span class="text-white/50">✓</span><span class="text-white/40">Tests pass</span>
+                <div class="flex items-center gap-[6px] text-[11px]">
+                  <svg class="w-3 h-3" style="color:#3fb950;" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16Zm3.78-9.72a.751.751 0 0 0-.018-1.042.751.751 0 0 0-1.042-.018L6.75 9.19 5.28 7.72a.751.751 0 0 0-1.042.018.751.751 0 0 0-.018 1.042l2 2a.75.75 0 0 0 1.06 0Z"/></svg>
+                  <span style="color:rgba(255,255,255,0.5);">Tests pass</span>
                 </div>
-                <div class="flex items-center gap-1.5 text-[10px]">
-                  <span class="text-white/60 font-medium">PR #251 opened →</span>
+                <div class="flex items-center gap-[6px] text-[11px]">
+                  <span style="color:rgba(255,255,255,0.7); font-weight:500;">PR #251 opened →</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Code review automation -->
-          <div class="flex items-center gap-3 p-3 rounded-lg bg-white/[0.03] border border-white/[0.06]" data-anim-step="4">
-            <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0 border border-white/[0.06]">
-              <svg class="w-4 h-4 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
+          <!-- ===== Code review automation (with GitHub icon) ===== -->
+          <div class="flex items-center gap-3 p-3 rounded-lg" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:8px;" data-anim-step="4">
+            <!-- GitHub icon -->
+            <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#161b22; border:1px solid rgba(255,255,255,0.06); border-radius:8px;">
+              <svg class="w-5 h-5" fill="#e6edf3" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
             </div>
             <div class="flex-1 min-w-0">
-              <p class="text-[13px] text-white font-medium">PR → Code Review</p>
-              <p class="text-[11px] text-white/40 mt-0.5">Triggered by <span class="font-mono text-white/50">pull_request.opened</span> · 12 reviews today</p>
+              <p class="text-[14px] text-white font-medium">PR → Code Review</p>
+              <p class="text-[12px] mt-0.5" style="color:rgba(255,255,255,0.4);">Triggered by <span style="color:rgba(255,255,255,0.5); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px;">pull_request.opened</span> · 12 reviews today</p>
             </div>
             <div class="flex items-center gap-2 flex-shrink-0">
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-white/50">3 approved</span>
-              <div class="w-8 h-4 rounded-full bg-white/20 flex items-center justify-end px-0.5">
-                <div class="w-3 h-3 rounded-full bg-white/60"></div>
+              <span class="text-[11px] px-[8px] py-[3px] rounded-full" style="background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.5); border-radius:2em;">3 approved</span>
+              <div class="w-9 h-5 rounded-full flex items-center px-[2px]" style="background:#238636;">
+                <div class="w-[16px] h-[16px] rounded-full ml-auto" style="background:#fff;"></div>
               </div>
             </div>
           </div>
 
-          <!-- Daily changelog -->
-          <div class="flex items-center gap-3 p-3 rounded-lg bg-white/[0.03] border border-white/[0.06]" data-anim-step="5">
-            <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0 border border-white/[0.06]">
-              <svg class="w-4 h-4 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          <!-- ===== Daily changelog (with Slack icon) ===== -->
+          <div class="flex items-center gap-3 p-3 rounded-lg" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:8px;" data-anim-step="5">
+            <!-- Slack icon -->
+            <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#1A1D21; border:1px solid rgba(255,255,255,0.06); border-radius:8px;">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                <path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z" fill="#E01E5A"/>
+                <path d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z" fill="#36C5F0"/>
+                <path d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z" fill="#2EB67D"/>
+                <path d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.527 2.527 0 0 1 2.52-2.52h6.313A2.528 2.528 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z" fill="#ECB22E"/>
               </svg>
             </div>
             <div class="flex-1 min-w-0">
-              <p class="text-[13px] text-white font-medium">Daily → Changelog to Slack</p>
-              <p class="text-[11px] text-white/40 mt-0.5">Posts to <span class="font-mono text-white/50">#dev</span> · Every day at 6:00 AM</p>
+              <p class="text-[14px] text-white font-medium">Daily → Changelog to Slack</p>
+              <p class="text-[12px] mt-0.5" style="color:rgba(255,255,255,0.4);">Posts to <span style="color:rgba(255,255,255,0.5); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px;">#dev</span> · Every day at 6:00 AM</p>
             </div>
             <div class="flex items-center gap-2 flex-shrink-0">
-              <span class="text-[10px] text-white/30">Ran 6h ago</span>
-              <div class="w-8 h-4 rounded-full bg-white/20 flex items-center justify-end px-0.5">
-                <div class="w-3 h-3 rounded-full bg-white/60"></div>
+              <span class="text-[11px]" style="color:rgba(255,255,255,0.3);">Ran 6h ago</span>
+              <div class="w-9 h-5 rounded-full flex items-center px-[2px]" style="background:#238636;">
+                <div class="w-[16px] h-[16px] rounded-full ml-auto" style="background:#fff;"></div>
               </div>
             </div>
           </div>
 
-          <!-- Weekly security scan -->
-          <div class="flex items-center gap-3 p-3 rounded-lg bg-white/[0.03] border border-white/[0.06]" data-anim-step="6">
-            <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0 border border-white/[0.06]">
-              <svg class="w-4 h-4 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          <!-- ===== Weekly security scan ===== -->
+          <div class="flex items-center gap-3 p-3 rounded-lg" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:8px;" data-anim-step="6">
+            <!-- Shield icon -->
+            <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.06); border-radius:8px;">
+              <svg class="w-5 h-5" style="color:rgba(255,255,255,0.5);" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
               </svg>
             </div>
             <div class="flex-1 min-w-0">
-              <p class="text-[13px] text-white font-medium">Weekly → Security & Dependency Scan</p>
-              <p class="text-[11px] text-white/40 mt-0.5">Every Monday 9:00 AM · Last run: 0 vulnerabilities</p>
+              <p class="text-[14px] text-white font-medium">Weekly → Security & Dependency Scan</p>
+              <p class="text-[12px] mt-0.5" style="color:rgba(255,255,255,0.4);">Every Monday 9:00 AM · Last run: 0 vulnerabilities</p>
             </div>
             <div class="flex items-center gap-2 flex-shrink-0">
-              <span class="text-[10px] text-white/30">in 2d</span>
-              <div class="w-8 h-4 rounded-full bg-white/20 flex items-center justify-end px-0.5">
-                <div class="w-3 h-3 rounded-full bg-white/60"></div>
+              <span class="text-[11px]" style="color:rgba(255,255,255,0.3);">in 2d</span>
+              <div class="w-9 h-5 rounded-full flex items-center px-[2px]" style="background:#238636;">
+                <div class="w-[16px] h-[16px] rounded-full ml-auto" style="background:#fff;"></div>
               </div>
             </div>
           </div>
