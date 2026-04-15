@@ -67,7 +67,7 @@
     @apply text-lg md:text-xl text-black/60 leading-relaxed;
   }
   .mockup-frame {
-    @apply rounded-2xl border border-black/[0.08] shadow-2xl shadow-black/10 overflow-hidden;
+    @apply rounded-lg border border-black/[0.08] shadow-2xl shadow-black/10 overflow-hidden;
     background-color: #212121;
     margin-bottom: 1.5rem;
   }
@@ -82,7 +82,7 @@
   }
   .mockup-frame-body {
     overflow: hidden;
-    border-radius: 0 0 1rem 1rem;
+    border-radius: 0 0 0.5rem 0.5rem;
   }
   .mockup-scale-inner {
     transform-origin: top left;
