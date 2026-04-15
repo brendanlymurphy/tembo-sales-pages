@@ -8,8 +8,8 @@ interface Props {
 }
 
 const { prospect } = Astro.props;
-const repo = prospect.repos?.[0] || 'api';
-const org = prospect.company.toLowerCase().replace(/\s+/g, '-');
+const repo = prospect.repos?.[0] || 'main-repo';
+const shortName = prospect.firstName.toLowerCase().slice(0, 5);
 const initial = prospect.firstName.charAt(0).toUpperCase();
 ---
 
@@ -20,204 +20,100 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
       Tag <span class="gradient-text">@tembo</span> anywhere.<br />Get a pull request back.
     </h2>
     <p class="section-body mb-3 text-base">
-      Describe a task in Slack. Tembo ships the code. You review the PR.
+      Describe a task in Slack, Linear, or a GitHub comment. Tembo ships the code. You review the PR.
     </p>
   </FadeInSection>
 
   <FadeInSection>
     <MockupFrame title="Slack" entrance="tilt-3d">
-      <!-- Slack dark mode: exact colors from Slack's dark theme -->
-      <div class="flex" style="background:#1A1D21; color:#D1D2D3; font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; font-size:15px; line-height:1.46668;">
+      <!-- Light-themed Slack Thread panel (matches reference mockup) -->
+      <div class="flex" style="background: white; font-family: 'Lato', sans-serif;">
 
-        <!-- ===== SIDEBAR ===== -->
-        <div class="w-[220px] flex-shrink-0 hidden md:flex flex-col" style="background:#19171D;">
-          <!-- Workspace header -->
-          <div class="flex items-center gap-2 px-4 py-3 border-b" style="border-color:#35373B;">
-            <div class="w-[26px] h-[26px] rounded flex items-center justify-center text-[12px] font-bold flex-shrink-0" style="background:#4A154B; color:#fff; border-radius:6px;">
-              {prospect.company.charAt(0)}
-            </div>
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center gap-1">
-                <span class="text-[15px] font-[900] truncate" style="color:#F2F2F2;">{prospect.company}</span>
-                <svg class="w-[18px] h-[18px] flex-shrink-0" style="color:#ABABAD;" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex-1 overflow-y-auto py-3 px-2">
-            <!-- Compose button -->
-            <div class="flex items-center gap-2 px-2 py-[5px] rounded-md mb-3 cursor-pointer" style="color:#BCABBC; font-size:15px; border-radius:6px;">
-              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
-              <span class="text-[13px]">New message</span>
-            </div>
-
-            <!-- Threads / DMs quick links -->
-            <div class="space-y-0.5 mb-4">
-              <div class="flex items-center gap-2 px-2 py-[5px] rounded-md" style="color:#BCABBC; font-size:15px; border-radius:6px;">
-                <svg class="w-[18px] h-[18px] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
-                <span class="text-[13px]">Threads</span>
-              </div>
-              <div class="flex items-center gap-2 px-2 py-[5px] rounded-md" style="color:#BCABBC; font-size:15px; border-radius:6px;">
-                <svg class="w-[18px] h-[18px] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
-                <span class="text-[13px]">Drafts & sent</span>
-              </div>
-            </div>
-
-            <!-- Channels section -->
-            <div class="mb-1">
-              <div class="flex items-center gap-1 px-2 py-[3px] cursor-pointer" style="color:#ABABAD;">
-                <svg class="w-[10px] h-[10px]" fill="currentColor" viewBox="0 0 10 10"><path d="M3 2l4 3-4 3V2z"/></svg>
-                <span class="text-[13px] font-medium tracking-wide" style="letter-spacing:0.02em;">Channels</span>
-              </div>
-            </div>
-            <div class="space-y-[1px] mb-4">
-              <div class="flex items-center gap-[6px] px-[10px] py-[4px] rounded-md" style="color:#BCABBC; font-size:15px; border-radius:6px;">
-                <span class="text-[14px] font-light" style="color:#797C80; font-family: 'Lato', sans-serif;">#</span>
-                <span class="text-[13px]" style="color:#BCABBC;">general</span>
-              </div>
-              <div class="flex items-center gap-[6px] px-[10px] py-[4px] rounded-md" style="background:#1264A3; color:#FFFFFF; font-size:15px; border-radius:6px;">
-                <span class="text-[14px] font-light" style="font-family: 'Lato', sans-serif;">#</span>
-                <span class="text-[13px] font-medium">engineering</span>
-              </div>
-              <div class="flex items-center gap-[6px] px-[10px] py-[4px] rounded-md" style="color:#BCABBC; font-size:15px; border-radius:6px;">
-                <span class="text-[14px] font-light" style="color:#797C80; font-family: 'Lato', sans-serif;">#</span>
-                <span class="text-[13px]" style="color:#BCABBC;">deploys</span>
-              </div>
-              <div class="flex items-center gap-[6px] px-[10px] py-[4px] rounded-md" style="color:#BCABBC; font-size:15px; border-radius:6px;">
-                <span class="text-[14px] font-light" style="color:#797C80; font-family: 'Lato', sans-serif;">#</span>
-                <span class="text-[13px]" style="color:#BCABBC;">product</span>
-              </div>
-            </div>
-
-          </div>
+        <!-- Left: Channel backdrop (provides Slack window context) -->
+        <div class="flex-1 hidden md:flex flex-col" style="border-right: 1px solid rgba(0,0,0,0.08);">
+          <div style="height: 43px; border-bottom: 1px solid rgba(0,0,0,0.08);"></div>
+          <div class="flex-1"></div>
         </div>
 
-        <!-- ===== MAIN CHAT AREA ===== -->
-        <div class="flex-1 flex flex-col min-w-0" style="background:#1A1D21;">
-          <!-- Channel header bar -->
-          <div class="flex items-center gap-2 px-4 h-[49px] border-b flex-shrink-0" style="border-color:#35373B;">
-            <span class="text-[18px] font-[900]" style="color:#E8E8E8;">
-              <span class="font-[300]" style="color:#797C80; font-size:16px;">#</span> engineering
-            </span>
-            <div class="flex items-center gap-1 ml-2" style="color:#ABABAD;">
-              <svg class="w-[14px] h-[14px]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+        <!-- Right: Thread panel -->
+        <div class="w-full md:w-[42%] flex-shrink-0 flex flex-col">
+
+          <!-- Thread header -->
+          <div data-anim-step="1" class="flex items-center justify-between" style="padding: 14px 23px 13px; border-bottom: 1px solid rgba(0,0,0,0.08);">
+            <div class="flex items-center gap-2">
+              <span style="color: rgba(0,0,0,0.80); font-size: 17.55px; font-family: 'Circular Std', sans-serif; font-weight: 700;">Thread</span>
             </div>
-            <div class="h-4 border-l mx-1" style="border-color:#35373B;"></div>
-            <span class="text-[13px] truncate hidden sm:inline" style="color:#ABABAD;">Engineering team at {prospect.company}</span>
-            <div class="flex items-center gap-2 ml-auto">
-              <!-- Huddle icon -->
-              <svg class="w-[18px] h-[18px]" style="color:#ABABAD;" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"/></svg>
-              <!-- Members icon -->
-              <div class="flex items-center gap-1">
-                <svg class="w-[16px] h-[16px]" style="color:#ABABAD;" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
-                <span class="text-[12px]" style="color:#ABABAD;">8</span>
-              </div>
-            </div>
+            <!-- Close icon -->
+            <svg width="17" height="16" viewBox="0 0 17 16" fill="none" style="flex-shrink: 0;">
+              <path d="M4 4L13 12M13 4L4 12" stroke="rgba(0,0,0,0.60)" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
           </div>
 
-          <!-- Messages area -->
-          <div class="flex-1 px-5 py-2 space-y-1">
+          <!-- Thread messages -->
+          <div style="padding: 14px 23px 23px;" class="flex flex-col gap-[11px]">
 
-            <!-- ===== Message 1: User ===== -->
-            <div class="flex items-start gap-2 py-2 group" data-anim-step="1">
-              <!-- Avatar: Slack uses rounded-rect 36px with 8px radius -->
-              <div class="w-[36px] h-[36px] flex-shrink-0 flex items-center justify-center text-[14px] font-bold mt-0.5" style="background:#6B4C9A; color:#fff; border-radius:8px;">
+            <!-- User message -->
+            <div data-anim-step="2" class="flex gap-[11px] items-start">
+              <!-- User avatar -->
+              <div class="flex-shrink-0 flex items-center justify-center font-bold" style="width: 35px; height: 35px; background: #6B4C9A; color: white; border-radius: 4px; font-size: 13px;">
                 {initial}
               </div>
               <div class="flex-1 min-w-0">
-                <!-- Name + timestamp row -->
-                <div class="flex items-baseline gap-2">
-                  <span class="text-[15px] font-[900] hover:underline cursor-pointer" style="color:#E8E8E8;">{prospect.firstName}</span>
-                  <span class="text-[12px]" style="color:#ABABAD;">2:34 PM</span>
+                <!-- Name + timestamp -->
+                <div class="flex items-baseline gap-1">
+                  <span style="color: rgba(0,0,0,0.80); font-size: 14.58px; font-family: 'Lato', sans-serif; font-weight: 700;">{prospect.firstName}</span>
+                  <span style="color: rgba(0,0,0,0.40); font-size: 12.81px; font-family: 'Lato', sans-serif; font-weight: 400; letter-spacing: 0.06px;">08:17</span>
                 </div>
-                <!-- Message body -->
-                <p class="text-[15px] mt-[1px] leading-[22px]" style="color:#D1D2D3;">
-                  hey <span class="px-[3px] py-[1px] rounded-[3px] font-medium" style="background:#F8C74E1A; color:#E8912D;">@tembo</span>{" "}
-                  can you add rate limiting to the <code class="text-[12px] px-[4px] py-[2px] rounded-[3px]" style="background:#1E1E1E; color:#E06C75; border:1px solid #35373B; font-family:'Monaco','Menlo','Consolas','Liberation Mono','Courier New',monospace;">/users</code> endpoint in the <code class="text-[12px] px-[4px] py-[2px] rounded-[3px]" style="background:#1E1E1E; color:#E06C75; border:1px solid #35373B; font-family:'Monaco','Menlo','Consolas','Liberation Mono','Courier New',monospace;">{repo}</code> repo? We're getting hammered by scrapers and need a 100 req/min cap per API key.
+                <!-- Message text -->
+                <p style="color: rgba(0,0,0,0.80); font-size: 14.04px; font-family: 'Lato', sans-serif; font-weight: 400; letter-spacing: 0.07px; line-height: 1.5; margin-top: 4px;">
+                  <span class="inline-block rounded-sm" style="padding: 1px 3px; background: rgba(0,131,245,0.08); color: #0268C0; font-size: 14.04px;">@tembo</span> write a weekly changelog from all of the commits on the {repo} repo
                 </p>
-                <!-- Reactions -->
-                <div class="flex items-center gap-1 mt-1" data-anim-step="2" data-anim-type="pop">
-                  <span class="inline-flex items-center gap-[4px] text-[11px] rounded-full px-[8px] py-[2px] cursor-pointer" style="background:rgba(29,155,209,0.08); border:1px solid rgba(29,155,209,0.3); border-radius:24px;">
-                    👀 <span style="color:#D1D2D3;">1</span>
-                  </span>
-                  <span class="inline-flex items-center gap-[4px] text-[11px] rounded-full px-[8px] py-[2px] cursor-pointer" style="background:rgba(29,155,209,0.08); border:1px solid rgba(29,155,209,0.3); border-radius:24px;">
-                    ⚡ <span style="color:#D1D2D3;">2</span>
-                  </span>
-                </div>
               </div>
             </div>
 
-            <!-- ===== Message 2: Tembo Bot ===== -->
-            <div class="flex items-start gap-2 py-2 group" data-anim-step="3">
-              <!-- Tembo bot avatar -->
-              <div class="w-[36px] h-[36px] flex-shrink-0 flex items-center justify-center mt-0.5" style="background:#2D6B4A; border-radius:8px;">
-                <svg class="w-[18px] h-[18px]" viewBox="0 0 153 152" fill="#fff"><path fill-rule="evenodd" clip-rule="evenodd" d="M68.165 68.028C71.979 21.556 33.794-3.367.163.367V32.497c21.898-4.98 41.114 13.83 35.807 35.531h32.195Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M84.835 68.028c-3.814-46.472 34.371-71.395 68.002-67.661V32.497c-21.897-4.98-41.113 13.83-35.807 35.531H84.835Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M60.929 83.972c-3.815 46.472 34.371 71.395 68.002 67.661V119.503c-21.898 4.98-41.114-13.829-35.807-35.531H60.929Z"/></svg>
+            <!-- Divider + reply count -->
+            <div data-anim-step="3">
+              <div style="height: 1px; background: rgba(0,0,0,0.08);"></div>
+              <span class="block" style="margin-top: 11px; color: rgba(0,0,0,0.40); font-size: 12.81px; font-family: 'Lato', sans-serif; font-weight: 400; letter-spacing: 0.06px;">1 reply</span>
+            </div>
+
+            <!-- Tembo reply -->
+            <div data-anim-step="4" class="flex gap-[11px] items-start">
+              <!-- Tembo avatar -->
+              <div class="flex-shrink-0 flex items-center justify-center" style="width: 35px; height: 35px; background: #1a1a1a; border-radius: 4px;">
+                <svg width="18" height="18" viewBox="0 0 153 152" fill="#fff">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M68.165 68.028C71.979 21.556 33.794-3.367.163.367V32.497c21.898-4.98 41.114 13.83 35.807 35.531h32.195Z"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M84.835 68.028c-3.814-46.472 34.371-71.395 68.002-67.661V32.497c-21.897-4.98-41.113 13.83-35.807 35.531H84.835Z"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M60.929 83.972c-3.815 46.472 34.371 71.395 68.002 67.661V119.503c-21.898 4.98-41.114-13.829-35.807-35.531H60.929Z"/>
+                </svg>
               </div>
               <div class="flex-1 min-w-0">
                 <!-- Name + APP badge + timestamp -->
                 <div class="flex items-baseline gap-[6px]">
-                  <span class="text-[15px] font-[900] hover:underline cursor-pointer" style="color:#E8E8E8;">Tembo</span>
-                  <span class="text-[10px] font-bold uppercase px-[4px] py-[1px] rounded-[3px] relative top-[-1px]" style="background:rgba(209,210,211,0.13); color:#ABABAD; letter-spacing:0.02em;">APP</span>
-                  <span class="text-[12px]" style="color:#ABABAD;">2:35 PM</span>
-                </div>
-                <!-- Reply text -->
-                <p class="text-[15px] mt-[1px] leading-[22px]" style="color:#D1D2D3;">On it — picking this up now.</p>
-
-                <!-- Attachment: Slack-style attachment with colored left border -->
-                <div class="mt-2 pl-3 py-[6px]" style="border-left:4px solid #4A154B; border-radius:0;">
-                  <p class="text-[15px] font-[900] mb-[6px]" style="color:#E8E8E8;">Task: Add rate limiting to /users endpoint</p>
-                  <div class="space-y-[2px]">
-                    <p class="text-[13px]" style="color:#ABABAD;" data-anim-step="4">
-                      <span style="color:#2BAC76;">✓</span> Cloned <span class="font-mono text-[12px]" style="color:#D1D2D3;">{org}/{repo}</span>
-                    </p>
-                    <p class="text-[13px]" style="color:#ABABAD;" data-anim-step="5">
-                      <span style="color:#2BAC76;">✓</span> Added Redis-backed rate limiter middleware
-                    </p>
-                    <p class="text-[13px]" style="color:#ABABAD;" data-anim-step="6">
-                      <span style="color:#2BAC76;">✓</span> Configured 100 req/min per API key
-                    </p>
-                    <p class="text-[13px]" style="color:#ABABAD;" data-anim-step="7">
-                      <span style="color:#2BAC76;">✓</span> Tests passing — 8/8 assertions
-                    </p>
-                    <p class="text-[13px]" style="color:#ABABAD;" data-anim-step="8">
-                      <span style="color:#2BAC76;">✓</span> CI checks green
-                    </p>
-                  </div>
+                  <span style="color: rgba(0,0,0,0.80); font-size: 14.58px; font-family: 'Lato', sans-serif; font-weight: 700;">Tembo</span>
+                  <span class="inline-flex items-center" style="padding: 0 2px; background: rgba(0,0,0,0.06); border-radius: 2px; height: 13px;">
+                    <span style="color: rgba(0,0,0,0.60); font-size: 8.54px; font-family: 'Lato', sans-serif; font-weight: 600; letter-spacing: 0.04px;">APP</span>
+                  </span>
+                  <span style="color: rgba(0,0,0,0.40); font-size: 12.81px; font-family: 'Lato', sans-serif; font-weight: 400; letter-spacing: 0.06px;">Just now</span>
                 </div>
 
-                <!-- PR link unfurl — Slack's link preview card -->
-                <div class="mt-2 rounded-lg overflow-hidden max-w-[400px]" data-anim-step="9" style="background:#222529; border:1px solid #35373B; border-radius:8px;">
-                  <div class="flex items-center gap-[10px] px-3 py-[10px]" style="border-left:4px solid #24292F;">
-                    <!-- GitHub icon -->
-                    <div class="w-[16px] h-[16px] flex-shrink-0">
-                      <svg viewBox="0 0 16 16" fill="#ABABAD" width="16" height="16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
-                    </div>
-                    <div class="flex-1 min-w-0">
-                      <p class="text-[13px] font-[700] truncate" style="color:#1D9BD1;">{org}/{repo} #251</p>
-                      <p class="text-[12px] truncate" style="color:#ABABAD;">feat: add Redis-backed rate limiter · +147 −12 · 4 files</p>
-                    </div>
-                  </div>
-                </div>
+                <!-- Reply body with staggered code snippets -->
+                <div style="margin-top: 4px;">
+                  <p style="color: rgba(0,0,0,0.80); font-size: 14.04px; font-family: 'Lato', sans-serif; font-weight: 400; letter-spacing: 0.07px; line-height: 1.65;">
+                    <span class="inline-block rounded-sm" style="padding: 1px 3px; background: rgba(0,131,245,0.08); color: #0268C0; font-size: 14.04px;">@{shortName}</span>, your task <code data-anim-step="5" class="slack-code">write a weekly changelog from all of the</code> <code data-anim-step="6" class="slack-code">commits on the {repo} repo</code> completed successfully!
+                  </p>
 
-                <!-- Thread reply indicator -->
-                <div class="flex items-center gap-[6px] mt-2 py-[4px] px-[4px] rounded-md text-[13px] cursor-pointer hover:bg-white/[0.04]" data-anim-step="10">
-                  <div class="flex -space-x-1">
-                    <div class="w-[20px] h-[20px] flex items-center justify-center text-[9px] font-bold" style="background:#6B4C9A; color:#fff; border-radius:5px; border:2px solid #1A1D21;">{initial}</div>
-                    <div class="w-[20px] h-[20px] flex items-center justify-center" style="background:#2D6B4A; border-radius:5px; border:2px solid #1A1D21;"><svg class="w-[10px] h-[10px]" viewBox="0 0 153 152" fill="#fff"><path fill-rule="evenodd" clip-rule="evenodd" d="M68.165 68.028C71.979 21.556 33.794-3.367.163.367V32.497c21.898-4.98 41.114 13.83 35.807 35.531h32.195Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M84.835 68.028c-3.814-46.472 34.371-71.395 68.002-67.661V32.497c-21.897-4.98-41.113 13.83-35.807 35.531H84.835Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M60.929 83.972c-3.815 46.472 34.371 71.395 68.002 67.661V119.503c-21.898 4.98-41.114-13.829-35.807-35.531H60.929Z"/></svg></div>
-                  </div>
-                  <span class="font-bold" style="color:#1D9BD1;">2 replies</span>
-                  <span style="color:#ABABAD;">Last reply 4 min ago</span>
+                  <p style="color: rgba(0,0,0,0.80); font-size: 14.04px; font-family: 'Lato', sans-serif; font-weight: 400; letter-spacing: 0.07px; line-height: 1.65; margin-top: 8px;">
+                    Configured a dedicated Slack channel for sandbox errors from specific tasks.
+                  </p>
+
+                  <p data-anim-step="7" style="color: rgba(0,0,0,0.80); font-size: 14.04px; font-family: 'Lato', sans-serif; font-weight: 400; letter-spacing: 0.07px; line-height: 1.65; margin-top: 8px;">
+                    Added a new <code class="slack-code">sandboxErrorChannelId</code> to <code class="slack-code">apps/api/src/</code>
+                  </p>
                 </div>
               </div>
             </div>
 
-          </div>
-
-          <!-- Message composer bar (simplified) -->
-          <div class="mx-4 mb-3">
-            <div class="rounded-lg px-3 py-[8px]" style="border:1px solid #565856; border-radius:8px; background:#222529;">
-              <span class="text-[13px]" style="color:#ABABAD;">Message #engineering</span>
-            </div>
           </div>
         </div>
       </div>
