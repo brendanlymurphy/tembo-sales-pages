@@ -13,10 +13,35 @@ import type { ProspectConfig } from '../../content/prospects/_schema';
 
 export async function getStaticPaths() {
   const files = import.meta.glob('../../content/prospects/*.json', { eager: true });
-  return Object.values(files).map((mod: any) => ({
-    params: { slug: mod.default.slug },
-    props: { prospect: mod.default },
-  }));
+  const profileImages = import.meta.glob<{ default: ImageMetadata }>(
+    '../../content/prospects/profile-image/*.{jpeg,jpg,png,webp,svg}',
+    { eager: true }
+  );
+  const companyImages = import.meta.glob<{ default: ImageMetadata }>(
+    '../../content/prospects/company-image/*.{jpeg,jpg,png,webp,svg}',
+    { eager: true }
+  );
+
+  return Object.values(files).map((mod: any) => {
+    const prospect = { ...mod.default };
+
+    // Resolve profile image filename to build-time URL
+    if (prospect.profileImage) {
+      const key = Object.keys(profileImages).find(k => k.endsWith('/' + prospect.profileImage));
+      if (key) prospect.profileImageUrl = (profileImages[key] as any).default.src;
+    }
+
+    // Resolve company image filename to build-time URL
+    if (prospect.companyImage) {
+      const key = Object.keys(companyImages).find(k => k.endsWith('/' + prospect.companyImage));
+      if (key) prospect.companyImageUrl = (companyImages[key] as any).default.src;
+    }
+
+    return {
+      params: { slug: prospect.slug },
+      props: { prospect },
+    };
+  });
 }
 
 interface Props {

@@ -167,7 +167,11 @@ const org = prospect.company.toLowerCase().replace(/\s+/g, '-');
             <!-- Bottom bar: repo + branch + agent info -->
             <div class="flex items-center gap-4 px-5 py-2.5 flex-shrink-0" style="border-top:1px solid rgba(255,255,255,0.08); background:#0F0F0F;" data-anim-step="8">
               <div class="flex items-center gap-[6px]">
-                <svg class="w-[14px] h-[14px]" style="color:rgba(255,255,255,0.3);" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z"/></svg>
+                {prospect.companyImageUrl ? (
+                  <img src={prospect.companyImageUrl} alt={prospect.company} class="w-[14px] h-[14px] rounded-sm flex-shrink-0 object-contain" style="opacity:0.6;" />
+                ) : (
+                  <svg class="w-[14px] h-[14px]" style="color:rgba(255,255,255,0.3);" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z"/></svg>
+                )}
                 <span class="text-[12px]" style="color:rgba(255,255,255,0.45);">{repo}</span>
               </div>
               <div class="flex items-center gap-[6px]">

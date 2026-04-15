@@ -6,6 +6,8 @@
   "role": "AI Consultant",
   "company": "GE Aerospace",
   "companyLogo": null,
+  "profileImage": "cici-murphy.jpeg",
+  "companyImage": "ge-aerospace.png",
   "targetAudience": [
     "Engineering teams running complex aerospace software systems",
     "Platform teams coordinating across multiple technical domains",
