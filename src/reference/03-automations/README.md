@@ -10,7 +10,6 @@ Build or replace `src/components/SectionAutomations.astro`
 
 ## File inventory
 - `README.md` — this file (the brief)
-- `mockup.svg` — Figma SVG export (layout + structure)...IGNORE THIS SVG, it will take up too much context.
 - `mockup.html` — Figma HTML export (div structure + inline styles)
 - `mockup.png` — 2x screenshot (visual target — ultimate source of truth)
 - `styles.css` — exact text styles from Figma
