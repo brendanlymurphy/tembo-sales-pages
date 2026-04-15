@@ -6,6 +6,8 @@
   "role": "CGO",
   "company": "Acme Corp",
   "companyLogo": null,
+  "profileImage": null,
+  "companyImage": null,
   "targetAudience": [
     "Engineering teams that want agents shipping code, not just suggesting it",
     "Platform teams coordinating changes across multiple repos",

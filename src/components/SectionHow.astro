@@ -41,7 +41,11 @@ const shortName = prospect.firstName.substring(0, 5).toLowerCase();
           <div class="st-thread-content">
             <!-- User message -->
             <div class="st-msg" data-anim-step="2">
-              <div class="st-avatar st-avatar-user">{initial}</div>
+              {prospect.profileImageUrl ? (
+                <img src={prospect.profileImageUrl} alt={prospect.firstName} class="st-avatar st-avatar-img" />
+              ) : (
+                <div class="st-avatar st-avatar-user">{initial}</div>
+              )}
               <div class="st-msg-body">
                 <div class="st-msg-meta">
                   <span class="st-username">{prospect.firstName}</span>
@@ -159,6 +163,9 @@ const shortName = prospect.firstName.substring(0, 5).toLowerCase();
     color: white;
     font-size: 13px;
     font-weight: 700;
+  }
+  .st-avatar-img {
+    object-fit: cover;
   }
   .st-avatar-tembo {
     background: #1a1a2e;

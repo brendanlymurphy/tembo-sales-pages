@@ -6,6 +6,12 @@ export interface ProspectConfig {
   role: string;
   company: string;
   companyLogo?: string;
+  profileImage?: string | null;
+  companyImage?: string | null;
+  /** Resolved at build time from profileImage filename */
+  profileImageUrl?: string;
+  /** Resolved at build time from companyImage filename */
+  companyImageUrl?: string;
   targetAudience: string[];
   painPoints: string[];
   repos?: string[];

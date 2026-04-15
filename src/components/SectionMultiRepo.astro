@@ -115,6 +115,9 @@ const prData = [
                 <!-- PR info -->
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center gap-2 text-[12px]">
+                    {prospect.companyImageUrl && (
+                      <img src={prospect.companyImageUrl} alt={prospect.company} class="w-[16px] h-[16px] rounded-sm flex-shrink-0 object-contain" />
+                    )}
                     <span style="color:#7d8590; font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;">{org}/{pr.repo}</span>
                     <span class="font-semibold" style="color:#e6edf3;">#{pr.num}</span>
                     {pr.status === 'merged' && (

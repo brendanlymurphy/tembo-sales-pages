@@ -6,6 +6,8 @@
   "role": "Consultant",
   "company": "Deloitte",
   "companyLogo": null,
+  "profileImage": null,
+  "companyImage": null,
   "targetAudience": [
     "Engineering teams delivering client projects at scale",
     "Platform teams managing multi-client infrastructure",
