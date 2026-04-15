@@ -1,0 +1,189 @@
+/* Column headers (Automations, Integrations, Last action) */
+.table-header {
+  color: rgba(0, 0, 0, 0.40);
+  font-size: 10.40px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  line-height: 12.80px;
+  word-wrap: break-word;
+}
+
+/* Automation name / row title */
+.automation-title {
+  color: rgba(0, 0, 0, 0.92);
+  font-size: 10.40px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  line-height: 12.80px;
+  word-wrap: break-word;
+}
+
+/* Relative timestamps (1 min ago, 2 days ago, etc.) */
+.relative-timestamp {
+  color: rgba(0, 0, 0, 0.40);
+  font-size: 10.40px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  line-height: 12.80px;
+  word-wrap: break-word;
+}
+
+/* Section heading (Execution Rules) */
+.section-heading {
+  color: rgba(0, 0, 0, 0.92);
+  font-size: 8.96px;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  line-height: 12.80px;
+  word-wrap: break-word;
+}
+
+/* Section subtext / helper text (Configure your execution rules) */
+.section-subtext {
+  color: rgba(0, 0, 0, 0.60);
+  font-size: 8.32px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  line-height: 10.24px;
+  word-wrap: break-word;
+}
+
+/* Tab — inactive (Schedules, Runs) */
+.tab-inactive {
+  color: rgba(0, 0, 0, 0.60);
+  font-size: 8.32px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  line-height: 10.24px;
+  word-wrap: break-word;
+}
+
+/* Tab — active (Triggers) */
+.tab-active {
+  color: rgba(0, 0, 0, 0.80);
+  font-size: 8.32px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  line-height: 10.24px;
+  word-wrap: break-word;
+}
+
+/* Stat label (Next execution, Runs in the last 7 days) */
+.stat-label {
+  color: rgba(0, 0, 0, 0.60);
+  font-size: 8.96px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  line-height: 12.80px;
+  word-wrap: break-word;
+}
+
+/* Stat value (In 12 hours, 8 runs) */
+.stat-value {
+  color: rgba(0, 0, 0, 0.80);
+  font-size: 12.80px;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  line-height: 17.92px;
+  word-wrap: break-word;
+}
+
+/* Schedule table section label (Schedules — strong variant) */
+.schedule-section-label {
+  color: rgba(0, 0, 0, 0.80);
+  font-size: 8.96px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  line-height: 12.80px;
+  word-wrap: break-word;
+}
+
+/* Badge count (3) */
+.badge-count {
+  color: rgba(0, 0, 0, 0.60);
+  font-size: 8.32px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  line-height: 10.24px;
+  word-wrap: break-word;
+}
+
+/* Add action link (Add schedules) */
+.add-link {
+  color: rgba(0, 0, 0, 0.60);
+  font-size: 8.96px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  line-height: 12.80px;
+  word-wrap: break-word;
+}
+
+/* Schedule frequency (Weekly on Monday at 9:00am, etc.) */
+.schedule-frequency {
+  color: rgba(0, 0, 0, 0.80);
+  font-size: 8.96px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  line-height: 12.80px;
+  word-wrap: break-word;
+}
+
+/* Table column label (Status, Next run, Last run, Created by) */
+.column-label {
+  color: rgba(0, 0, 0, 0.60);
+  font-size: 8.96px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  line-height: 12.80px;
+  word-wrap: break-word;
+}
+
+/* Status badge — active */
+.status-active {
+  color: #01710C;
+  font-size: 8.32px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  line-height: 10.24px;
+  word-wrap: break-word;
+}
+
+/* Absolute date/time value (Mon, Dec 15, 2025 at 09:00 AM, etc.) */
+.datetime-value {
+  color: rgba(0, 0, 0, 0.80);
+  font-size: 8.96px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  line-height: 12.80px;
+  word-wrap: break-word;
+}
+
+/* Empty / null value dash (—) */
+.empty-value {
+  color: rgba(0, 0, 0, 0.80);
+  font-size: 8.96px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  line-height: 12.80px;
+  word-wrap: break-word;
+}
+
+/* Created-by prefix text (2 months ago by) */
+.created-by-prefix {
+  color: rgba(0, 0, 0, 0.60);
+  font-size: 8.96px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  line-height: 12.80px;
+  word-wrap: break-word;
+}
+
+/* Creator name (Benjamin Akar, Darren Baldwin) */
+.creator-name {
+  color: rgba(0, 0, 0, 0.80);
+  font-size: 8.32px;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  line-height: 10.24px;
+  word-wrap: break-word;
+}
