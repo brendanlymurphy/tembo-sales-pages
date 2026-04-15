@@ -87,14 +87,14 @@ const snapTargetCount = sceneCount + heroExtraTargets;
             <SectionCodebase prospect={p} />
           </div>
         )}
-        {p.sections.multiRepo && (
-          <div class="scene">
-            <SectionMultiRepo prospect={p} />
-          </div>
-        )}
         {p.sections.automations && (
           <div class="scene">
             <SectionAutomations prospect={p} />
+          </div>
+        )}
+        {p.sections.multiRepo && (
+          <div class="scene">
+            <SectionMultiRepo prospect={p} />
           </div>
         )}
         {p.sections.feedback && (

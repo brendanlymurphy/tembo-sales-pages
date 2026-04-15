@@ -24,8 +24,17 @@ const { prospect } = Astro.props;
   <FadeInSection>
     <MockupFrame title="Tembo — Automations" entrance="flip-in">
       <div class="am-scene">
+        <!-- Background image -->
+        <div class="am-bg-img"></div>
+
+        <!-- Stack label top-left -->
+        <div class="am-stack-label">Stack</div>
+
         <!-- Bottom fog overlay -->
         <div class="am-fog-bottom"></div>
+
+        <!-- Right fog overlay -->
+        <div class="am-fog-right"></div>
 
         <!-- ===== LEFT CARD: Automations list ===== -->
         <div class="am-card-left" data-anim-step="1" data-anim-type="slide-left">
@@ -52,8 +61,8 @@ const { prospect } = Astro.props;
               <div class="am-row" data-anim-step="3">
                 <div class="am-col-main">
                   <div class="am-col-name-wrap">
-                    <div class="am-row-icon">
-                      <svg width="13" height="11" viewBox="0 0 16 14" fill="none"><path d="M13 1H3a2 2 0 00-2 2v8a2 2 0 002 2h10a2 2 0 002-2V3a2 2 0 00-2-2z" stroke="rgba(0,0,0,0.80)" stroke-width="1.2"/></svg>
+                    <div class="am-status-icon">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#22c55e"/><path d="M5.5 8l2 2 3.5-3.5" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
                     </div>
                     <span class="am-td-title">Update Notion Roadmap from Linear Status Changes</span>
                   </div>
@@ -77,12 +86,12 @@ const { prospect } = Astro.props;
 
               <div class="am-sep"></div>
 
-              <!-- Row 2: Daily Standup Summary -->
+              <!-- Row 2: Daily Standup Summary (Caution) -->
               <div class="am-row" data-anim-step="4">
                 <div class="am-col-main">
                   <div class="am-col-name-wrap">
-                    <div class="am-row-icon am-row-icon-caution">
-                      <svg width="13" height="11" viewBox="0 0 16 14" fill="none"><path d="M8 1L1 13h14L8 1z" stroke="#D97706" stroke-width="1.2"/><path d="M8 6v3" stroke="#D97706" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="11" r="0.5" fill="#D97706"/></svg>
+                    <div class="am-status-icon am-status-caution">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5L1 13.5h14L8 1.5z" fill="#F59E0B"/><path d="M8 6.5v3" stroke="white" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="11.5" r="0.7" fill="white"/></svg>
                     </div>
                     <span class="am-td-title">Daily Standup Summary from GitHub Commits</span>
                   </div>
@@ -95,7 +104,9 @@ const { prospect } = Astro.props;
                         <div class="am-nq" style="background:#F3C243;bottom:0;right:0;"></div>
                         <div class="am-nq" style="background:#D02E6A;bottom:0;left:0;"></div>
                       </div>
-                      <div class="am-int-icon am-int-dark"></div>
+                      <div class="am-int-icon am-int-dark am-int-github">
+                        <svg width="10" height="10" viewBox="0 0 16 16" fill="white"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -111,8 +122,8 @@ const { prospect } = Astro.props;
               <div class="am-row" data-anim-step="5">
                 <div class="am-col-main">
                   <div class="am-col-name-wrap">
-                    <div class="am-row-icon">
-                      <svg width="13" height="11" viewBox="0 0 16 14" fill="none"><path d="M13 1H3a2 2 0 00-2 2v8a2 2 0 002 2h10a2 2 0 002-2V3a2 2 0 00-2-2z" stroke="rgba(0,0,0,0.80)" stroke-width="1.2"/></svg>
+                    <div class="am-status-icon">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#22c55e"/><path d="M5.5 8l2 2 3.5-3.5" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
                     </div>
                     <span class="am-td-title">Escalate High-Severity Errors from Sentry to PagerDuty</span>
                   </div>
@@ -135,14 +146,14 @@ const { prospect } = Astro.props;
               <div class="am-row" data-anim-step="6">
                 <div class="am-col-main">
                   <div class="am-col-name-wrap">
-                    <div class="am-row-icon">
-                      <svg width="13" height="11" viewBox="0 0 16 14" fill="none"><path d="M13 1H3a2 2 0 00-2 2v8a2 2 0 002 2h10a2 2 0 002-2V3a2 2 0 00-2-2z" stroke="rgba(0,0,0,0.80)" stroke-width="1.2"/></svg>
+                    <div class="am-status-icon">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#22c55e"/><path d="M5.5 8l2 2 3.5-3.5" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
                     </div>
                     <span class="am-td-title">Auto-Tag Datadog Incidents with Related Service</span>
                   </div>
                   <div class="am-col-int">
                     <div class="am-int-group">
-                      <div class="am-int-icon" style="background:#D97757;"></div>
+                      <div class="am-int-icon am-int-datadog"></div>
                     </div>
                   </div>
                 </div>
@@ -158,8 +169,8 @@ const { prospect } = Astro.props;
               <div class="am-row" data-anim-step="7">
                 <div class="am-col-main">
                   <div class="am-col-name-wrap">
-                    <div class="am-row-icon">
-                      <svg width="13" height="11" viewBox="0 0 16 14" fill="none"><path d="M13 1H3a2 2 0 00-2 2v8a2 2 0 002 2h10a2 2 0 002-2V3a2 2 0 00-2-2z" stroke="rgba(0,0,0,0.80)" stroke-width="1.2"/></svg>
+                    <div class="am-status-icon">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" fill="#22c55e"/><path d="M5.5 8l2 2 3.5-3.5" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
                     </div>
                     <span class="am-td-title">Automatically identify and document frequently asked questions to keep the knowledge base up-to-date</span>
                   </div>
@@ -325,20 +336,49 @@ const { prospect } = Astro.props;
   /* ================================================================
      Automations Section — Background image with floating UI cards
      Faithful reproduction of src/reference/03-automations/mockup.png
+     Following mockup.html structure exactly
      ================================================================ */
 
-  /* Scene: autumn.jpg background with floating cards */
+  /* Scene: outer container matching mockup.html root div */
   .am-scene {
     position: relative;
     width: 770px;
     min-height: 480px;
     padding: 24px;
-    background: url('/images/autumn.jpg') center / cover no-repeat;
+    background: white;
     overflow: hidden;
+    border-radius: 20px;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 8px;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
-  /* Bottom fog overlay */
+  /* Background image — absolute, oversized like mockup.html */
+  .am-bg-img {
+    position: absolute;
+    width: 830px;
+    height: 452px;
+    left: -31px;
+    top: -25px;
+    background: url('/images/autumn.jpg') center / cover no-repeat;
+  }
+
+  /* Stack label in top-left corner of background area */
+  .am-stack-label {
+    position: absolute;
+    top: 12px;
+    left: 16px;
+    color: rgba(255, 255, 255, 0.70);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    z-index: 1;
+  }
+
+  /* Bottom fog overlay — matches mockup.html exactly */
   .am-fog-bottom {
     position: absolute;
     left: -127px;
@@ -351,14 +391,33 @@ const { prospect } = Astro.props;
     z-index: 1;
   }
 
+  /* Right fog overlay — matches mockup.html line 550 */
+  .am-fog-right {
+    position: absolute;
+    width: 941px;
+    height: 727px;
+    left: 855px;
+    top: 667px;
+    transform: rotate(180deg);
+    transform-origin: top left;
+    background: white;
+    filter: blur(36px);
+    pointer-events: none;
+    z-index: 1;
+  }
+
   /* ===== LEFT CARD: Automations table ===== */
 
-  /* Frosted glass outer wrapper */
+  /* Frosted glass outer wrapper — flex child matching mockup.html structure.
+     Negative margins push the card past the scene boundary to create
+     the overflow/clipping effect visible in mockup.png */
   .am-card-left {
     position: relative;
     z-index: 2;
     width: 515px;
     padding: 8px;
+    margin-left: -35px;
+    margin-bottom: -40px;
     transform: rotate(-5deg);
     transform-origin: top left;
     background: rgba(0, 0, 0, 0.04);
@@ -369,10 +428,15 @@ const { prospect } = Astro.props;
       0 12px 28px rgba(0, 0, 0, 0.10),
       0 50px 50px rgba(0, 0, 0, 0.09),
       0 201px 80px rgba(0, 0, 0, 0.01);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
   }
 
   /* Inner white card */
   .am-card-left-inner {
+    align-self: stretch;
     background: white;
     border-radius: 16px;
     box-shadow:
@@ -380,17 +444,20 @@ const { prospect } = Astro.props;
       0 0 1.6px rgba(0, 0, 0, 0.06),
       0 0 3.2px rgba(0, 0, 0, 0.04);
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
   }
 
   /* Header row (column labels) */
   .am-head-row {
-    display: flex;
+    display: inline-flex;
+    align-self: stretch;
     align-items: center;
     padding: 6.40px 6.40px 6.40px 9.60px;
   }
 
   .am-col-main {
-    flex: 1;
+    flex: 1 1 0;
     display: flex;
     align-items: center;
     gap: 6.40px;
@@ -398,8 +465,8 @@ const { prospect } = Astro.props;
   }
 
   .am-col-name-wrap {
-    flex: 1;
-    display: flex;
+    flex: 1 1 0;
+    display: inline-flex;
     align-items: center;
     gap: 3.20px;
     padding: 3.20px 6.40px;
@@ -415,7 +482,8 @@ const { prospect } = Astro.props;
   .am-col-int {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
+    align-self: stretch;
     gap: 6.40px;
   }
 
@@ -432,6 +500,7 @@ const { prospect } = Astro.props;
 
   .am-col-more-head {
     width: 32px;
+    padding-left: 6.40px;
   }
 
   .am-col-more {
@@ -440,7 +509,6 @@ const { prospect } = Astro.props;
     align-items: center;
     justify-content: center;
     padding-left: 6.40px;
-    opacity: 0.4;
   }
 
   /* Column header text */
@@ -451,30 +519,36 @@ const { prospect } = Astro.props;
     line-height: 12.80px;
   }
 
-  /* Automation rows */
+  /* Automation rows container */
   .am-rows {
+    align-self: stretch;
     padding: 3.20px;
+    display: flex;
+    flex-direction: column;
   }
 
   .am-row {
-    display: flex;
+    align-self: stretch;
+    display: inline-flex;
     align-items: center;
     padding: 6.40px 6.40px 6.40px 4.80px;
     border-radius: 9.60px;
   }
 
-  .am-row-icon {
-    width: 16px;
-    height: 14px;
+  /* Status icons — green circle check for normal, orange triangle for caution */
+  .am-status-icon {
+    width: 20px;
+    height: 17px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    opacity: 0.4;
+    padding: 1.60px;
   }
 
-  .am-row-icon-caution {
-    opacity: 0.6;
+  .am-status-icon svg {
+    width: 16px;
+    height: 16px;
   }
 
   .am-td-title {
@@ -491,28 +565,30 @@ const { prospect } = Astro.props;
     line-height: 12.80px;
   }
 
-  /* Row separator */
+  /* Row separator — matching mockup.html separator height */
   .am-sep {
-    height: 1px;
+    align-self: stretch;
+    height: 0.8px;
     background: rgba(0, 0, 0, 0.06);
-    border-radius: 100px;
+    border-radius: 800px;
     margin: 0 4px;
   }
 
-  /* Integration icon group */
+  /* Integration icon group — matching mockup.html icon dimensions */
   .am-int-group {
     display: flex;
     align-items: center;
+    justify-content: center;
   }
 
   .am-int-icon {
-    width: 16px;
-    height: 14px;
+    width: 20px;
+    height: 17px;
     border-radius: 2px;
     position: relative;
     overflow: hidden;
     margin-left: -2px;
-    border: 0.8px solid rgba(255, 255, 255, 0.8);
+    outline: 0.80px white solid;
   }
 
   .am-int-icon:first-child {
@@ -527,6 +603,21 @@ const { prospect } = Astro.props;
     background: black;
   }
 
+  .am-int-github {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .am-int-github svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .am-int-datadog {
+    background: #D97757;
+  }
+
   .am-nq {
     position: absolute;
     width: 50%;
@@ -535,11 +626,13 @@ const { prospect } = Astro.props;
 
   /* ===== RIGHT CARD: Execution Rules ===== */
 
+  /* Absolutely positioned, extends past right and top edges for overflow effect */
   .am-card-right {
     position: absolute;
-    left: 367px;
-    top: 74px;
+    left: 400px;
+    top: -15px;
     width: 363px;
+    height: 426px;
     z-index: 3;
     transform: rotate(-5deg);
     transform-origin: top left;
@@ -551,11 +644,14 @@ const { prospect } = Astro.props;
       -12px 42px 44px rgba(0, 0, 0, 0.07),
       -27px 95px 59px rgba(0, 0, 0, 0.04);
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
   }
 
   /* Header: title + tabs */
   .am-er-head {
-    display: flex;
+    display: inline-flex;
+    align-self: stretch;
     align-items: center;
     gap: 10.24px;
     padding: 6.40px 11.68px;
@@ -563,7 +659,7 @@ const { prospect } = Astro.props;
   }
 
   .am-er-title-block {
-    flex: 1;
+    flex: 1 1 0;
     display: flex;
     flex-direction: column;
     gap: 2.56px;
@@ -615,6 +711,7 @@ const { prospect } = Astro.props;
 
   /* Body content */
   .am-er-body {
+    flex: 1 1 0;
     padding: 10.24px 7.68px;
     display: flex;
     flex-direction: column;
