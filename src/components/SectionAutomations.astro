@@ -14,144 +14,165 @@ const org = prospect.company.toLowerCase().replace(/\s+/g, '-');
 
 <section class="sales-section">
   <FadeInSection>
-    <p class="text-sm font-medium text-black/50 uppercase tracking-widest mb-3">Step 4</p>
-    <h2 class="section-headline">
-      Bugs fix themselves at 3am.<br /><span class="gradient-text">While you sleep.</span>
+    <p class="text-sm font-medium text-black/50 uppercase tracking-widest mb-3">Step 3</p>
+    <h2 class="section-headline mb-2">
+      Automations that run<br /><span class="gradient-text">while you sleep.</span>
     </h2>
-    <p class="section-body mb-3">
-      Sentry fires. Tembo analyzes the root cause, ships a fix, and opens a PR. You review when you're ready.
+    <p class="section-body mb-3 text-base">
+      Scheduled or triggered by events. Sentry fires at 3am — Tembo ships a fix before you wake up. {prospect.firstName}, you review when you're ready.
     </p>
   </FadeInSection>
 
   <FadeInSection>
     <MockupFrame title="Tembo — Automations" entrance="flip-in">
-      <div style="background:#141414; font-family: Inter, system-ui, sans-serif;">
-        <!-- Tabs / header -->
-        <div class="flex items-center justify-between px-5 pt-4 pb-3" style="border-bottom:1px solid rgba(255,255,255,0.06);" data-anim-step="1">
-          <div class="flex items-center gap-4 text-[13px]">
-            <span class="text-white font-medium pb-2 flex items-center gap-1.5" style="border-bottom:2px solid rgba(255,255,255,0.5);">
-              Active
-              <span class="text-[11px] px-[6px] py-0 rounded-full" style="background:rgba(255,255,255,0.1); color:rgba(255,255,255,0.6); border-radius:2em;">4</span>
-            </span>
-            <span class="pb-2" style="color:rgba(255,255,255,0.3);">History</span>
-            <span class="pb-2" style="color:rgba(255,255,255,0.3);">Settings</span>
+      <div class="auto-scene">
+        <!-- ===== Automations Card (lower-left) ===== -->
+        <div class="auto-card auto-card-left" data-anim-step="1" data-anim-type="slide-left">
+          <!-- Card header -->
+          <div class="auto-card-head">
+            <span class="auto-card-title">Automations</span>
+            <span class="auto-badge-active">5 active</span>
           </div>
-          <button class="text-[12px] px-3 py-[6px] rounded-md font-medium" style="background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.7); border:1px solid rgba(255,255,255,0.06); border-radius:6px;">+ New Automation</button>
-        </div>
 
-        <div class="px-5 py-3 space-y-2">
-          <!-- ===== Sentry automation (with live event) ===== -->
-          <div class="rounded-lg overflow-hidden" style="border:1px solid rgba(255,255,255,0.06); border-radius:8px;" data-anim-step="2">
-            <div class="flex items-center gap-3 p-3" style="background:rgba(255,255,255,0.03);">
-              <!-- Sentry's actual logo icon -->
-              <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#362D59; border:1px solid rgba(255,255,255,0.06); border-radius:8px;">
-                <svg class="w-5 h-5" viewBox="0 0 72 66" fill="none">
+          <!-- Automation items -->
+          <div class="auto-items">
+            <!-- 1. Sentry auto-fix -->
+            <div class="auto-item" data-anim-step="3">
+              <div class="auto-icon" style="background:#362D59;">
+                <svg width="14" height="14" viewBox="0 0 72 66" fill="none">
                   <path d="M29 2.26a3.68 3.68 0 0 0-6.38 0L1.22 40.94a3.68 3.68 0 0 0 3.19 5.52h8.71a3.68 3.68 0 0 0 3.19-1.84l10.5-18.19a13.47 13.47 0 0 1 6.3 7.32 13.47 13.47 0 0 1 .45 3.73H26a2.45 2.45 0 0 0 0 4.91h11.27a18.38 18.38 0 0 0-1.09-9.27 18.38 18.38 0 0 0-5.81-7.88l7.18-12.44a28 28 0 0 1 8.2 12.55 28 28 0 0 1 1.34 10.13v2h-5.52a2.45 2.45 0 0 0 0 4.91h8a3.68 3.68 0 0 0 3.68-3.68v-3.23A32.9 32.9 0 0 0 41.1 12.68L29 2.26z" fill="#FB4226"/>
                 </svg>
               </div>
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-2">
-                  <p class="text-[14px] text-white font-medium">Sentry → Auto-fix Production Bugs</p>
-                  <!-- Live pulsing dot -->
-                  <span class="relative flex h-2 w-2">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background:#3fb950;"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2" style="background:#3fb950;"></span>
+              <div class="auto-item-body">
+                <div class="auto-item-name">
+                  Sentry → Auto-fix Bugs
+                  <span class="auto-live-dot">
+                    <span class="auto-live-ping"></span>
+                    <span class="auto-live-core"></span>
                   </span>
                 </div>
-                <p class="text-[12px] mt-0.5" style="color:rgba(255,255,255,0.4);">Triggered by <span style="color:rgba(255,255,255,0.5); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px;">sentry.issue.created</span> · Repo: <span style="color:rgba(255,255,255,0.5); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px;">{org}/{repo}</span></p>
+                <div class="auto-item-desc">Trigger: <code>sentry.issue.created</code> · {org}/{repo}</div>
               </div>
-              <div class="flex items-center gap-1 flex-shrink-0">
-                <!-- Toggle switch (active state) -->
-                <div class="w-9 h-5 rounded-full flex items-center px-[2px]" style="background:#238636;">
-                  <div class="w-[16px] h-[16px] rounded-full ml-auto" style="background:#fff;"></div>
-                </div>
+              <div class="auto-toggle on"><div class="auto-toggle-knob"></div></div>
+            </div>
+
+            <!-- 2. PR Code Review -->
+            <div class="auto-item" data-anim-step="4">
+              <div class="auto-icon" style="background:#161B22;">
+                <svg width="14" height="14" fill="#e6edf3" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+              </div>
+              <div class="auto-item-body">
+                <div class="auto-item-name">PR → Code Review</div>
+                <div class="auto-item-desc">Trigger: <code>pull_request.opened</code> · 12 reviews today</div>
+              </div>
+              <div class="auto-toggle on"><div class="auto-toggle-knob"></div></div>
+            </div>
+
+            <!-- 3. Daily Standup Summary -->
+            <div class="auto-item" data-anim-step="5">
+              <div class="auto-icon" style="background:#0369A1;">
+                <svg width="14" height="14" fill="none" stroke="#fff" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+              </div>
+              <div class="auto-item-body">
+                <div class="auto-item-name">Daily Standup Summary</div>
+                <div class="auto-item-desc">Schedule: Every day at 9:00 AM · <code>#engineering</code></div>
+              </div>
+              <div class="auto-toggle on"><div class="auto-toggle-knob"></div></div>
+            </div>
+
+            <!-- 4. Weekly Security Scan -->
+            <div class="auto-item" data-anim-step="6">
+              <div class="auto-icon" style="background:#166534;">
+                <svg width="14" height="14" fill="none" stroke="#fff" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
+              </div>
+              <div class="auto-item-body">
+                <div class="auto-item-name">Weekly Security Scan</div>
+                <div class="auto-item-desc">Schedule: Every Monday at 9:00 AM · 0 vulnerabilities</div>
+              </div>
+              <div class="auto-toggle on"><div class="auto-toggle-knob"></div></div>
+            </div>
+
+            <!-- 5. Changelog to Slack -->
+            <div class="auto-item" data-anim-step="7">
+              <div class="auto-icon" style="background:#1A1D21;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                  <path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52z" fill="#E01E5A"/>
+                  <path d="M6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z" fill="#E01E5A"/>
+                  <path d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834z" fill="#36C5F0"/>
+                  <path d="M8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z" fill="#36C5F0"/>
+                  <path d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834z" fill="#2EB67D"/>
+                  <path d="M17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z" fill="#2EB67D"/>
+                  <path d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52z" fill="#ECB22E"/>
+                  <path d="M15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.527 2.527 0 0 1 2.52-2.52h6.313A2.528 2.528 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z" fill="#ECB22E"/>
+                </svg>
+              </div>
+              <div class="auto-item-body">
+                <div class="auto-item-name">Changelog to Slack</div>
+                <div class="auto-item-desc">Schedule: Every day at 6:00 PM · <code>#dev</code></div>
+              </div>
+              <div class="auto-toggle on"><div class="auto-toggle-knob"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== Execution Rules Card (upper-right) ===== -->
+        <div class="auto-card auto-card-right" data-anim-step="2" data-anim-type="slide-right">
+          <!-- Card header -->
+          <div class="auto-card-head">
+            <span class="auto-card-title">Execution Rules</span>
+          </div>
+
+          <!-- Schedules section -->
+          <div class="auto-rules-group" data-anim-step="8">
+            <div class="auto-rules-label">Schedules</div>
+            <div class="auto-rule">
+              <div class="auto-rule-icon auto-rule-icon-schedule">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+              </div>
+              <div class="auto-rule-body">
+                <div class="auto-rule-time">Every day · 9:00 AM</div>
+                <div class="auto-rule-target">→ Daily Standup Summary</div>
               </div>
             </div>
-            <!-- Live event detail -->
-            <div class="px-3 py-2.5" style="background:rgba(255,255,255,0.015); border-top:1px solid rgba(255,255,255,0.06);" data-anim-step="3">
-              <div class="flex items-center gap-2 text-[12px]">
-                <span style="color:#FB4226;">⚡</span>
-                <span style="color:rgba(255,255,255,0.5);">Triggered 18 min ago</span>
-                <span style="color:rgba(255,255,255,0.15);">·</span>
-                <span style="color:rgba(255,255,255,0.6); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px;">TypeError: Cannot read property 'id' of undefined</span>
+            <div class="auto-rule">
+              <div class="auto-rule-icon auto-rule-icon-schedule">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
               </div>
-              <div class="flex items-center gap-3 mt-2">
-                <div class="flex items-center gap-[6px] text-[11px]">
-                  <svg class="w-3 h-3" style="color:#3fb950;" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16Zm3.78-9.72a.751.751 0 0 0-.018-1.042.751.751 0 0 0-1.042-.018L6.75 9.19 5.28 7.72a.751.751 0 0 0-1.042.018.751.751 0 0 0-.018 1.042l2 2a.75.75 0 0 0 1.06 0Z"/></svg>
-                  <span style="color:rgba(255,255,255,0.5);">Analyzed</span>
-                </div>
-                <div class="flex items-center gap-[6px] text-[11px]">
-                  <svg class="w-3 h-3" style="color:#3fb950;" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16Zm3.78-9.72a.751.751 0 0 0-.018-1.042.751.751 0 0 0-1.042-.018L6.75 9.19 5.28 7.72a.751.751 0 0 0-1.042.018.751.751 0 0 0-.018 1.042l2 2a.75.75 0 0 0 1.06 0Z"/></svg>
-                  <span style="color:rgba(255,255,255,0.5);">Fixed</span>
-                </div>
-                <div class="flex items-center gap-[6px] text-[11px]">
-                  <svg class="w-3 h-3" style="color:#3fb950;" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16Zm3.78-9.72a.751.751 0 0 0-.018-1.042.751.751 0 0 0-1.042-.018L6.75 9.19 5.28 7.72a.751.751 0 0 0-1.042.018.751.751 0 0 0-.018 1.042l2 2a.75.75 0 0 0 1.06 0Z"/></svg>
-                  <span style="color:rgba(255,255,255,0.5);">Tests pass</span>
-                </div>
-                <div class="flex items-center gap-[6px] text-[11px]">
-                  <span style="color:rgba(255,255,255,0.7); font-weight:500;">PR #251 opened →</span>
-                </div>
+              <div class="auto-rule-body">
+                <div class="auto-rule-time">Every Monday · 9:00 AM</div>
+                <div class="auto-rule-target">→ Weekly Security Scan</div>
+              </div>
+            </div>
+            <div class="auto-rule">
+              <div class="auto-rule-icon auto-rule-icon-schedule">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+              </div>
+              <div class="auto-rule-body">
+                <div class="auto-rule-time">Every day · 6:00 PM</div>
+                <div class="auto-rule-target">→ Changelog to Slack</div>
               </div>
             </div>
           </div>
 
-          <!-- ===== Code review automation (with GitHub icon) ===== -->
-          <div class="flex items-center gap-3 p-3 rounded-lg" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:8px;" data-anim-step="4">
-            <!-- GitHub icon -->
-            <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#161b22; border:1px solid rgba(255,255,255,0.06); border-radius:8px;">
-              <svg class="w-5 h-5" fill="#e6edf3" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
-            </div>
-            <div class="flex-1 min-w-0">
-              <p class="text-[14px] text-white font-medium">PR → Code Review</p>
-              <p class="text-[12px] mt-0.5" style="color:rgba(255,255,255,0.4);">Triggered by <span style="color:rgba(255,255,255,0.5); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px;">pull_request.opened</span> · 12 reviews today</p>
-            </div>
-            <div class="flex items-center gap-2 flex-shrink-0">
-              <span class="text-[11px] px-[8px] py-[3px] rounded-full" style="background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.5); border-radius:2em;">3 approved</span>
-              <div class="w-9 h-5 rounded-full flex items-center px-[2px]" style="background:#238636;">
-                <div class="w-[16px] h-[16px] rounded-full ml-auto" style="background:#fff;"></div>
+          <!-- Event Triggers section -->
+          <div class="auto-rules-group" data-anim-step="9">
+            <div class="auto-rules-label">Event Triggers</div>
+            <div class="auto-rule">
+              <div class="auto-rule-icon auto-rule-icon-event">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/></svg>
+              </div>
+              <div class="auto-rule-body">
+                <div class="auto-rule-time"><code>sentry.issue.created</code></div>
+                <div class="auto-rule-target">→ Auto-fix Production Bugs</div>
               </div>
             </div>
-          </div>
-
-          <!-- ===== Daily changelog (with Slack icon) ===== -->
-          <div class="flex items-center gap-3 p-3 rounded-lg" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:8px;" data-anim-step="5">
-            <!-- Slack icon -->
-            <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:#1A1D21; border:1px solid rgba(255,255,255,0.06); border-radius:8px;">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
-                <path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z" fill="#E01E5A"/>
-                <path d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z" fill="#36C5F0"/>
-                <path d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z" fill="#2EB67D"/>
-                <path d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.527 2.527 0 0 1 2.52-2.52h6.313A2.528 2.528 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z" fill="#ECB22E"/>
-              </svg>
-            </div>
-            <div class="flex-1 min-w-0">
-              <p class="text-[14px] text-white font-medium">Daily → Changelog to Slack</p>
-              <p class="text-[12px] mt-0.5" style="color:rgba(255,255,255,0.4);">Posts to <span style="color:rgba(255,255,255,0.5); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px;">#dev</span> · Every day at 6:00 AM</p>
-            </div>
-            <div class="flex items-center gap-2 flex-shrink-0">
-              <span class="text-[11px]" style="color:rgba(255,255,255,0.3);">Ran 6h ago</span>
-              <div class="w-9 h-5 rounded-full flex items-center px-[2px]" style="background:#238636;">
-                <div class="w-[16px] h-[16px] rounded-full ml-auto" style="background:#fff;"></div>
+            <div class="auto-rule">
+              <div class="auto-rule-icon auto-rule-icon-event">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/></svg>
               </div>
-            </div>
-          </div>
-
-          <!-- ===== Weekly security scan ===== -->
-          <div class="flex items-center gap-3 p-3 rounded-lg" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:8px;" data-anim-step="6">
-            <!-- Shield icon -->
-            <div class="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.06); border-radius:8px;">
-              <svg class="w-5 h-5" style="color:rgba(255,255,255,0.5);" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
-              </svg>
-            </div>
-            <div class="flex-1 min-w-0">
-              <p class="text-[14px] text-white font-medium">Weekly → Security & Dependency Scan</p>
-              <p class="text-[12px] mt-0.5" style="color:rgba(255,255,255,0.4);">Every Monday 9:00 AM · Last run: 0 vulnerabilities</p>
-            </div>
-            <div class="flex items-center gap-2 flex-shrink-0">
-              <span class="text-[11px]" style="color:rgba(255,255,255,0.3);">in 2d</span>
-              <div class="w-9 h-5 rounded-full flex items-center px-[2px]" style="background:#238636;">
-                <div class="w-[16px] h-[16px] rounded-full ml-auto" style="background:#fff;"></div>
+              <div class="auto-rule-body">
+                <div class="auto-rule-time"><code>pull_request.opened</code></div>
+                <div class="auto-rule-target">→ PR Code Review</div>
               </div>
             </div>
           </div>
@@ -160,3 +181,265 @@ const org = prospect.company.toLowerCase().replace(/\s+/g, '-');
     </MockupFrame>
   </FadeInSection>
 </section>
+
+<style>
+  /* ================================================================
+     Automations Section — Background image with floating UI cards
+     ================================================================ */
+
+  /* Scene container: autumn.jpg background with cover behavior */
+  .auto-scene {
+    position: relative;
+    min-width: 660px;
+    min-height: 450px;
+    background: url('/images/autumn.jpg') center / cover no-repeat;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  /* Shared card styles */
+  .auto-card {
+    position: absolute;
+    background: #FFFFFF;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.18),
+      0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+  }
+
+  /* Automations card — lower-left, in front */
+  .auto-card-left {
+    left: 20px;
+    top: 120px;
+    width: 330px;
+    z-index: 2;
+  }
+
+  /* Execution Rules card — upper-right, behind */
+  .auto-card-right {
+    right: 16px;
+    top: 16px;
+    width: 310px;
+    z-index: 1;
+  }
+
+  /* Card header */
+  .auto-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .auto-card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #111827;
+    letter-spacing: -0.01em;
+  }
+
+  .auto-badge-active {
+    font-size: 11px;
+    font-weight: 500;
+    color: #16A34A;
+    background: #F0FDF4;
+    padding: 2px 8px;
+    border-radius: 10px;
+    line-height: 1.4;
+  }
+
+  /* Automation items list */
+  .auto-items {
+    padding: 4px 0;
+  }
+
+  .auto-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    border-top: 1px solid rgba(0, 0, 0, 0.04);
+  }
+
+  .auto-item:first-child {
+    border-top: none;
+  }
+
+  /* Service icon */
+  .auto-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .auto-item-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .auto-item-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1F2937;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1.3;
+  }
+
+  .auto-item-desc {
+    font-size: 11px;
+    color: #6B7280;
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+
+  .auto-item-desc code {
+    font-family: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    font-weight: 500;
+    color: #6B7280;
+    background: rgba(0, 0, 0, 0.04);
+    padding: 1px 3px;
+    border-radius: 3px;
+  }
+
+  /* Live pulsing dot */
+  .auto-live-dot {
+    position: relative;
+    display: inline-flex;
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+  }
+  .auto-live-ping {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #22C55E;
+    opacity: 0.75;
+    animation: autoPing 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  .auto-live-core {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22C55E;
+  }
+  @keyframes autoPing {
+    75%, 100% { transform: scale(2); opacity: 0; }
+  }
+
+  /* Toggle switch */
+  .auto-toggle {
+    width: 32px;
+    height: 18px;
+    border-radius: 9px;
+    background: #D1D5DB;
+    display: flex;
+    align-items: center;
+    padding: 0 2px;
+    flex-shrink: 0;
+  }
+  .auto-toggle.on {
+    background: #22C55E;
+  }
+  .auto-toggle-knob {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  }
+  .auto-toggle.on .auto-toggle-knob {
+    margin-left: auto;
+  }
+
+  /* ===== Execution Rules card ===== */
+
+  .auto-rules-group {
+    padding: 12px 16px 8px;
+  }
+
+  .auto-rules-group + .auto-rules-group {
+    padding-top: 4px;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .auto-rules-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: #9CA3AF;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .auto-rule {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 0;
+  }
+
+  .auto-rule + .auto-rule {
+    border-top: 1px solid rgba(0, 0, 0, 0.04);
+  }
+
+  .auto-rule-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .auto-rule-icon-schedule {
+    background: #EFF6FF;
+    color: #2563EB;
+  }
+
+  .auto-rule-icon-event {
+    background: #FFF7ED;
+    color: #EA580C;
+  }
+
+  .auto-rule-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .auto-rule-time {
+    font-size: 12px;
+    font-weight: 500;
+    color: #374151;
+    line-height: 1.3;
+  }
+
+  .auto-rule-time code {
+    font-family: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: #374151;
+    background: rgba(0, 0, 0, 0.04);
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+
+  .auto-rule-target {
+    font-size: 11px;
+    color: #6B7280;
+    margin-top: 1px;
+    line-height: 1.3;
+  }
+</style>
