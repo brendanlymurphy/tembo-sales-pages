@@ -15,8 +15,18 @@ Replace the mockup content inside `src/components/SectionMultiRepo.astro`
 - `styles.css` — exact text styles from Figma
 
 ## Fonts used
-Check `styles.css` for exact fonts, sizes, and weights. Font files are 
-already loaded in `public/fonts/`. Do NOT replace with Inter or any other font.
+- Inter (500, 520, 600) — variable font file at /public/fonts/Inter-VariableFont_opsz,wght.woff2
+- SF Mono (500) — at /public/fonts/SF-Mono-Medium.otf
+@font-face rules may need to be added to global.css if not already present.
+
+**you may need to add to global.css:**
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-VariableFont_opsz,wght.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-display: swap;
+}
 
 ## Colors
 Check `styles.css` for exact color values. This mockup has a LIGHT background 
