@@ -4,22 +4,31 @@ interface Props {
   variant?: 'browser' | 'app';
   entrance?: 'tilt-3d' | 'scale-blur' | 'slide-right' | 'flip-in' | 'slide-left' | 'float-up';
   theme?: 'dark' | 'light';
+  barBg?: string;
+  barTextClass?: string;
 }
-const { title = '', variant = 'app', entrance, theme = 'dark' } = Astro.props;
+const { title = '', variant = 'app', entrance, theme = 'dark', barBg, barTextClass } = Astro.props;
 const isLight = theme === 'light';
+const hasBarSlot = Astro.slots.has('bar');
 ---
 <div class:list={["mockup-frame", { "mockup-frame-light": isLight }]} data-entrance={entrance}>
-  <div class="mockup-frame-bar">
+  <div class="mockup-frame-bar" style={barBg ? `background:${barBg}; border-bottom-color: rgba(255,255,255,0.1);` : undefined}>
     <div class="flex gap-1.5">
-      <div class:list={["mockup-frame-dot", isLight ? "bg-black/10" : "bg-white/15"]}></div>
-      <div class:list={["mockup-frame-dot", isLight ? "bg-black/10" : "bg-white/15"]}></div>
-      <div class:list={["mockup-frame-dot", isLight ? "bg-black/10" : "bg-white/15"]}></div>
+      <div class="mockup-frame-dot" style="background:#FF5F57;"></div>
+      <div class="mockup-frame-dot" style="background:#FEBC2E;"></div>
+      <div class="mockup-frame-dot" style="background:#28C840;"></div>
     </div>
-    {title && <span class:list={["text-xs ml-3 truncate", isLight ? "text-black/40" : "text-white/40"]}>{title}</span>}
-    {variant === 'browser' && (
-      <div class="flex-1 mx-4">
-        <div class:list={["rounded-md px-3 py-1 text-xs max-w-sm mx-auto truncate", isLight ? "bg-black/[0.04] text-black/40" : "bg-white/10 text-white/40"]}>{title}</div>
-      </div>
+    {hasBarSlot ? (
+      <slot name="bar" />
+    ) : (
+      <>
+        {title && <span class:list={["text-xs ml-3 truncate", barTextClass || (isLight ? "text-black/40" : "text-white/40")]}>{title}</span>}
+        {variant === 'browser' && (
+          <div class="flex-1 mx-4">
+            <div class:list={["rounded-md px-3 py-1 text-xs max-w-sm mx-auto truncate", isLight ? "bg-black/[0.04] text-black/40" : "bg-white/10 text-white/40"]}>{title}</div>
+          </div>
+        )}
+      </>
     )}
   </div>
   <div class:list={["mockup-frame-body", isLight ? "bg-white text-black" : "bg-tembo-surface text-white"]}>
