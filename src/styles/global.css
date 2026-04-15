@@ -71,6 +71,15 @@
     background-color: #212121;
     margin-bottom: 1.5rem;
   }
+  .mockup-frame.mockup-frame-light {
+    background-color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  }
+  .mockup-frame-light .mockup-frame-bar {
+    background: rgba(0, 0, 0, 0.02);
+    border-bottom-color: rgba(0, 0, 0, 0.06);
+  }
   .mockup-frame-body {
     overflow: hidden;
     border-radius: 0 0 1rem 1rem;

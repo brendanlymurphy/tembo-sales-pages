@@ -3,24 +3,26 @@ interface Props {
   title?: string;
   variant?: 'browser' | 'app';
   entrance?: 'tilt-3d' | 'scale-blur' | 'slide-right' | 'flip-in' | 'slide-left' | 'float-up';
+  theme?: 'dark' | 'light';
 }
-const { title = '', variant = 'app', entrance } = Astro.props;
+const { title = '', variant = 'app', entrance, theme = 'dark' } = Astro.props;
+const isLight = theme === 'light';
 ---
-<div class="mockup-frame" data-entrance={entrance}>
+<div class:list={["mockup-frame", { "mockup-frame-light": isLight }]} data-entrance={entrance}>
   <div class="mockup-frame-bar">
     <div class="flex gap-1.5">
-      <div class="mockup-frame-dot bg-white/15"></div>
-      <div class="mockup-frame-dot bg-white/15"></div>
-      <div class="mockup-frame-dot bg-white/15"></div>
+      <div class:list={["mockup-frame-dot", isLight ? "bg-black/10" : "bg-white/15"]}></div>
+      <div class:list={["mockup-frame-dot", isLight ? "bg-black/10" : "bg-white/15"]}></div>
+      <div class:list={["mockup-frame-dot", isLight ? "bg-black/10" : "bg-white/15"]}></div>
     </div>
-    {title && <span class="text-xs text-white/40 ml-3 truncate">{title}</span>}
+    {title && <span class:list={["text-xs ml-3 truncate", isLight ? "text-black/40" : "text-white/40"]}>{title}</span>}
     {variant === 'browser' && (
       <div class="flex-1 mx-4">
-        <div class="bg-white/10 rounded-md px-3 py-1 text-xs text-white/40 max-w-sm mx-auto truncate">{title}</div>
+        <div class:list={["rounded-md px-3 py-1 text-xs max-w-sm mx-auto truncate", isLight ? "bg-black/[0.04] text-black/40" : "bg-white/10 text-white/40"]}>{title}</div>
       </div>
     )}
   </div>
-  <div class="mockup-frame-body bg-tembo-surface text-white">
+  <div class:list={["mockup-frame-body", isLight ? "bg-white text-black" : "bg-tembo-surface text-white"]}>
     <div class="mockup-scale-inner">
       <slot />
     </div>
