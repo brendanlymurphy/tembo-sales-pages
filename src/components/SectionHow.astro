@@ -27,86 +27,66 @@ const shortName = prospect.firstName.substring(0, 5).toLowerCase();
   <FadeInSection>
     <MockupFrame title="Slack" entrance="tilt-3d" theme="light">
       <div class="st-outer">
-        <div class="st-panels">
-          <!-- Left: Main channel area (subtle background hint) -->
-          <div class="st-channel">
-            <div class="st-channel-header">
-              <span class="st-channel-label"># engineering</span>
-            </div>
-            <div class="st-channel-body">
-              <!-- Ghost/skeleton message to hint at channel content -->
-              <div class="st-ghost-msg">
-                <div class="st-ghost-avatar"></div>
-                <div class="st-ghost-lines">
-                  <div class="st-ghost-line" style="width: 90px;"></div>
-                  <div class="st-ghost-line st-ghost-line-light" style="width: 220px;"></div>
-                  <div class="st-ghost-line st-ghost-line-light" style="width: 170px;"></div>
-                </div>
-              </div>
-            </div>
+        <!-- Thread panel (single panel, no sidebar) -->
+        <div class="st-thread">
+          <!-- Thread header -->
+          <div class="st-thread-header" data-anim-step="1">
+            <span class="st-thread-title">Thread</span>
+            <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4.5 4L12.5 12M12.5 4L4.5 12" stroke="rgba(0,0,0,0.6)" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
           </div>
 
-          <!-- Right: Thread panel -->
-          <div class="st-thread">
-            <!-- Thread header -->
-            <div class="st-thread-header" data-anim-step="1">
-              <span class="st-thread-title">Thread</span>
-              <svg width="17" height="16" viewBox="0 0 17 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M4.5 4L12.5 12M12.5 4L4.5 12" stroke="rgba(0,0,0,0.6)" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
+          <!-- Thread content -->
+          <div class="st-thread-content">
+            <!-- User message -->
+            <div class="st-msg" data-anim-step="2">
+              <div class="st-avatar st-avatar-user">{initial}</div>
+              <div class="st-msg-body">
+                <div class="st-msg-meta">
+                  <span class="st-username">{prospect.firstName}</span>
+                  <span class="st-timestamp">08:17</span>
+                </div>
+                <p class="st-text">
+                  <span class="st-mention-wrap"><span class="st-mention">@tembo</span></span>{' '}
+                  write a weekly changelog from all of the commits on the {repo}
+                </p>
+              </div>
             </div>
 
-            <!-- Thread content -->
-            <div class="st-thread-content">
-              <!-- User message -->
-              <div class="st-msg" data-anim-step="2">
-                <div class="st-avatar st-avatar-user">{initial}</div>
-                <div class="st-msg-body">
-                  <div class="st-msg-meta">
-                    <span class="st-username">{prospect.firstName}</span>
-                    <span class="st-timestamp">08:17</span>
-                  </div>
-                  <p class="st-text">
-                    <span class="st-mention-wrap"><span class="st-mention">@tembo</span></span>{' '}
-                    write a weekly changelog from all of the commits on the {repo}
+            <!-- Divider + reply count -->
+            <div class="st-divider-group" data-anim-step="3">
+              <div class="st-divider"></div>
+              <span class="st-reply-count">1 reply</span>
+            </div>
+
+            <!-- Tembo reply -->
+            <div class="st-msg" data-anim-step="4">
+              <div class="st-avatar st-avatar-tembo">
+                <svg width="18" height="18" viewBox="0 0 153 152" fill="white">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M68.165 68.028C71.979 21.556 33.794-3.367.163.367V32.497c21.898-4.98 41.114 13.83 35.807 35.531h32.195Z"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M84.835 68.028c-3.814-46.472 34.371-71.395 68.002-67.661V32.497c-21.897-4.98-41.113 13.83-35.807 35.531H84.835Z"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M60.929 83.972c-3.815 46.472 34.371 71.395 68.002 67.661V119.503c-21.898 4.98-41.114-13.829-35.807-35.531H60.929Z"/>
+                </svg>
+              </div>
+              <div class="st-msg-body">
+                <div class="st-msg-meta">
+                  <span class="st-username">Tembo</span>
+                  <span class="st-app-badge">APP</span>
+                  <span class="st-timestamp">Just now</span>
+                </div>
+                <div class="st-text">
+                  <p class="st-reply-line" data-anim-step="5">
+                    <span class="st-mention-wrap"><span class="st-mention">@{shortName}</span></span>, your task{' '}
+                    <code class="st-code">write a weekly changelog from all of the commits on the {repo}</code>{' '}
+                    completed successfully!
                   </p>
-                </div>
-              </div>
-
-              <!-- Divider + reply count -->
-              <div class="st-divider-group" data-anim-step="3">
-                <div class="st-divider"></div>
-                <span class="st-reply-count">1 reply</span>
-              </div>
-
-              <!-- Tembo reply -->
-              <div class="st-msg" data-anim-step="4">
-                <div class="st-avatar st-avatar-tembo">
-                  <svg width="18" height="18" viewBox="0 0 153 152" fill="white">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M68.165 68.028C71.979 21.556 33.794-3.367.163.367V32.497c21.898-4.98 41.114 13.83 35.807 35.531h32.195Z"/>
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M84.835 68.028c-3.814-46.472 34.371-71.395 68.002-67.661V32.497c-21.897-4.98-41.113 13.83-35.807 35.531H84.835Z"/>
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M60.929 83.972c-3.815 46.472 34.371 71.395 68.002 67.661V119.503c-21.898 4.98-41.114-13.829-35.807-35.531H60.929Z"/>
-                  </svg>
-                </div>
-                <div class="st-msg-body">
-                  <div class="st-msg-meta">
-                    <span class="st-username">Tembo</span>
-                    <span class="st-app-badge">APP</span>
-                    <span class="st-timestamp">Just now</span>
-                  </div>
-                  <div class="st-text">
-                    <p class="st-reply-line" data-anim-step="5">
-                      <span class="st-mention-wrap"><span class="st-mention">@{shortName}</span></span>, your task{' '}
-                      <code class="st-code">write a weekly changelog from all of the commits on the {repo}</code>{' '}
-                      completed successfully!
-                    </p>
-                    <p class="st-reply-line" data-anim-step="6">
-                      Configured a dedicated Slack channel for sandbox errors from specific tasks.
-                    </p>
-                    <p class="st-reply-line" data-anim-step="7">
-                      Added a new <code class="st-code">sandboxErrorChannelId</code> to <code class="st-code">apps/api/src/</code>
-                    </p>
-                  </div>
+                  <p class="st-reply-line" data-anim-step="6">
+                    Configured a dedicated Slack channel for sandbox errors from specific tasks.
+                  </p>
+                  <p class="st-reply-line" data-anim-step="7">
+                    Added a new <code class="st-code">sandboxErrorChannelId</code> to <code class="st-code">apps/api/src/</code>
+                  </p>
                 </div>
               </div>
             </div>
@@ -119,83 +99,27 @@ const shortName = prospect.firstName.substring(0, 5).toLowerCase();
 
 <style>
   /* ================================================================
-     Slack Thread Mockup — Light theme
-     Matches the Figma reference in src/reference-mockups/01-tag-anywhere/
+     Slack Thread Mockup — Light theme, Thread panel only
+     Spacing values from Figma reference (mockup.html)
      ================================================================ */
 
   .st-outer {
     background: #F0F0F0;
     padding: 3px;
     font-family: 'Lato', -apple-system, BlinkMacSystemFont, sans-serif;
-    min-width: 880px;
-  }
-  .st-panels {
-    display: flex;
-    background: white;
-    border-radius: 4px;
-    overflow: hidden;
+    min-width: 533px;
   }
 
-  /* Left: channel background hint */
-  .st-channel {
-    flex: 1;
-    border-right: 1px solid rgba(0, 0, 0, 0.08);
-    min-width: 250px;
-  }
-  .st-channel-header {
-    height: 43px;
-    display: flex;
-    align-items: center;
-    padding: 0 18px;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  }
-  .st-channel-label {
-    font-size: 15px;
-    font-weight: 700;
-    color: rgba(0, 0, 0, 0.30);
-  }
-  .st-channel-body {
-    padding: 16px 20px;
-  }
-  .st-ghost-msg {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    opacity: 0.25;
-  }
-  .st-ghost-avatar {
-    width: 36px;
-    height: 36px;
-    background: #d0d0d0;
-    border-radius: 4px;
-    flex-shrink: 0;
-  }
-  .st-ghost-lines {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding-top: 4px;
-  }
-  .st-ghost-line {
-    height: 11px;
-    background: #c8c8c8;
-    border-radius: 3px;
-  }
-  .st-ghost-line-light {
-    background: #ddd;
-    height: 9px;
-  }
-
-  /* Right: Thread panel */
+  /* Thread panel */
   .st-thread {
-    width: 500px;
-    flex-shrink: 0;
+    background: white;
+    border-radius: 4.27px;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    background: white;
   }
   .st-thread-header {
-    padding: 14px 23px 13px;
+    padding: 14.04px 22.68px 12.96px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -206,24 +130,25 @@ const shortName = prospect.firstName.substring(0, 5).toLowerCase();
     font-weight: 700;
     font-size: 17.55px;
     color: rgba(0, 0, 0, 0.80);
+    line-height: 16.20px;
   }
   .st-thread-content {
-    padding: 14px 23px 23px;
+    padding: 14.04px 22.68px 22.68px;
     display: flex;
     flex-direction: column;
-    gap: 11px;
+    gap: 10.80px;
   }
 
   /* Messages */
   .st-msg {
     display: flex;
     align-items: flex-start;
-    gap: 11px;
+    gap: 10.80px;
   }
   .st-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 4px;
+    width: 34.56px;
+    height: 34.56px;
+    border-radius: 4.27px;
     flex-shrink: 0;
     display: flex;
     align-items: center;
@@ -232,7 +157,7 @@ const shortName = prospect.firstName.substring(0, 5).toLowerCase();
   .st-avatar-user {
     background: #6B4C9A;
     color: white;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
   }
   .st-avatar-tembo {
@@ -245,11 +170,11 @@ const shortName = prospect.firstName.substring(0, 5).toLowerCase();
   .st-msg-meta {
     display: flex;
     align-items: center;
-    gap: 4px;
-    margin-bottom: 4px;
+    gap: 4.32px;
+    margin-bottom: 3px;
   }
 
-  /* Typography — exact Figma values from styles.css reference */
+  /* Typography — exact Figma values */
   .st-username {
     font-size: 14.58px;
     font-weight: 700;
@@ -260,7 +185,6 @@ const shortName = prospect.firstName.substring(0, 5).toLowerCase();
     font-weight: 400;
     color: rgba(0, 0, 0, 0.40);
     letter-spacing: 0.06px;
-    margin-left: 2px;
   }
   .st-app-badge {
     font-size: 8.54px;
@@ -268,22 +192,23 @@ const shortName = prospect.firstName.substring(0, 5).toLowerCase();
     color: rgba(0, 0, 0, 0.60);
     letter-spacing: 0.04px;
     background: rgba(0, 0, 0, 0.06);
-    border-radius: 2px;
-    padding: 1px 3px;
-    margin-left: 2px;
-    margin-right: 2px;
+    border-radius: 2.13px;
+    padding: 0 2.13px;
+    height: 12.81px;
+    display: inline-flex;
+    align-items: center;
   }
   .st-text {
     font-size: 14.04px;
     font-weight: 400;
     color: rgba(0, 0, 0, 0.80);
     letter-spacing: 0.07px;
-    line-height: 1.55;
+    line-height: 1.38;
     margin: 0;
   }
   .st-mention-wrap {
     background: rgba(0, 131, 245, 0.08);
-    border-radius: 2px;
+    border-radius: 2.16px;
     padding: 1px 2px;
   }
   .st-mention {
@@ -299,8 +224,8 @@ const shortName = prospect.firstName.substring(0, 5).toLowerCase();
     color: #CB1010;
     background: rgba(0, 0, 0, 0.06);
     border: 0.82px solid rgba(0, 0, 0, 0.08);
-    border-radius: 2.5px;
-    padding: 1.6px 3.2px;
+    border-radius: 2.46px;
+    padding: 1.60px 3.20px;
     line-height: 13.14px;
   }
 
@@ -308,10 +233,10 @@ const shortName = prospect.firstName.substring(0, 5).toLowerCase();
   .st-divider-group {
     display: flex;
     flex-direction: column;
-    gap: 11px;
+    gap: 10.80px;
   }
   .st-divider {
-    height: 1px;
+    height: 1.07px;
     background: rgba(0, 0, 0, 0.08);
   }
   .st-reply-count {
@@ -326,6 +251,6 @@ const shortName = prospect.firstName.substring(0, 5).toLowerCase();
     margin: 0;
   }
   .st-reply-line + .st-reply-line {
-    margin-top: 8px;
+    margin-top: 5px;
   }
 </style>
