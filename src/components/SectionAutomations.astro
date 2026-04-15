@@ -8,8 +8,6 @@ interface Props {
 }
 
 const { prospect } = Astro.props;
-const repo = prospect.repos?.[0] || 'api';
-const org = prospect.company.toLowerCase().replace(/\s+/g, '-');
 ---
 
 <section class="sales-section">
@@ -25,154 +23,295 @@ const org = prospect.company.toLowerCase().replace(/\s+/g, '-');
 
   <FadeInSection>
     <MockupFrame title="Tembo — Automations" entrance="flip-in">
-      <div class="auto-scene">
-        <!-- ===== Automations Card (lower-left) ===== -->
-        <div class="auto-card auto-card-left" data-anim-step="1" data-anim-type="slide-left">
-          <!-- Card header -->
-          <div class="auto-card-head">
-            <span class="auto-card-title">Automations</span>
-            <span class="auto-badge-active">5 active</span>
-          </div>
+      <div class="am-scene">
+        <!-- Bottom fog overlay -->
+        <div class="am-fog-bottom"></div>
 
-          <!-- Automation items -->
-          <div class="auto-items">
-            <!-- 1. Sentry auto-fix -->
-            <div class="auto-item" data-anim-step="3">
-              <div class="auto-icon" style="background:#362D59;">
-                <svg width="14" height="14" viewBox="0 0 72 66" fill="none">
-                  <path d="M29 2.26a3.68 3.68 0 0 0-6.38 0L1.22 40.94a3.68 3.68 0 0 0 3.19 5.52h8.71a3.68 3.68 0 0 0 3.19-1.84l10.5-18.19a13.47 13.47 0 0 1 6.3 7.32 13.47 13.47 0 0 1 .45 3.73H26a2.45 2.45 0 0 0 0 4.91h11.27a18.38 18.38 0 0 0-1.09-9.27 18.38 18.38 0 0 0-5.81-7.88l7.18-12.44a28 28 0 0 1 8.2 12.55 28 28 0 0 1 1.34 10.13v2h-5.52a2.45 2.45 0 0 0 0 4.91h8a3.68 3.68 0 0 0 3.68-3.68v-3.23A32.9 32.9 0 0 0 41.1 12.68L29 2.26z" fill="#FB4226"/>
-                </svg>
-              </div>
-              <div class="auto-item-body">
-                <div class="auto-item-name">
-                  Sentry → Auto-fix Bugs
-                  <span class="auto-live-dot">
-                    <span class="auto-live-ping"></span>
-                    <span class="auto-live-core"></span>
-                  </span>
+        <!-- ===== LEFT CARD: Automations list ===== -->
+        <div class="am-card-left" data-anim-step="1" data-anim-type="slide-left">
+          <div class="am-card-left-inner">
+            <!-- Column headers -->
+            <div class="am-head-row">
+              <div class="am-col-main">
+                <div class="am-col-name-wrap">
+                  <span class="am-th">Automations</span>
                 </div>
-                <div class="auto-item-desc">Trigger: <code>sentry.issue.created</code> · {org}/{repo}</div>
               </div>
-              <div class="auto-toggle on"><div class="auto-toggle-knob"></div></div>
+              <div class="am-col-int-head">
+                <span class="am-th">Integrations</span>
+              </div>
+              <div class="am-col-time-head">
+                <span class="am-th">Last action</span>
+              </div>
+              <div class="am-col-more-head"></div>
             </div>
 
-            <!-- 2. PR Code Review -->
-            <div class="auto-item" data-anim-step="4">
-              <div class="auto-icon" style="background:#161B22;">
-                <svg width="14" height="14" fill="#e6edf3" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+            <!-- Automation rows -->
+            <div class="am-rows">
+              <!-- Row 1: Update Notion Roadmap -->
+              <div class="am-row" data-anim-step="3">
+                <div class="am-col-main">
+                  <div class="am-col-name-wrap">
+                    <div class="am-row-icon">
+                      <svg width="13" height="11" viewBox="0 0 16 14" fill="none"><path d="M13 1H3a2 2 0 00-2 2v8a2 2 0 002 2h10a2 2 0 002-2V3a2 2 0 00-2-2z" stroke="rgba(0,0,0,0.80)" stroke-width="1.2"/></svg>
+                    </div>
+                    <span class="am-td-title">Update Notion Roadmap from Linear Status Changes</span>
+                  </div>
+                  <div class="am-col-int">
+                    <div class="am-int-group">
+                      <div class="am-int-icon am-int-dark"></div>
+                      <div class="am-int-icon am-int-notion">
+                        <div class="am-nq" style="background:#57B6F9;top:0;left:0;"></div>
+                        <div class="am-nq" style="background:#64B463;top:0;right:0;"></div>
+                        <div class="am-nq" style="background:#F3C243;bottom:0;right:0;"></div>
+                        <div class="am-nq" style="background:#D02E6A;bottom:0;left:0;"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="am-col-time"><span class="am-td-time">1 min ago</span></div>
+                <div class="am-col-more">
+                  <svg width="12" height="10" viewBox="0 0 4 12" fill="rgba(0,0,0,0.40)"><circle cx="2" cy="2" r="1"/><circle cx="2" cy="6" r="1"/><circle cx="2" cy="10" r="1"/></svg>
+                </div>
               </div>
-              <div class="auto-item-body">
-                <div class="auto-item-name">PR → Code Review</div>
-                <div class="auto-item-desc">Trigger: <code>pull_request.opened</code> · 12 reviews today</div>
-              </div>
-              <div class="auto-toggle on"><div class="auto-toggle-knob"></div></div>
-            </div>
 
-            <!-- 3. Daily Standup Summary -->
-            <div class="auto-item" data-anim-step="5">
-              <div class="auto-icon" style="background:#0369A1;">
-                <svg width="14" height="14" fill="none" stroke="#fff" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
-              </div>
-              <div class="auto-item-body">
-                <div class="auto-item-name">Daily Standup Summary</div>
-                <div class="auto-item-desc">Schedule: Every day at 9:00 AM · <code>#engineering</code></div>
-              </div>
-              <div class="auto-toggle on"><div class="auto-toggle-knob"></div></div>
-            </div>
+              <div class="am-sep"></div>
 
-            <!-- 4. Weekly Security Scan -->
-            <div class="auto-item" data-anim-step="6">
-              <div class="auto-icon" style="background:#166534;">
-                <svg width="14" height="14" fill="none" stroke="#fff" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
+              <!-- Row 2: Daily Standup Summary -->
+              <div class="am-row" data-anim-step="4">
+                <div class="am-col-main">
+                  <div class="am-col-name-wrap">
+                    <div class="am-row-icon am-row-icon-caution">
+                      <svg width="13" height="11" viewBox="0 0 16 14" fill="none"><path d="M8 1L1 13h14L8 1z" stroke="#D97706" stroke-width="1.2"/><path d="M8 6v3" stroke="#D97706" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="11" r="0.5" fill="#D97706"/></svg>
+                    </div>
+                    <span class="am-td-title">Daily Standup Summary from GitHub Commits</span>
+                  </div>
+                  <div class="am-col-int">
+                    <div class="am-int-group">
+                      <div class="am-int-icon am-int-dark"></div>
+                      <div class="am-int-icon am-int-notion">
+                        <div class="am-nq" style="background:#57B6F9;top:0;left:0;"></div>
+                        <div class="am-nq" style="background:#64B463;top:0;right:0;"></div>
+                        <div class="am-nq" style="background:#F3C243;bottom:0;right:0;"></div>
+                        <div class="am-nq" style="background:#D02E6A;bottom:0;left:0;"></div>
+                      </div>
+                      <div class="am-int-icon am-int-dark"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="am-col-time"><span class="am-td-time">2 days ago</span></div>
+                <div class="am-col-more">
+                  <svg width="12" height="10" viewBox="0 0 4 12" fill="rgba(0,0,0,0.40)"><circle cx="2" cy="2" r="1"/><circle cx="2" cy="6" r="1"/><circle cx="2" cy="10" r="1"/></svg>
+                </div>
               </div>
-              <div class="auto-item-body">
-                <div class="auto-item-name">Weekly Security Scan</div>
-                <div class="auto-item-desc">Schedule: Every Monday at 9:00 AM · 0 vulnerabilities</div>
-              </div>
-              <div class="auto-toggle on"><div class="auto-toggle-knob"></div></div>
-            </div>
 
-            <!-- 5. Changelog to Slack -->
-            <div class="auto-item" data-anim-step="7">
-              <div class="auto-icon" style="background:#1A1D21;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                  <path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52z" fill="#E01E5A"/>
-                  <path d="M6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z" fill="#E01E5A"/>
-                  <path d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834z" fill="#36C5F0"/>
-                  <path d="M8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z" fill="#36C5F0"/>
-                  <path d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834z" fill="#2EB67D"/>
-                  <path d="M17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z" fill="#2EB67D"/>
-                  <path d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52z" fill="#ECB22E"/>
-                  <path d="M15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.527 2.527 0 0 1 2.52-2.52h6.313A2.528 2.528 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z" fill="#ECB22E"/>
-                </svg>
+              <div class="am-sep"></div>
+
+              <!-- Row 3: Escalate High-Severity Errors -->
+              <div class="am-row" data-anim-step="5">
+                <div class="am-col-main">
+                  <div class="am-col-name-wrap">
+                    <div class="am-row-icon">
+                      <svg width="13" height="11" viewBox="0 0 16 14" fill="none"><path d="M13 1H3a2 2 0 00-2 2v8a2 2 0 002 2h10a2 2 0 002-2V3a2 2 0 00-2-2z" stroke="rgba(0,0,0,0.80)" stroke-width="1.2"/></svg>
+                    </div>
+                    <span class="am-td-title">Escalate High-Severity Errors from Sentry to PagerDuty</span>
+                  </div>
+                  <div class="am-col-int">
+                    <div class="am-int-group">
+                      <div class="am-int-icon am-int-dark"></div>
+                      <div class="am-int-icon am-int-dark"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="am-col-time"><span class="am-td-time">10 min ago</span></div>
+                <div class="am-col-more">
+                  <svg width="12" height="10" viewBox="0 0 4 12" fill="rgba(0,0,0,0.40)"><circle cx="2" cy="2" r="1"/><circle cx="2" cy="6" r="1"/><circle cx="2" cy="10" r="1"/></svg>
+                </div>
               </div>
-              <div class="auto-item-body">
-                <div class="auto-item-name">Changelog to Slack</div>
-                <div class="auto-item-desc">Schedule: Every day at 6:00 PM · <code>#dev</code></div>
+
+              <div class="am-sep"></div>
+
+              <!-- Row 4: Auto-Tag Datadog Incidents -->
+              <div class="am-row" data-anim-step="6">
+                <div class="am-col-main">
+                  <div class="am-col-name-wrap">
+                    <div class="am-row-icon">
+                      <svg width="13" height="11" viewBox="0 0 16 14" fill="none"><path d="M13 1H3a2 2 0 00-2 2v8a2 2 0 002 2h10a2 2 0 002-2V3a2 2 0 00-2-2z" stroke="rgba(0,0,0,0.80)" stroke-width="1.2"/></svg>
+                    </div>
+                    <span class="am-td-title">Auto-Tag Datadog Incidents with Related Service</span>
+                  </div>
+                  <div class="am-col-int">
+                    <div class="am-int-group">
+                      <div class="am-int-icon" style="background:#D97757;"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="am-col-time"><span class="am-td-time" style="opacity:0;">1 month ago</span></div>
+                <div class="am-col-more">
+                  <svg width="12" height="10" viewBox="0 0 4 12" fill="rgba(0,0,0,0.40)"><circle cx="2" cy="2" r="1"/><circle cx="2" cy="6" r="1"/><circle cx="2" cy="10" r="1"/></svg>
+                </div>
               </div>
-              <div class="auto-toggle on"><div class="auto-toggle-knob"></div></div>
+
+              <div class="am-sep"></div>
+
+              <!-- Row 5: Automatically identify and document FAQs -->
+              <div class="am-row" data-anim-step="7">
+                <div class="am-col-main">
+                  <div class="am-col-name-wrap">
+                    <div class="am-row-icon">
+                      <svg width="13" height="11" viewBox="0 0 16 14" fill="none"><path d="M13 1H3a2 2 0 00-2 2v8a2 2 0 002 2h10a2 2 0 002-2V3a2 2 0 00-2-2z" stroke="rgba(0,0,0,0.80)" stroke-width="1.2"/></svg>
+                    </div>
+                    <span class="am-td-title">Automatically identify and document frequently asked questions to keep the knowledge base up-to-date</span>
+                  </div>
+                  <div class="am-col-int">
+                    <div class="am-int-group">
+                      <div class="am-int-icon am-int-dark"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="am-col-time"><span class="am-td-time">1 min ago</span></div>
+                <div class="am-col-more">
+                  <svg width="12" height="10" viewBox="0 0 4 12" fill="rgba(0,0,0,0.40)"><circle cx="2" cy="2" r="1"/><circle cx="2" cy="6" r="1"/><circle cx="2" cy="10" r="1"/></svg>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- ===== Execution Rules Card (upper-right) ===== -->
-        <div class="auto-card auto-card-right" data-anim-step="2" data-anim-type="slide-right">
-          <!-- Card header -->
-          <div class="auto-card-head">
-            <span class="auto-card-title">Execution Rules</span>
-          </div>
-
-          <!-- Schedules section -->
-          <div class="auto-rules-group" data-anim-step="8">
-            <div class="auto-rules-label">Schedules</div>
-            <div class="auto-rule">
-              <div class="auto-rule-icon auto-rule-icon-schedule">
-                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
-              </div>
-              <div class="auto-rule-body">
-                <div class="auto-rule-time">Every day · 9:00 AM</div>
-                <div class="auto-rule-target">→ Daily Standup Summary</div>
-              </div>
+        <!-- ===== RIGHT CARD: Execution Rules ===== -->
+        <div class="am-card-right" data-anim-step="2" data-anim-type="slide-right">
+          <!-- Header -->
+          <div class="am-er-head">
+            <div class="am-er-title-block">
+              <div class="am-er-title">Execution Rules</div>
+              <div class="am-er-subtitle">Configure your execution rules</div>
             </div>
-            <div class="auto-rule">
-              <div class="auto-rule-icon auto-rule-icon-schedule">
-                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
-              </div>
-              <div class="auto-rule-body">
-                <div class="auto-rule-time">Every Monday · 9:00 AM</div>
-                <div class="auto-rule-target">→ Weekly Security Scan</div>
-              </div>
-            </div>
-            <div class="auto-rule">
-              <div class="auto-rule-icon auto-rule-icon-schedule">
-                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
-              </div>
-              <div class="auto-rule-body">
-                <div class="auto-rule-time">Every day · 6:00 PM</div>
-                <div class="auto-rule-target">→ Changelog to Slack</div>
-              </div>
+            <div class="am-er-tabs">
+              <div class="am-er-tab">Schedules</div>
+              <div class="am-er-tab am-er-tab-active">Triggers</div>
+              <div class="am-er-tab">Runs</div>
             </div>
           </div>
 
-          <!-- Event Triggers section -->
-          <div class="auto-rules-group" data-anim-step="9">
-            <div class="auto-rules-label">Event Triggers</div>
-            <div class="auto-rule">
-              <div class="auto-rule-icon auto-rule-icon-event">
-                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/></svg>
+          <!-- Body -->
+          <div class="am-er-body">
+            <!-- Stat boxes -->
+            <div class="am-er-stats" data-anim-step="8">
+              <div class="am-er-stat-box">
+                <div class="am-er-stat-label">Next execution</div>
+                <div class="am-er-stat-value">In 12 hours</div>
               </div>
-              <div class="auto-rule-body">
-                <div class="auto-rule-time"><code>sentry.issue.created</code></div>
-                <div class="auto-rule-target">→ Auto-fix Production Bugs</div>
+              <div class="am-er-stat-box">
+                <div class="am-er-stat-label">Runs in the last 7 days</div>
+                <div class="am-er-stat-value">8 runs</div>
               </div>
             </div>
-            <div class="auto-rule">
-              <div class="auto-rule-icon auto-rule-icon-event">
-                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/></svg>
+
+            <!-- Schedules card -->
+            <div class="am-er-sched-card" data-anim-step="9">
+              <!-- Schedules header -->
+              <div class="am-er-sched-head">
+                <div class="am-er-sched-label">
+                  <span>Schedules</span>
+                  <span class="am-er-badge">3</span>
+                </div>
+                <div class="am-er-add-btn">
+                  <svg width="9" height="8" viewBox="0 0 10 10" fill="none"><rect x="1" y="4.4" width="8" height="1.2" rx="0.6" fill="rgba(0,0,0,0.40)"/><rect x="4.4" y="1" width="1.2" height="8" rx="0.6" fill="rgba(0,0,0,0.40)"/></svg>
+                  <span>Add schedules</span>
+                </div>
               </div>
-              <div class="auto-rule-body">
-                <div class="auto-rule-time"><code>pull_request.opened</code></div>
-                <div class="auto-rule-target">→ PR Code Review</div>
+
+              <!-- Schedule 1: Weekly on Monday -->
+              <div class="am-er-sched-item" data-anim-step="10">
+                <div class="am-er-sched-row">
+                  <svg class="am-er-chev" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M3.5 4L5 6L6.5 4" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="am-er-freq">Weekly on Monday at 9:00am</span>
+                  <svg class="am-er-arrow" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M4 3L6.5 5.5L4 8" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="am-er-detail">
+                  <div class="am-er-detail-grid">
+                    <div class="am-er-detail-col am-er-detail-labels">
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Status</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Next run</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Last run</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Created by</span></div>
+                    </div>
+                    <div class="am-er-detail-col am-er-detail-vals">
+                      <div class="am-er-detail-cell"><span class="am-er-status-badge">Active</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-dt">Mon, Dec 15, 2025 at 09:00 AM</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-dt">-</span></div>
+                      <div class="am-er-detail-cell am-er-created-cell">
+                        <span class="am-er-created-prefix">2 months ago by</span>
+                        <span class="am-er-creator">
+                          <span class="am-er-avatar"></span>
+                          <span class="am-er-creator-name">{prospect.firstName}</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Schedule 2: Monthly on the 4th -->
+              <div class="am-er-sched-item" data-anim-step="11">
+                <div class="am-er-sched-row">
+                  <svg class="am-er-chev" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M3.5 4L5 6L6.5 4" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="am-er-freq">Monthly on the 4th at 7:30am</span>
+                  <svg class="am-er-arrow" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M4 3L6.5 5.5L4 8" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="am-er-detail">
+                  <div class="am-er-detail-grid">
+                    <div class="am-er-detail-col am-er-detail-labels">
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Status</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Next run</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Last run</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Created by</span></div>
+                    </div>
+                    <div class="am-er-detail-col am-er-detail-vals">
+                      <div class="am-er-detail-cell"><span class="am-er-status-badge">Active</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-dt">Thu, Dec 4, 2025 at 07:30 AM</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-dt">Tue, Nov 4, 2025 at 07:34 AM</span></div>
+                      <div class="am-er-detail-cell am-er-created-cell">
+                        <span class="am-er-created-prefix">2 months ago by</span>
+                        <span class="am-er-creator">
+                          <span class="am-er-avatar"></span>
+                          <span class="am-er-creator-name">Darren Baldwin</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Schedule 3: Daily at 8:00am -->
+              <div class="am-er-sched-item" data-anim-step="12">
+                <div class="am-er-sched-row">
+                  <svg class="am-er-chev" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M3.5 4L5 6L6.5 4" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="am-er-freq">Daily at 8:00am</span>
+                  <svg class="am-er-arrow" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M4 3L6.5 5.5L4 8" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="am-er-detail">
+                  <div class="am-er-detail-grid">
+                    <div class="am-er-detail-col am-er-detail-labels">
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Status</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Next Run</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Last run</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Created by</span></div>
+                    </div>
+                    <div class="am-er-detail-col am-er-detail-vals">
+                      <div class="am-er-detail-cell"><span class="am-er-status-badge">Active</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-dt">Tomorrow at 08:00 AM</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-dt">Mon, Dec 2, 2025 at 08:31 AM</span></div>
+                      <div class="am-er-detail-cell am-er-created-cell">
+                        <span class="am-er-created-prefix">2 months ago by</span>
+                        <span class="am-er-creator">
+                          <span class="am-er-avatar"></span>
+                          <span class="am-er-creator-name">{prospect.firstName}</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -185,261 +324,514 @@ const org = prospect.company.toLowerCase().replace(/\s+/g, '-');
 <style>
   /* ================================================================
      Automations Section — Background image with floating UI cards
+     Faithful reproduction of src/reference/03-automations/mockup.png
      ================================================================ */
 
-  /* Scene container: autumn.jpg background with cover behavior */
-  .auto-scene {
+  /* Scene: autumn.jpg background with floating cards */
+  .am-scene {
     position: relative;
-    min-width: 660px;
-    min-height: 450px;
+    width: 770px;
+    min-height: 480px;
+    padding: 24px;
     background: url('/images/autumn.jpg') center / cover no-repeat;
+    overflow: hidden;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
-  /* Shared card styles */
-  .auto-card {
+  /* Bottom fog overlay */
+  .am-fog-bottom {
     position: absolute;
-    background: #FFFFFF;
-    border-radius: 12px;
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    box-shadow:
-      0 8px 32px rgba(0, 0, 0, 0.18),
-      0 2px 8px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-  }
-
-  /* Automations card — lower-left, in front */
-  .auto-card-left {
-    left: 20px;
-    top: 120px;
-    width: 330px;
-    z-index: 2;
-  }
-
-  /* Execution Rules card — upper-right, behind */
-  .auto-card-right {
-    right: 16px;
-    top: 16px;
-    width: 310px;
+    left: -127px;
+    top: 246px;
+    width: 922px;
+    height: 411px;
+    background: white;
+    filter: blur(36px);
+    pointer-events: none;
     z-index: 1;
   }
 
-  /* Card header */
-  .auto-card-head {
+  /* ===== LEFT CARD: Automations table ===== */
+
+  /* Frosted glass outer wrapper */
+  .am-card-left {
+    position: relative;
+    z-index: 2;
+    width: 515px;
+    padding: 8px;
+    transform: rotate(-5deg);
+    transform-origin: top left;
+    background: rgba(0, 0, 0, 0.04);
+    border-radius: 24px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow:
+      0 12px 28px rgba(0, 0, 0, 0.10),
+      0 50px 50px rgba(0, 0, 0, 0.09),
+      0 201px 80px rgba(0, 0, 0, 0.01);
+  }
+
+  /* Inner white card */
+  .am-card-left-inner {
+    background: white;
+    border-radius: 16px;
+    box-shadow:
+      0 0 0.8px rgba(0, 0, 0, 0.10),
+      0 0 1.6px rgba(0, 0, 0, 0.06),
+      0 0 3.2px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+  }
+
+  /* Header row (column labels) */
+  .am-head-row {
+    display: flex;
+    align-items: center;
+    padding: 6.40px 6.40px 6.40px 9.60px;
+  }
+
+  .am-col-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 6.40px;
+    min-width: 0;
+  }
+
+  .am-col-name-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 3.20px;
+    padding: 3.20px 6.40px;
+    min-width: 0;
+  }
+
+  .am-col-int-head {
+    width: 239px;
+    text-align: right;
+    padding: 3.20px 0;
+  }
+
+  .am-col-int {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6.40px;
+  }
+
+  .am-col-time-head {
+    width: 80px;
+    text-align: right;
+    padding: 3.20px 0;
+  }
+
+  .am-col-time {
+    width: 80px;
+    text-align: right;
+  }
+
+  .am-col-more-head {
+    width: 32px;
+  }
+
+  .am-col-more {
+    width: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 6.40px;
+    opacity: 0.4;
+  }
+
+  /* Column header text */
+  .am-th {
+    color: rgba(0, 0, 0, 0.40);
+    font-size: 10.40px;
+    font-weight: 500;
+    line-height: 12.80px;
+  }
+
+  /* Automation rows */
+  .am-rows {
+    padding: 3.20px;
+  }
+
+  .am-row {
+    display: flex;
+    align-items: center;
+    padding: 6.40px 6.40px 6.40px 4.80px;
+    border-radius: 9.60px;
+  }
+
+  .am-row-icon {
+    width: 16px;
+    height: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    opacity: 0.4;
+  }
+
+  .am-row-icon-caution {
+    opacity: 0.6;
+  }
+
+  .am-td-title {
+    color: rgba(0, 0, 0, 0.92);
+    font-size: 10.40px;
+    font-weight: 500;
+    line-height: 12.80px;
+  }
+
+  .am-td-time {
+    color: rgba(0, 0, 0, 0.40);
+    font-size: 10.40px;
+    font-weight: 500;
+    line-height: 12.80px;
+  }
+
+  /* Row separator */
+  .am-sep {
+    height: 1px;
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 100px;
+    margin: 0 4px;
+  }
+
+  /* Integration icon group */
+  .am-int-group {
+    display: flex;
+    align-items: center;
+  }
+
+  .am-int-icon {
+    width: 16px;
+    height: 14px;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    margin-left: -2px;
+    border: 0.8px solid rgba(255, 255, 255, 0.8);
+  }
+
+  .am-int-icon:first-child {
+    margin-left: 0;
+  }
+
+  .am-int-dark {
+    background: rgba(0, 0, 0, 0.80);
+  }
+
+  .am-int-notion {
+    background: black;
+  }
+
+  .am-nq {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+  }
+
+  /* ===== RIGHT CARD: Execution Rules ===== */
+
+  .am-card-right {
+    position: absolute;
+    left: 367px;
+    top: 74px;
+    width: 363px;
+    z-index: 3;
+    transform: rotate(-5deg);
+    transform-origin: top left;
+    background: white;
+    border-radius: 12.80px;
+    outline: 0.64px solid rgba(0, 0, 0, 0.08);
+    box-shadow:
+      -3px 11px 24px rgba(0, 0, 0, 0.08),
+      -12px 42px 44px rgba(0, 0, 0, 0.07),
+      -27px 95px 59px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+  }
+
+  /* Header: title + tabs */
+  .am-er-head {
+    display: flex;
+    align-items: center;
+    gap: 10.24px;
+    padding: 6.40px 11.68px;
+    border-bottom: 0.64px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .am-er-title-block {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2.56px;
+  }
+
+  .am-er-title {
+    color: rgba(0, 0, 0, 0.92);
+    font-size: 8.96px;
+    font-weight: 600;
+    line-height: 12.80px;
+  }
+
+  .am-er-subtitle {
+    color: rgba(0, 0, 0, 0.60);
+    font-size: 8.32px;
+    font-weight: 500;
+    line-height: 10.24px;
+  }
+
+  /* Tab bar */
+  .am-er-tabs {
+    display: flex;
+    align-items: center;
+    gap: 1.28px;
+    background: rgba(0, 0, 0, 0.04);
+    border-radius: 6.40px;
+    padding: 1.28px;
+    flex-shrink: 0;
+  }
+
+  .am-er-tab {
+    padding: 2.56px 3.84px;
+    color: rgba(0, 0, 0, 0.60);
+    font-size: 8.32px;
+    font-weight: 500;
+    line-height: 10.24px;
+    border-radius: 5.12px;
+    white-space: nowrap;
+  }
+
+  .am-er-tab-active {
+    background: white;
+    color: rgba(0, 0, 0, 0.80);
+    box-shadow:
+      0 0 1.92px rgba(0, 0, 0, 0.04),
+      0 0 1.28px rgba(0, 0, 0, 0.10),
+      0 0 0.64px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Body content */
+  .am-er-body {
+    padding: 10.24px 7.68px;
+    display: flex;
+    flex-direction: column;
+    gap: 10.24px;
+  }
+
+  /* Stat boxes */
+  .am-er-stats {
+    display: flex;
+    gap: 5.12px;
+  }
+
+  .am-er-stat-box {
+    flex: 1;
+    padding: 7.68px 10.24px;
+    background: rgba(0, 0, 0, 0.04);
+    border-radius: 10.24px;
+    display: flex;
+    flex-direction: column;
+    gap: 7.68px;
+  }
+
+  .am-er-stat-label {
+    color: rgba(0, 0, 0, 0.60);
+    font-size: 8.96px;
+    font-weight: 500;
+    line-height: 12.80px;
+  }
+
+  .am-er-stat-value {
+    color: rgba(0, 0, 0, 0.80);
+    font-size: 12.80px;
+    font-weight: 600;
+    line-height: 17.92px;
+  }
+
+  /* Schedules card */
+  .am-er-sched-card {
+    background: white;
+    border-radius: 10.24px;
+    box-shadow:
+      0 0 0.64px rgba(0, 0, 0, 0.10),
+      0 0 1.28px rgba(0, 0, 0, 0.06),
+      0 0 2.56px rgba(0, 0, 0, 0.04);
+    padding: 5.12px;
+    display: flex;
+    flex-direction: column;
+    gap: 3.84px;
+  }
+
+  .am-er-sched-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 16px 12px;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 1.28px 5.12px;
   }
 
-  .auto-card-title {
-    font-size: 15px;
-    font-weight: 600;
-    color: #111827;
-    letter-spacing: -0.01em;
-  }
-
-  .auto-badge-active {
-    font-size: 11px;
-    font-weight: 500;
-    color: #16A34A;
-    background: #F0FDF4;
-    padding: 2px 8px;
-    border-radius: 10px;
-    line-height: 1.4;
-  }
-
-  /* Automation items list */
-  .auto-items {
-    padding: 4px 0;
-  }
-
-  .auto-item {
+  .am-er-sched-label {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 9px 16px;
-    border-top: 1px solid rgba(0, 0, 0, 0.04);
+    gap: 7.68px;
   }
 
-  .auto-item:first-child {
-    border-top: none;
+  .am-er-sched-label > span:first-child {
+    color: rgba(0, 0, 0, 0.80);
+    font-size: 8.96px;
+    font-weight: 500;
+    line-height: 12.80px;
   }
 
-  /* Service icon */
-  .auto-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
+  .am-er-badge {
+    width: 13px;
+    height: 11px;
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 639px;
     display: flex;
     align-items: center;
     justify-content: center;
+    color: rgba(0, 0, 0, 0.60);
+    font-size: 8.32px;
+    font-weight: 500;
+    line-height: 10.24px;
+  }
+
+  .am-er-add-btn {
+    display: flex;
+    align-items: center;
+    gap: 2.56px;
+    padding: 2.56px 3.84px;
+    background: rgba(0, 0, 0, 0.04);
+    border-radius: 5.12px;
+    color: rgba(0, 0, 0, 0.60);
+    font-size: 8.96px;
+    font-weight: 500;
+    line-height: 12.80px;
+  }
+
+  /* Schedule items */
+  .am-er-sched-item {
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 7.68px;
+    overflow: hidden;
+  }
+
+  .am-er-sched-row {
+    display: flex;
+    align-items: center;
+    gap: 2.56px;
+    padding: 5.12px;
+    border-bottom: 0.64px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .am-er-chev {
     flex-shrink: 0;
   }
 
-  .auto-item-body {
+  .am-er-freq {
+    flex: 1;
+    color: rgba(0, 0, 0, 0.80);
+    font-size: 8.96px;
+    font-weight: 500;
+    line-height: 12.80px;
+  }
+
+  .am-er-arrow {
+    flex-shrink: 0;
+  }
+
+  /* Detail grid (2-column: labels | values) */
+  .am-er-detail {
+    padding: 2.56px 7.68px;
+  }
+
+  .am-er-detail-grid {
+    display: flex;
+  }
+
+  .am-er-detail-labels {
+    width: 121px;
+    flex-shrink: 0;
+  }
+
+  .am-er-detail-vals {
     flex: 1;
     min-width: 0;
   }
 
-  .auto-item-name {
-    font-size: 13px;
-    font-weight: 500;
-    color: #1F2937;
+  .am-er-detail-cell {
+    height: 30px;
     display: flex;
     align-items: center;
-    gap: 6px;
-    line-height: 1.3;
+    gap: 2.56px;
   }
 
-  .auto-item-desc {
-    font-size: 11px;
-    color: #6B7280;
-    margin-top: 2px;
-    line-height: 1.3;
+  .am-er-detail-vals .am-er-detail-cell {
+    height: 35px;
   }
 
-  .auto-item-desc code {
-    font-family: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 10px;
+  .am-er-col-label {
+    color: rgba(0, 0, 0, 0.60);
+    font-size: 8.96px;
     font-weight: 500;
-    color: #6B7280;
-    background: rgba(0, 0, 0, 0.04);
-    padding: 1px 3px;
-    border-radius: 3px;
+    line-height: 12.80px;
   }
 
-  /* Live pulsing dot */
-  .auto-live-dot {
-    position: relative;
+  .am-er-dt {
+    color: rgba(0, 0, 0, 0.80);
+    font-size: 8.96px;
+    font-weight: 500;
+    line-height: 12.80px;
+  }
+
+  /* Status badge */
+  .am-er-status-badge {
     display: inline-flex;
-    width: 8px;
-    height: 8px;
-    flex-shrink: 0;
-  }
-  .auto-live-ping {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: #22C55E;
-    opacity: 0.75;
-    animation: autoPing 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
-  }
-  .auto-live-core {
-    position: relative;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #22C55E;
-  }
-  @keyframes autoPing {
-    75%, 100% { transform: scale(2); opacity: 0; }
-  }
-
-  /* Toggle switch */
-  .auto-toggle {
-    width: 32px;
-    height: 18px;
-    border-radius: 9px;
-    background: #D1D5DB;
-    display: flex;
     align-items: center;
-    padding: 0 2px;
-    flex-shrink: 0;
-  }
-  .auto-toggle.on {
-    background: #22C55E;
-  }
-  .auto-toggle-knob {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: #FFFFFF;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
-  }
-  .auto-toggle.on .auto-toggle-knob {
-    margin-left: auto;
+    padding: 1.28px 2.56px;
+    background: rgba(0, 204, 21, 0.08);
+    border-radius: 3.84px;
+    color: #01710C;
+    font-size: 8.32px;
+    font-weight: 500;
+    line-height: 10.24px;
   }
 
-  /* ===== Execution Rules card ===== */
-
-  .auto-rules-group {
-    padding: 12px 16px 8px;
+  /* Created by cell */
+  .am-er-created-cell {
+    flex-wrap: wrap;
   }
 
-  .auto-rules-group + .auto-rules-group {
-    padding-top: 4px;
-    border-top: 1px solid rgba(0, 0, 0, 0.06);
+  .am-er-created-prefix {
+    color: rgba(0, 0, 0, 0.60);
+    font-size: 8.96px;
+    font-weight: 500;
+    line-height: 12.80px;
   }
 
-  .auto-rules-label {
-    font-size: 10px;
-    font-weight: 600;
-    color: #9CA3AF;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 8px;
-  }
-
-  .auto-rule {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 6px 0;
-  }
-
-  .auto-rule + .auto-rule {
-    border-top: 1px solid rgba(0, 0, 0, 0.04);
-  }
-
-  .auto-rule-icon {
-    width: 22px;
-    height: 22px;
-    border-radius: 4px;
-    display: flex;
+  .am-er-creator {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
+    gap: 1.28px;
+    border-radius: 5.12px;
+  }
+
+  .am-er-avatar {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #C4C4C4;
     flex-shrink: 0;
-    margin-top: 1px;
   }
 
-  .auto-rule-icon-schedule {
-    background: #EFF6FF;
-    color: #2563EB;
-  }
-
-  .auto-rule-icon-event {
-    background: #FFF7ED;
-    color: #EA580C;
-  }
-
-  .auto-rule-body {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .auto-rule-time {
-    font-size: 12px;
+  .am-er-creator-name {
+    color: rgba(0, 0, 0, 0.80);
+    font-size: 8.32px;
     font-weight: 500;
-    color: #374151;
-    line-height: 1.3;
-  }
-
-  .auto-rule-time code {
-    font-family: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
-    font-weight: 500;
-    color: #374151;
-    background: rgba(0, 0, 0, 0.04);
-    padding: 1px 4px;
-    border-radius: 3px;
-  }
-
-  .auto-rule-target {
-    font-size: 11px;
-    color: #6B7280;
-    margin-top: 1px;
-    line-height: 1.3;
+    line-height: 10.24px;
+    padding: 0 1.28px;
   }
 </style>
