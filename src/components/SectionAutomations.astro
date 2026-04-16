@@ -21,6 +21,8 @@ const { prospect } = Astro.props;
   </FadeInSection>
 
   <FadeInSection>
+    <!-- Wrapper provides overflow clipping + rounded corners without killing 3D transforms -->
+    <div class="am-scene-wrapper">
       <!-- Scene: autumn painting background with overlaid UI cards -->
       <div class="am-scene">
         <!-- Stack label top-left -->
@@ -61,15 +63,8 @@ const { prospect } = Astro.props;
                   </div>
                   <div class="am-col-int">
                     <div class="am-int-group">
-                      <!-- Linear -->
-                      <div class="am-int-icon" style="background:#5E6AD2;"></div>
-                      <!-- Notion -->
-                      <div class="am-int-icon am-int-notion">
-                        <div class="am-nq" style="background:#57B6F9;top:0;left:0;"></div>
-                        <div class="am-nq" style="background:#64B463;top:0;right:0;"></div>
-                        <div class="am-nq" style="background:#F3C243;bottom:0;right:0;"></div>
-                        <div class="am-nq" style="background:#D02E6A;bottom:0;left:0;"></div>
-                      </div>
+                      <div class="am-int-icon"><img src="/images/icons/linear.svg" alt="Linear" /></div>
+                      <div class="am-int-icon"><img src="/images/icons/notion.svg" alt="Notion" /></div>
                     </div>
                   </div>
                 </div>
@@ -92,19 +87,9 @@ const { prospect } = Astro.props;
                   </div>
                   <div class="am-col-int">
                     <div class="am-int-group">
-                      <!-- Linear -->
-                      <div class="am-int-icon" style="background:#5E6AD2;"></div>
-                      <!-- Notion -->
-                      <div class="am-int-icon am-int-notion">
-                        <div class="am-nq" style="background:#57B6F9;top:0;left:0;"></div>
-                        <div class="am-nq" style="background:#64B463;top:0;right:0;"></div>
-                        <div class="am-nq" style="background:#F3C243;bottom:0;right:0;"></div>
-                        <div class="am-nq" style="background:#D02E6A;bottom:0;left:0;"></div>
-                      </div>
-                      <!-- GitHub -->
-                      <div class="am-int-icon am-int-github">
-                        <svg viewBox="0 0 16 16" fill="white"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-                      </div>
+                      <div class="am-int-icon"><img src="/images/icons/linear.svg" alt="Linear" /></div>
+                      <div class="am-int-icon"><img src="/images/icons/notion.svg" alt="Notion" /></div>
+                      <div class="am-int-icon"><img src="/images/icons/github.svg" alt="GitHub" /></div>
                     </div>
                   </div>
                 </div>
@@ -127,10 +112,8 @@ const { prospect } = Astro.props;
                   </div>
                   <div class="am-col-int">
                     <div class="am-int-group">
-                      <!-- Sentry -->
-                      <div class="am-int-icon" style="background:#362D59;"></div>
-                      <!-- PagerDuty -->
-                      <div class="am-int-icon" style="background:#06AC38;"></div>
+                      <div class="am-int-icon"><img src="/images/icons/sentry.svg" alt="Sentry" /></div>
+                      <div class="am-int-icon"><img src="/images/icons/pagerduty.svg" alt="PagerDuty" /></div>
                     </div>
                   </div>
                 </div>
@@ -153,8 +136,7 @@ const { prospect } = Astro.props;
                   </div>
                   <div class="am-col-int">
                     <div class="am-int-group">
-                      <!-- Datadog -->
-                      <div class="am-int-icon" style="background:#D97757;"></div>
+                      <div class="am-int-icon"><img src="/images/icons/datadog.svg" alt="Datadog" /></div>
                     </div>
                   </div>
                 </div>
@@ -177,8 +159,7 @@ const { prospect } = Astro.props;
                   </div>
                   <div class="am-col-int">
                     <div class="am-int-group">
-                      <!-- Confluence -->
-                      <div class="am-int-icon" style="background:#1868DB;"></div>
+                      <div class="am-int-icon"><img src="/images/icons/confluence.svg" alt="Confluence" /></div>
                     </div>
                   </div>
                 </div>
@@ -331,6 +312,7 @@ const { prospect } = Astro.props;
           </div>
         </div>
       </div>
+    </div>
   </FadeInSection>
 </section>
 
@@ -341,19 +323,29 @@ const { prospect } = Astro.props;
      Visual reference: src/reference/03-automations/mockup.png
      ================================================================ */
 
-  /* Scene: the autumn painting background with rounded corners.
-     All cards and fog overlays are absolutely positioned children.
-     overflow:hidden clips cards at rounded borders for the
-     "breaking out of the frame" effect. */
+  /* Wrapper: provides overflow clipping + rounded corners.
+     Separated from .am-scene so that overflow:hidden does NOT
+     force transform-style:flat on the 3D perspective container.
+     Per CSS spec, overflow != visible forces transform-style to flat. */
+  .am-scene-wrapper {
+    width: 770px;
+    position: relative;
+    left: 50%;
+    margin-left: -385px;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  /* Scene: the autumn painting background.
+     Has perspective + preserve-3d for real CSS 3D transforms on cards.
+     Does NOT have overflow:hidden — that lives on the wrapper. */
   .am-scene {
     position: relative;
     width: 770px;
-    height: 440px;
+    height: 520px;
     background: url('/images/autumn.jpg') center / cover no-repeat;
-    overflow: hidden;
-    border-radius: 20px;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    perspective: 1200px;
+    perspective: 1500px;
     transform-style: preserve-3d;
   }
 
@@ -370,12 +362,11 @@ const { prospect } = Astro.props;
     text-shadow: 0 1px 3px rgba(0,0,0,0.3);
   }
 
-  /* Bottom fog: white blur that transitions painting to white at the bottom.
-     Matches mockup.html: left:-127, top:246, width:922, height:411, blur:36px */
+  /* Bottom fog: white blur that transitions painting to white at the bottom. */
   .am-fog-bottom {
     position: absolute;
     left: -127px;
-    top: 246px;
+    top: 290px;
     width: 922px;
     height: 411px;
     background: white;
@@ -385,28 +376,40 @@ const { prospect } = Astro.props;
   }
 
   /* ===== LEFT CARD: Automations table =====
-     Frosted glass wrapper containing the white inner card.
-     Positioned near the left edge so the -5deg rotation causes
-     the bottom-left to clip against the scene's rounded corner.
-     Matches mockup.svg: ~478x227, transform at ~(8,156) in 706-wide container.
-     Scaled to 770px scene: ~left:8, top:170, width:520 */
+     3D rotation: rotateY(8deg) rotateX(3deg) per task spec.
+     The [data-anim-step] step-active CSS overrides transform,
+     so we use scoped overrides below to combine slide entrance
+     with the 3D rotation for the final resting state. */
   .am-card-left {
     position: absolute;
-    left: 8px;
-    top: 170px;
+    left: 30px;
+    top: 190px;
     width: 520px;
     z-index: 2;
     padding: 8px;
-    transform: rotateY(5deg) rotateX(2deg);
+    transform: rotateY(8deg) rotateX(3deg);
     transform-origin: center center;
     background: rgba(0, 0, 0, 0.04);
-    border-radius: 24px;
+    border-radius: 12px;
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     box-shadow:
-      0 12px 28px rgba(0, 0, 0, 0.12),
-      0 50px 50px rgba(0, 0, 0, 0.09),
-      0 112px 68px rgba(0, 0, 0, 0.05);
+      0px 12px 28px rgba(0, 0, 0, 0.12),
+      0px 50px 50px rgba(0, 0, 0, 0.09),
+      0px 4px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Override the global [data-anim-step] animation to preserve 3D rotation.
+     Initial state: opacity 0, slide from left, WITH 3D rotation.
+     Active state: opacity 1, no slide offset, WITH 3D rotation. */
+  .am-card-left[data-anim-step] {
+    opacity: 0;
+    transform: translateX(-20px) rotateY(8deg) rotateX(3deg);
+    transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+  }
+  .am-card-left[data-anim-step].step-active {
+    opacity: 1;
+    transform: rotateY(8deg) rotateX(3deg);
   }
 
   .am-card-left-inner {
@@ -535,8 +538,8 @@ const { prospect } = Astro.props;
     margin: 0 4px;
   }
 
-  /* Integration icons: brand-colored rounded squares.
-     Sized to match mockup.svg icon dimensions (~20x17px). */
+  /* Integration icons: brand-colored rounded squares with actual SVG icons.
+     Each icon is an img inside a container div. */
   .am-int-group {
     display: flex;
     align-items: center;
@@ -556,54 +559,48 @@ const { prospect } = Astro.props;
     margin-left: 0;
   }
 
-  .am-int-notion {
-    background: black;
-  }
-
-  .am-int-github {
-    background: rgba(0, 0, 0, 0.80);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .am-int-github svg {
-    width: 12px;
-    height: 12px;
-  }
-
-  .am-nq {
-    position: absolute;
-    width: 50%;
-    height: 50%;
+  .am-int-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   /* ===== RIGHT CARD: Execution Rules =====
-     Absolutely positioned to overlap with the left card.
-     Matches mockup.svg: ~293x543 at (367,68) in 706-wide container.
-     Scaled to 770px: left:~400, top:~74, width:~320.
-     Using mockup.html dimensions (363px) for width. */
+     3D rotation: rotateY(-6deg) rotateX(2deg) per task spec. */
   .am-card-right {
     position: absolute;
     left: 390px;
-    top: 74px;
+    top: 50px;
     width: 363px;
     z-index: 3;
-    transform: rotateY(-5deg) rotateX(2deg);
+    transform: rotateY(-6deg) rotateX(2deg);
     transform-origin: center center;
-    overflow: hidden;
-    border-radius: 12.80px;
+    border-radius: 12px;
     box-shadow:
-      -3px 11px 24px rgba(0, 0, 0, 0.10),
-      -12px 42px 44px rgba(0, 0, 0, 0.08),
-      -27px 95px 59px rgba(0, 0, 0, 0.05),
-      -48px 169px 70px rgba(0, 0, 0, 0.02);
+      0px 12px 28px rgba(0, 0, 0, 0.12),
+      0px 50px 50px rgba(0, 0, 0, 0.09),
+      0px 4px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Override the global [data-anim-step] animation to preserve 3D rotation.
+     Initial state: opacity 0, slide from right, WITH 3D rotation.
+     Active state: opacity 1, no slide offset, WITH 3D rotation. */
+  .am-card-right[data-anim-step] {
+    opacity: 0;
+    transform: translateX(20px) rotateY(-6deg) rotateX(2deg);
+    transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+  }
+  .am-card-right[data-anim-step].step-active {
+    opacity: 1;
+    transform: rotateY(-6deg) rotateX(2deg);
   }
 
   .am-er-inner {
     background: white;
-    border-radius: 12.80px;
+    border-radius: 12px;
     outline: 0.64px solid rgba(0, 0, 0, 0.08);
+    overflow: hidden;
   }
 
   /* Header: title + tabs */
