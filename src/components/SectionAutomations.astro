@@ -7,6 +7,7 @@ interface Props {
 }
 
 const { prospect } = Astro.props;
+const avatarUrl = prospect.profileImageUrl || '';
 ---
 
 <section class="sales-section">
@@ -20,863 +21,1715 @@ const { prospect } = Astro.props;
     </p>
   </FadeInSection>
 
-  <FadeInSection>
-      <!-- Scene: autumn painting background with overlaid UI cards -->
-      <div class="am-scene">
-        <!-- Stack label top-left -->
-        <div class="am-stack-label">Stack</div>
-
-        <!-- Bottom fog overlay -->
-        <div class="am-fog-bottom"></div>
-
-        <!-- ===== LEFT CARD: Automations list ===== -->
-        <div class="am-card-left" data-anim-step="1" data-anim-type="slide-left">
-          <div class="am-card-left-inner">
-            <!-- Column headers -->
-            <div class="am-head-row">
-              <div class="am-col-main">
-                <div class="am-col-name-wrap">
-                  <span class="am-th">Automations</span>
-                </div>
-              </div>
-              <div class="am-col-int-head">
-                <span class="am-th">Integrations</span>
-              </div>
-              <div class="am-col-time-head">
-                <span class="am-th">Last action</span>
-              </div>
-              <div class="am-col-more-head"></div>
-            </div>
-
-            <!-- Automation rows -->
-            <div class="am-rows">
-              <!-- Row 1: Update Notion Roadmap from Linear Status Changes -->
-              <div class="am-row" data-anim-step="3">
-                <div class="am-col-main">
-                  <div class="am-col-name-wrap">
-                    <div class="am-status-icon">
-                      <svg viewBox="0 0 16 16" fill="none"><path d="M8 0C3.58 0 0 3.58 0 8s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm0 14.4c-3.53 0-6.4-2.87-6.4-6.4S4.47 1.6 8 1.6s6.4 2.87 6.4 6.4-2.87 6.4-6.4 6.4z" fill="#0F8A1B"/><path d="M11.2 5.6l-4 4L5.6 8" stroke="#0F8A1B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </div>
-                    <span class="am-td-title">Update Notion Roadmap from Linear Status Changes</span>
-                  </div>
-                  <div class="am-col-int">
-                    <div class="am-int-group">
-                      <!-- Linear -->
-                      <div class="am-int-icon" style="background:#5E6AD2;"></div>
-                      <!-- Notion -->
-                      <div class="am-int-icon am-int-notion">
-                        <div class="am-nq" style="background:#57B6F9;top:0;left:0;"></div>
-                        <div class="am-nq" style="background:#64B463;top:0;right:0;"></div>
-                        <div class="am-nq" style="background:#F3C243;bottom:0;right:0;"></div>
-                        <div class="am-nq" style="background:#D02E6A;bottom:0;left:0;"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="am-col-time"><span class="am-td-time">1 min ago</span></div>
-                <div class="am-col-more">
-                  <svg width="12" height="10" viewBox="0 0 4 12" fill="rgba(0,0,0,0.40)"><circle cx="2" cy="2" r="1"/><circle cx="2" cy="6" r="1"/><circle cx="2" cy="10" r="1"/></svg>
-                </div>
-              </div>
-
-              <div class="am-sep"></div>
-
-              <!-- Row 2: Daily Standup Summary from GitHub Commits (Caution) -->
-              <div class="am-row" data-anim-step="4">
-                <div class="am-col-main">
-                  <div class="am-col-name-wrap">
-                    <div class="am-status-icon am-status-caution">
-                      <svg viewBox="0 0 16 16" fill="none"><path fill-rule="evenodd" clip-rule="evenodd" d="M7.134 2.5a1 1 0 011.732 0l5.196 9a1 1 0 01-.866 1.5H2.804a1 1 0 01-.866-1.5l5.196-9zM8 6a.5.5 0 01.5.5v2.5a.5.5 0 01-1 0V6.5A.5.5 0 018 6zm0 5a.6.6 0 100 1.2A.6.6 0 008 11z" fill="#DF750C"/></svg>
-                    </div>
-                    <span class="am-td-title">Daily Standup Summary from GitHub Commits</span>
-                  </div>
-                  <div class="am-col-int">
-                    <div class="am-int-group">
-                      <!-- Linear -->
-                      <div class="am-int-icon" style="background:#5E6AD2;"></div>
-                      <!-- Notion -->
-                      <div class="am-int-icon am-int-notion">
-                        <div class="am-nq" style="background:#57B6F9;top:0;left:0;"></div>
-                        <div class="am-nq" style="background:#64B463;top:0;right:0;"></div>
-                        <div class="am-nq" style="background:#F3C243;bottom:0;right:0;"></div>
-                        <div class="am-nq" style="background:#D02E6A;bottom:0;left:0;"></div>
-                      </div>
-                      <!-- GitHub -->
-                      <div class="am-int-icon am-int-github">
-                        <svg viewBox="0 0 16 16" fill="white"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="am-col-time"><span class="am-td-time">2 days ago</span></div>
-                <div class="am-col-more">
-                  <svg width="12" height="10" viewBox="0 0 4 12" fill="rgba(0,0,0,0.40)"><circle cx="2" cy="2" r="1"/><circle cx="2" cy="6" r="1"/><circle cx="2" cy="10" r="1"/></svg>
-                </div>
-              </div>
-
-              <div class="am-sep"></div>
-
-              <!-- Row 3: Escalate High-Severity Errors from Sentry to PagerDuty -->
-              <div class="am-row" data-anim-step="5">
-                <div class="am-col-main">
-                  <div class="am-col-name-wrap">
-                    <div class="am-status-icon">
-                      <svg viewBox="0 0 16 16" fill="none"><path d="M8 0C3.58 0 0 3.58 0 8s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm0 14.4c-3.53 0-6.4-2.87-6.4-6.4S4.47 1.6 8 1.6s6.4 2.87 6.4 6.4-2.87 6.4-6.4 6.4z" fill="#0F8A1B"/><path d="M11.2 5.6l-4 4L5.6 8" stroke="#0F8A1B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </div>
-                    <span class="am-td-title">Escalate High-Severity Errors from Sentry to PagerDuty</span>
-                  </div>
-                  <div class="am-col-int">
-                    <div class="am-int-group">
-                      <!-- Sentry -->
-                      <div class="am-int-icon" style="background:#362D59;"></div>
-                      <!-- PagerDuty -->
-                      <div class="am-int-icon" style="background:#06AC38;"></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="am-col-time"><span class="am-td-time">10 min ago</span></div>
-                <div class="am-col-more">
-                  <svg width="12" height="10" viewBox="0 0 4 12" fill="rgba(0,0,0,0.40)"><circle cx="2" cy="2" r="1"/><circle cx="2" cy="6" r="1"/><circle cx="2" cy="10" r="1"/></svg>
-                </div>
-              </div>
-
-              <div class="am-sep"></div>
-
-              <!-- Row 4: Auto-Tag Datadog Incidents -->
-              <div class="am-row" data-anim-step="6">
-                <div class="am-col-main">
-                  <div class="am-col-name-wrap">
-                    <div class="am-status-icon">
-                      <svg viewBox="0 0 16 16" fill="none"><path d="M8 0C3.58 0 0 3.58 0 8s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm0 14.4c-3.53 0-6.4-2.87-6.4-6.4S4.47 1.6 8 1.6s6.4 2.87 6.4 6.4-2.87 6.4-6.4 6.4z" fill="#0F8A1B"/><path d="M11.2 5.6l-4 4L5.6 8" stroke="#0F8A1B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </div>
-                    <span class="am-td-title">Auto-Tag Datadog Incidents with Related Service</span>
-                  </div>
-                  <div class="am-col-int">
-                    <div class="am-int-group">
-                      <!-- Datadog -->
-                      <div class="am-int-icon" style="background:#D97757;"></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="am-col-time"><span class="am-td-time" style="opacity:0;">1 month ago</span></div>
-                <div class="am-col-more">
-                  <svg width="12" height="10" viewBox="0 0 4 12" fill="rgba(0,0,0,0.40)"><circle cx="2" cy="2" r="1"/><circle cx="2" cy="6" r="1"/><circle cx="2" cy="10" r="1"/></svg>
-                </div>
-              </div>
-
-              <div class="am-sep"></div>
-
-              <!-- Row 5: Automatically identify and document FAQs -->
-              <div class="am-row" data-anim-step="7">
-                <div class="am-col-main">
-                  <div class="am-col-name-wrap">
-                    <div class="am-status-icon">
-                      <svg viewBox="0 0 16 16" fill="none"><path d="M8 0C3.58 0 0 3.58 0 8s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm0 14.4c-3.53 0-6.4-2.87-6.4-6.4S4.47 1.6 8 1.6s6.4 2.87 6.4 6.4-2.87 6.4-6.4 6.4z" fill="#0F8A1B"/><path d="M11.2 5.6l-4 4L5.6 8" stroke="#0F8A1B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </div>
-                    <span class="am-td-title">Automatically identify and document frequently asked questions to keep the knowledge base up-to-date</span>
-                  </div>
-                  <div class="am-col-int">
-                    <div class="am-int-group">
-                      <!-- Confluence -->
-                      <div class="am-int-icon" style="background:#1868DB;"></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="am-col-time"><span class="am-td-time">1 min ago</span></div>
-                <div class="am-col-more">
-                  <svg width="12" height="10" viewBox="0 0 4 12" fill="rgba(0,0,0,0.40)"><circle cx="2" cy="2" r="1"/><circle cx="2" cy="6" r="1"/><circle cx="2" cy="10" r="1"/></svg>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ===== RIGHT CARD: Execution Rules ===== -->
-        <div class="am-card-right" data-anim-step="2" data-anim-type="slide-right">
-          <div class="am-er-inner">
-            <!-- Header -->
-            <div class="am-er-head">
-              <div class="am-er-title-block">
-                <div class="am-er-title">Execution Rules</div>
-                <div class="am-er-subtitle">Configure your execution rules</div>
-              </div>
-              <div class="am-er-tabs">
-                <div class="am-er-tab">Schedules</div>
-                <div class="am-er-tab am-er-tab-active">Triggers</div>
-                <div class="am-er-tab">Runs</div>
-              </div>
-            </div>
-
-            <!-- Body -->
-            <div class="am-er-body">
-              <!-- Stat boxes -->
-              <div class="am-er-stats" data-anim-step="8">
-                <div class="am-er-stat-box">
-                  <div class="am-er-stat-label">Next execution</div>
-                  <div class="am-er-stat-value">In 12 hours</div>
-                </div>
-                <div class="am-er-stat-box">
-                  <div class="am-er-stat-label">Runs in the last 7 days</div>
-                  <div class="am-er-stat-value">8 runs</div>
-                </div>
-              </div>
-
-              <!-- Schedules card -->
-              <div class="am-er-sched-card" data-anim-step="9">
-                <div class="am-er-sched-head">
-                  <div class="am-er-sched-label">
-                    <span>Schedules</span>
-                    <span class="am-er-badge">3</span>
-                  </div>
-                  <div class="am-er-add-btn">
-                    <svg width="9" height="8" viewBox="0 0 10 10" fill="none"><rect x="1" y="4.4" width="8" height="1.2" rx="0.6" fill="rgba(0,0,0,0.40)"/><rect x="4.4" y="1" width="1.2" height="8" rx="0.6" fill="rgba(0,0,0,0.40)"/></svg>
-                    <span>Add schedules</span>
-                  </div>
-                </div>
-
-                <!-- Schedule 1 -->
-                <div class="am-er-sched-item" data-anim-step="10">
-                  <div class="am-er-sched-row">
-                    <svg class="am-er-chev" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M3.5 4L5 6L6.5 4" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    <span class="am-er-freq">Weekly on Monday at 9:00am</span>
-                    <svg class="am-er-arrow" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M4 3L6.5 5.5L4 8" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </div>
-                  <div class="am-er-detail">
-                    <div class="am-er-detail-grid">
-                      <div class="am-er-detail-col am-er-detail-labels">
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Status</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Next run</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Last run</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Created by</span></div>
-                      </div>
-                      <div class="am-er-detail-col am-er-detail-vals">
-                        <div class="am-er-detail-cell"><span class="am-er-status-badge">Active</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-dt">Mon, Dec 15, 2025 at 09:00 AM</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-dt">-</span></div>
-                        <div class="am-er-detail-cell am-er-created-cell">
-                          <span class="am-er-created-prefix">2 months ago by</span>
-                          <span class="am-er-creator">
-                            <span class="am-er-avatar"></span>
-                            <span class="am-er-creator-name">{prospect.firstName}</span>
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Schedule 2 -->
-                <div class="am-er-sched-item" data-anim-step="11">
-                  <div class="am-er-sched-row">
-                    <svg class="am-er-chev" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M3.5 4L5 6L6.5 4" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    <span class="am-er-freq">Monthly on the 4th at 7:30am</span>
-                    <svg class="am-er-arrow" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M4 3L6.5 5.5L4 8" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </div>
-                  <div class="am-er-detail">
-                    <div class="am-er-detail-grid">
-                      <div class="am-er-detail-col am-er-detail-labels">
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Status</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Next run</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Last run</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Created by</span></div>
-                      </div>
-                      <div class="am-er-detail-col am-er-detail-vals">
-                        <div class="am-er-detail-cell"><span class="am-er-status-badge">Active</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-dt">Thu, Dec 4, 2025 at 07:30 AM</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-dt">Tue, Nov 4, 2025 at 07:34 AM</span></div>
-                        <div class="am-er-detail-cell am-er-created-cell">
-                          <span class="am-er-created-prefix">2 months ago by</span>
-                          <span class="am-er-creator">
-                            <span class="am-er-avatar"></span>
-                            <span class="am-er-creator-name">Darren Baldwin</span>
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Schedule 3 -->
-                <div class="am-er-sched-item" data-anim-step="12">
-                  <div class="am-er-sched-row">
-                    <svg class="am-er-chev" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M3.5 4L5 6L6.5 4" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    <span class="am-er-freq">Daily at 8:00am</span>
-                    <svg class="am-er-arrow" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M4 3L6.5 5.5L4 8" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </div>
-                  <div class="am-er-detail">
-                    <div class="am-er-detail-grid">
-                      <div class="am-er-detail-col am-er-detail-labels">
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Status</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Next Run</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Last run</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Created by</span></div>
-                      </div>
-                      <div class="am-er-detail-col am-er-detail-vals">
-                        <div class="am-er-detail-cell"><span class="am-er-status-badge">Active</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-dt">Tomorrow at 08:00 AM</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-dt">Mon, Dec 2, 2025 at 08:31 AM</span></div>
-                        <div class="am-er-detail-cell am-er-created-cell">
-                          <span class="am-er-created-prefix">2 months ago by</span>
-                          <span class="am-er-creator">
-                            <span class="am-er-avatar"></span>
-                            <span class="am-er-creator-name">{prospect.firstName}</span>
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-  </FadeInSection>
+  <div class="stack" style={avatarUrl ? `--prospect-avatar-url: url('${avatarUrl}')` : ''}>
+    <img class="gathering-autumn" src="/images/automations-mockup/autumn.jpg" />
+    <img class="ellipse" src="/images/automations-mockup/ellipse-bottom.svg" />
+    <FadeInSection>
+      <div class="group" ><div class="automations" ><div class="div" ><div class="div-2" ><div class="table" ><div class="column" ><div class="cell" ><div class="div-3" ><div class="column-title" >Automations</div></div></div></div>
+<div class="cell-2" ><div class="column-cell" ><div class="column-title" >Integrations</div></div></div>
+<div class="cell-wrapper" ><div class="cell-3" ><div class="column-cell" ><div class="column-title" >Last action</div></div></div></div>
+<div class="div-4" ><div class="dot-grid" ><img class="vector" src="/images/automations-mockup/dot-grid.svg" /></div></div></div>
+<div class="task-container" ><div class="workflows-table-row" ><div class="div-5" ><div class="column" ><div class="cell" ><div class="div-3" ><img class="status" src="/images/automations-mockup/icon-green-arrows.svg" />
+<p class="task-description" >Update Notion Roadmap from Linear Status Changes</p></div></div></div>
+<div class="container" ><div class="task-icon-container" ><img class="github-icon" src="/images/automations-mockup/github.svg" />
+<img class="img" src="/images/automations-mockup/slack.svg" /></div></div></div>
+<div class="timestamp" >1 min ago</div>
+<div class="div-4" ><div class="icon-button" ><img class="dot-grid-x" src="/images/automations-mockup/dot-grid.svg" /></div></div></div>
+<div class="divider" ></div>
+<div class="workflows-table-row" ><div class="div-5" ><div class="column" ><div class="cell" ><div class="div-3" ><img class="status-2" src="/images/automations-mockup/icon-yellow-warning.svg" />
+<p class="task-description" >Daily Standup Summary from GitHub Commits</p></div></div></div>
+<div class="container" ><div class="task-icon-container" ><img class="github-icon" src="/images/automations-mockup/github.svg" />
+<img class="slack-icon" src="/images/automations-mockup/slack.svg" />
+<img class="img" src="/images/automations-mockup/notion.svg" /></div></div></div>
+<div class="timestamp" >2 days ago</div>
+<div class="div-4" ><div class="icon-button" ><img class="dot-grid-x" src="/images/automations-mockup/dot-grid.svg" /></div></div></div>
+<div class="divider" ></div>
+<div class="workflows-table-row" ><div class="div-5" ><div class="column" ><div class="cell" ><div class="div-3" ><img class="status" src="/images/automations-mockup/icon-green-arrows.svg" />
+<p class="task-description" >Escalate High-Severity Errors from Sentry to PagerDuty</p></div></div></div>
+<div class="container" ><div class="task-icon-container" ><img class="github-icon" src="/images/automations-mockup/github.svg" />
+<img class="img" src="/images/automations-mockup/notion.svg" /></div></div></div>
+<div class="timestamp" >10 min ago</div>
+<div class="div-4" ><div class="icon-button" ><img class="dot-grid-x" src="/images/automations-mockup/dot-grid.svg" /></div></div></div>
+<div class="divider" ></div>
+<div class="workflows-table-row" ><div class="div-5" ><div class="column" ><div class="cell" ><div class="div-3" ><img class="status" src="/images/automations-mockup/icon-green-arrows.svg" />
+<p class="task-description" >Auto-Tag Datadog Incidents with Related Service</p></div></div></div>
+<div class="container" ><div class="task-icon-container" ><img class="img-2" src="/images/automations-mockup/claude.svg" /></div></div></div>
+<div class="text-wrapper" >1 month ago</div>
+<div class="div-4" ><div class="icon-button" ><img class="dot-grid-x" src="/images/automations-mockup/dot-grid.svg" /></div></div></div>
+<div class="divider" ></div>
+<div class="workflows-table-row" ><div class="div-5" ><div class="column" ><div class="cell" ><div class="div-3" ><img class="status" src="/images/automations-mockup/icon-green-arrows.svg" />
+<p class="p" >Automatically identify and document frequently asked questions to keep the knowledge base up-to-date</p></div></div></div>
+<div class="container" ><div class="task-icon-container" ><img class="img-2" src="/images/automations-mockup/github.svg" /></div></div></div>
+<div class="timestamp" >1 min ago</div>
+<div class="div-4" ><div class="icon-button" ><img class="dot-grid-x" src="/images/automations-mockup/dot-grid.svg" /></div></div></div></div></div></div></div></div>
+    </FadeInSection>
+    <FadeInSection>
+      <div class="tasks-wrapper" ><div class="tasks" ><div class="frame" ><div class="div" ><div class="frame-wrapper" ><div class="frame-2" ><div class="frame-3" ><div class="text-wrapper" >Execution Rules</div>
+<div class="div-wrapper" ><div class="text-wrapper-2" >Configure your execution rules</div></div></div>
+<div class="segmented-control" ><div class="container" ><div class="segmented-item" ><div class="container-2" ><div class="text" >Schedules</div></div></div>
+<div class="text-container-wrapper" ><div class="text-container" ><div class="text-2" >Triggers</div></div></div>
+<div class="segmented-item" ><div class="container-2" ><div class="text" >Runs</div></div></div></div></div></div></div>
+<div class="frame-4" ><div class="stack" ><div class="stack-2" ><div class="stack-3" ><div class="text-wrapper-3" >Next execution</div>
+<div class="stack-4" ><div class="text-wrapper-4" >In 12 hours</div></div></div>
+<div class="stack-3" ><p class="text-wrapper-3" >Runs in the last 7 days</p>
+<div class="stack-4" ><div class="text-wrapper-4" >8 runs</div></div></div></div></div>
+<div class="stack-wrapper" ><div class="stack-5" ><div class="frame-5" ><div class="div-2" ><div class="stack-6" ><div class="div-3" ><div class="frame-6" ><div class="text-wrapper-5" >Schedules</div>
+<div class="button" ><div class="task-action-text" >3</div></div></div></div>
+<div class="button-2" ><div class="icon-wrapper" ><img class="plus-large-add-large" src="/images/automations-mockup/plus-sign.svg" /></div>
+<div class="label-wrapper" ><div class="label" >Add schedules</div></div></div></div></div></div>
+<div class="drawer-content-wrapper" ><div class="drawer-content" ><div class="drawer-header" ><div class="frame-6" ><div class="icon-button" ><img class="img" src="/images/automations-mockup/chevron-down-small.svg" /></div>
+<p class="text-wrapper-6" >Weekly on Monday at 9:00am</p></div>
+<div class="icon-button" ><img class="img" src="/images/automations-mockup/dot-grid.svg" /></div></div>
+<div class="stack-7" ><div class="stack-8" ><div class="stack-9" ><div class="column" ><div class="cell" ><div class="stack-10" ><div class="text-wrapper-7" >Status</div></div></div>
+<div class="cell" ><div class="stack-10" ><div class="text-wrapper-7" >Next run</div></div></div>
+<div class="cell" ><div class="stack-10" ><div class="text-wrapper-7" >Last run</div></div></div>
+<div class="cell" ><div class="stack-10" ><div class="text-wrapper-7" >Created by</div></div></div></div>
+<div class="div-3" ><div class="cell" ><div class="stack-10" ><div class="tag" ><div class="frame-7" ><div class="task-status-wrapper" ><img class="task-status" src="/images/automations-mockup/task-status.svg" /></div></div>
+<div class="div-wrapper-2" ><div class="label-2" >Active</div></div></div></div></div>
+<div class="cell" ><div class="stack-10" ><p class="text-wrapper-8" >Mon, Dec 15, 2025 at 09:00 AM</p></div></div>
+<div class="cell" ><div class="stack-10" ><div class="text-wrapper-8" >-</div></div></div>
+<div class="cell" ><div class="div-2" ><div class="text-wrapper-9" >2 months ago by</div>
+<div class="user-role" ><div class="avatar-container" ><div class="avatar" ></div></div>
+<div class="div-wrapper-2" ><div class="user-name" >{prospect.firstName} {prospect.lastName}</div></div></div></div></div></div></div></div></div></div></div>
+<div class="drawer-content-wrapper" ><div class="drawer-content" ><div class="drawer-header" ><div class="frame-6" ><div class="icon-button" ><img class="img" src="/images/automations-mockup/chevron-down-small.svg" /></div>
+<p class="text-wrapper-6" >Monthly on the 4th at 7:30am</p></div>
+<div class="icon-button" ><img class="dot-grid" src="/images/automations-mockup/dot-grid.svg" /></div></div>
+<div class="stack-7" ><div class="stack-8" ><div class="stack-9" ><div class="column" ><div class="cell" ><div class="stack-10" ><div class="text-wrapper-7" >Status</div></div></div>
+<div class="cell" ><div class="stack-10" ><div class="text-wrapper-7" >Next run</div></div></div>
+<div class="cell" ><div class="stack-10" ><div class="text-wrapper-7" >Last run</div></div></div>
+<div class="cell" ><div class="stack-10" ><div class="text-wrapper-7" >Created by</div></div></div></div>
+<div class="div-3" ><div class="cell" ><div class="stack-10" ><div class="tag" ><div class="frame-7" ><div class="task-status-wrapper" ><img class="task-status" src="/images/automations-mockup/task-status.svg" /></div></div>
+<div class="div-wrapper-2" ><div class="label-2" >Active</div></div></div></div></div>
+<div class="cell" ><div class="stack-10" ><p class="text-wrapper-8" >Thu, Dec 4, 2025 at 07:30 AM</p></div></div>
+<div class="cell" ><div class="stack-10" ><p class="text-wrapper-8" >Tue, Nov 4, 2025 at 07:34 AM</p></div></div>
+<div class="cell" ><div class="div-2" ><div class="text-wrapper-9" >2 months ago by</div>
+<div class="user-role" ><div class="avatar-container" ><div class="avatar-2" ></div></div>
+<div class="div-wrapper-2" ><div class="user-name" >{prospect.firstName} {prospect.lastName}</div></div></div></div></div></div></div></div></div></div></div>
+<div class="drawer-content-wrapper" ><div class="drawer-content" ><div class="drawer-header" ><div class="frame-6" ><div class="icon-button" ><img class="chevron-down-small" src="/images/automations-mockup/chevron-down-small.svg" /></div>
+<div class="text-wrapper-6" >Daily at 8:00am</div></div>
+<div class="icon-button" ><img class="dot-grid-x" src="/images/automations-mockup/dot-grid.svg" /></div></div>
+<div class="stack-7" ><div class="stack-8" ><div class="stack-9" ><div class="column" ><div class="cell" ><div class="stack-10" ><div class="text-wrapper-7" >Status</div></div></div>
+<div class="cell" ><div class="stack-10" ><div class="text-wrapper-7" >Next Run</div></div></div>
+<div class="cell" ><div class="stack-10" ><div class="text-wrapper-7" >Last run</div></div></div>
+<div class="cell" ><div class="stack-10" ><div class="text-wrapper-7" >Created by</div></div></div></div>
+<div class="div-3" ><div class="cell" ><div class="stack-10" ><div class="tag" ><div class="frame-7" ><div class="task-status-wrapper" ><img class="task-status-2" src="/images/automations-mockup/task-status.svg" /></div></div>
+<div class="div-wrapper-2" ><div class="label-2" >Active</div></div></div></div></div>
+<div class="cell" ><div class="stack-10" ><div class="text-wrapper-8" >Tomorrow at 08:00 AM</div></div></div>
+<div class="cell" ><div class="stack-10" ><p class="text-wrapper-8" >Mon, Dec 2, 2025 at 08:31 AM</p></div></div>
+<div class="cell" ><div class="div-2" ><div class="text-wrapper-9" >2 months ago by</div>
+<div class="user-role" ><div class="avatar-container" ><div class="avatar-3" ></div></div>
+<div class="div-wrapper-2" ><div class="user-name" >{prospect.firstName} {prospect.lastName}</div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div>
+    </FadeInSection>
+    <img class="ellipse-2" src="/images/automations-mockup/ellipse-top.svg" />
+  </div>
 </section>
 
 <style>
   /* ================================================================
-     Automations Section — Autumn painting + floating UI cards
-     Layout derived from src/reference/03-automations/mockup.svg
-     Visual reference: src/reference/03-automations/mockup.png
+     Font declarations for Anima export font-family names
+     Maps "Inter-Medium" and "Inter-SemiBold" to actual font files
      ================================================================ */
+  @font-face {
+    font-family: 'Inter-Medium';
+    src: url('/fonts/Inter-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Inter-SemiBold';
+    src: url('/fonts/Inter-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-display: swap;
+  }
 
-  /* Scene: the autumn painting background with rounded corners.
-     All cards and fog overlays are absolutely positioned children.
-     overflow:hidden clips cards at rounded borders for the
-     "breaking out of the frame" effect. */
-  .am-scene {
+  /* ================================================================
+     Stack styleguide.css — CSS variables / design tokens
+     ================================================================ */
+  :root {
+    --body-medium-regular-font-family: "Inter", Helvetica;
+    --body-medium-regular-font-weight: 500;
+    --body-medium-regular-font-size: 14px;
+    --body-medium-regular-letter-spacing: -0.28px;
+    --body-medium-regular-line-height: 20px;
+    --body-medium-regular-font-style: normal;
+    --body-small-medium-font-family: "Inter", Helvetica;
+    --body-small-medium-font-weight: 500;
+    --body-small-medium-font-size: 13px;
+    --body-small-medium-letter-spacing: -0.20000000298023224px;
+    --body-small-medium-line-height: 16px;
+    --body-small-medium-font-style: normal;
+    --body-default-medium-font-family: "Inter", Helvetica;
+    --body-default-medium-font-weight: 500;
+    --body-default-medium-font-size: 14px;
+    --body-default-medium-letter-spacing: -0.10000000149011612px;
+    --body-default-medium-line-height: 20px;
+    --body-default-medium-font-style: normal;
+    --raised:
+        0px 0px 3px 0px rgba(0, 0, 0, 0.04), 0px 0px 2px 0px rgba(0, 0, 0, 0.1), 0px 0px 1px 0px rgba(
+            0,
+            0,
+            0,
+            0.05
+        );
+    --theme-surface-raised: var(--foundation-color-solid-base-white);
+    --theme-text-weak: var(--foundation-color-overlay-darken-900);
+    --theme-text-title: var(--foundation-color-overlay-darken-1400);
+    --theme-border-default: var(--foundation-color-overlay-darken-200);
+    --theme-interactive-state-enabled: var(
+        --foundation-color-overlay-darken-none
+    );
+    --theme-border-strong: var(--foundation-color-overlay-darken-300);
+    --theme-surface-card: var(--foundation-color-overlay-darken-100);
+    --theme-text-category-green: var(--foundation-color-solid-green-700);
+    --theme-surface-category-green: var(--foundation-color-overlay-green-300);
+    --theme-interactive-fill-tertiary-enabled: var(
+        --foundation-color-overlay-darken-100
+    );
+    --theme-text-default: var(--foundation-color-overlay-darken-1100);
+    --theme-text-strong: var(--foundation-color-overlay-darken-1300);
+    --theme-interactive-fill-secondary-enabled: var(
+        --foundation-color-solid-base-white
+    );
+    --foundation-color-solid-base-white: rgba(255, 255, 255, 1);
+    --foundation-color-solid-neutral-900: rgba(33, 33, 33, 1);
+    --foundation-color-overlay-darken-900: rgba(0, 0, 0, 0.4);
+    --foundation-color-overlay-darken-1400: rgba(0, 0, 0, 0.92);
+    --foundation-color-overlay-darken-200: rgba(0, 0, 0, 0.06);
+    --foundation-color-overlay-darken-none: rgba(0, 0, 0, 0);
+    --foundation-color-overlay-darken-300: rgba(0, 0, 0, 0.08);
+    --foundation-color-overlay-lighten-1000: rgba(255, 255, 255, 0.5);
+    --foundation-color-overlay-lighten-1400: rgba(255, 255, 255, 0.92);
+    --foundation-color-overlay-lighten-200: rgba(255, 255, 255, 0.06);
+    --foundation-color-overlay-lighten-none: rgba(255, 255, 255, 0);
+    --foundation-color-overlay-darken-100: rgba(0, 0, 0, 0.04);
+    --foundation-color-overlay-lighten-300: rgba(255, 255, 255, 0.08);
+    --foundation-color-overlay-lighten-100: rgba(255, 255, 255, 0.04);
+    --foundation-unit-radius-round-duplicate: 99999px;
+    --foundation-color-solid-green-700: rgba(1, 113, 12, 1);
+    --foundation-color-overlay-green-300: rgba(0, 204, 21, 0.08);
+    --foundation-color-solid-green-500: rgba(37, 177, 52, 1);
+    --foundation-unit-radius-300: 8px;
+    --foundation-unit-radius-200: 6px;
+    --foundation-color-overlay-darken-1100: rgba(0, 0, 0, 0.6);
+    --foundation-color-overlay-lighten-1200: rgba(255, 255, 255, 0.72);
+    --foundation-color-overlay-darken-1300: rgba(0, 0, 0, 0.8);
+    --foundation-color-overlay-lighten-1300: rgba(255, 255, 255, 0.8);
+    --foundation-color-solid-neutral-800-duplicate: rgba(71, 71, 71, 1);
+    --themes-static-text-category-yellow: var(
+        --foundation-color-solid-yellow-900
+    );
+    --themes-static-text-category-green: var(--foundation-color-solid-green-900);
+    --themes-static-text-category-blue: var(--foundation-color-solid-blue-800);
+    --themes-static-text-category-neutral: var(
+        --foundation-color-solid-neutral-800
+    );
+    --themes-static-background-sentiment-subtle-neutral: var(
+        --foundation-color-overlay-darken-200-duplicate
+    );
+    --foundation-color-solid-yellow-900: rgba(116, 80, 6, 1);
+    --foundation-color-solid-green-900: rgba(10, 92, 24, 1);
+    --foundation-color-solid-blue-800: rgba(15, 81, 138, 1);
+    --foundation-color-solid-neutral-800: rgba(102, 102, 102, 1);
+    --foundation-unit-radius-round: 99999px;
+    --foundation-unit-radius-100: 4px;
+    --foundation-color-solid-yellow-600: rgba(242, 166, 13, 1);
+    --foundation-color-solid-green-600: rgba(49, 196, 73, 1);
+    --foundation-color-solid-blue-500: rgba(36, 150, 249, 1);
+    --foundation-color-solid-neutral-500: rgba(178, 178, 178, 1);
+    --foundation-color-overlay-blue-400: rgba(0, 122, 229, 0.12);
+    --foundation-color-overlay-darken-200-duplicate: rgba(0, 0, 0, 0.06);
+    --foundation-color-overlay-yellow-400: rgba(255, 187, 51, 0.12);
+    --foundation-color-overlay-green-400: rgba(49, 196, 73, 0.12);
+    --foundation-color-overlay-lighten-200-duplicate: rgba(255, 255, 255, 0.06);
+    --theme-color-icon-title: var(
+        --primitives-color-overlay-darken-1400-duplicate
+    );
+    --primitives-color-overlay-darken-1400-duplicate: rgba(0, 0, 0, 0.92);
+  }
+
+  [data-theme-mode="light"] {
+    --theme-surface-raised: var(--foundation-color-solid-base-white);
+    --theme-text-weak: var(--foundation-color-overlay-darken-900);
+    --theme-text-title: var(--foundation-color-overlay-darken-1400);
+    --theme-border-default: var(--foundation-color-overlay-darken-200);
+    --theme-interactive-state-enabled: var(
+        --foundation-color-overlay-darken-none
+    );
+    --theme-border-strong: var(--foundation-color-overlay-darken-300);
+    --theme-surface-card: var(--foundation-color-overlay-darken-100);
+    --theme-text-category-green: var(--foundation-color-solid-green-700);
+    --theme-interactive-fill-tertiary-enabled: var(
+        --foundation-color-overlay-darken-100
+    );
+    --theme-text-default: var(--foundation-color-overlay-darken-1100);
+    --theme-text-strong: var(--foundation-color-overlay-darken-1300);
+    --theme-interactive-fill-secondary-enabled: var(
+        --foundation-color-solid-base-white
+    );
+  }
+
+  [data-theme-mode="dark"] {
+    --theme-surface-raised: var(--foundation-color-solid-neutral-900);
+    --theme-text-weak: var(--foundation-color-overlay-lighten-1000);
+    --theme-text-title: var(--foundation-color-overlay-lighten-1400);
+    --theme-border-default: var(--foundation-color-overlay-lighten-200);
+    --theme-interactive-state-enabled: var(
+        --foundation-color-overlay-lighten-none
+    );
+    --theme-border-strong: var(--foundation-color-overlay-lighten-300);
+    --theme-surface-card: var(--foundation-color-overlay-lighten-100);
+    --theme-text-category-green: var(--foundation-color-solid-green-500);
+    --theme-interactive-fill-tertiary-enabled: var(
+        --foundation-color-overlay-lighten-300
+    );
+    --theme-text-default: var(--foundation-color-overlay-lighten-1200);
+    --theme-text-strong: var(--foundation-color-overlay-lighten-1300);
+    --theme-interactive-fill-secondary-enabled: var(
+        --foundation-color-solid-neutral-800-duplicate
+    );
+  }
+
+  [data-themes-mode="light"] {
+    --themes-static-text-category-yellow: var(
+        --foundation-color-solid-yellow-900
+    );
+    --themes-static-text-category-green: var(--foundation-color-solid-green-900);
+    --themes-static-text-category-blue: var(--foundation-color-solid-blue-800);
+    --themes-static-text-category-neutral: var(
+        --foundation-color-solid-neutral-800
+    );
+    --themes-static-background-sentiment-subtle-neutral: var(
+        --foundation-color-overlay-darken-200-duplicate
+    );
+  }
+
+  [data-themes-mode="dark"] {
+    --themes-static-text-category-yellow: var(
+        --foundation-color-solid-yellow-600
+    );
+    --themes-static-text-category-green: var(--foundation-color-solid-green-600);
+    --themes-static-text-category-blue: var(--foundation-color-solid-blue-500);
+    --themes-static-text-category-neutral: var(
+        --foundation-color-solid-neutral-500
+    );
+    --themes-static-background-sentiment-subtle-neutral: var(
+        --foundation-color-overlay-lighten-200-duplicate
+    );
+  }
+
+  /* ================================================================
+     Tasks styleguide.css — CSS variables / design tokens
+     ================================================================ */
+  :root {
+    --theme-surface-category-grey: var(--foundation-color-overlay-darken-200);
+    --theme-surface-tertiary: var(--foundation-color-overlay-darken-50);
+    --foundation-color-overlay-darken-50: rgba(0, 0, 0, 0.02);
+    --foundation-color-overlay-lighten-50: rgba(255, 255, 255, 0.02);
+  }
+
+  [data-theme-mode="light"] {
+    --theme-surface-category-grey: var(--foundation-color-overlay-darken-200);
+    --theme-surface-card: var(--foundation-color-overlay-darken-100);
+    --theme-surface-category-green: var(--foundation-color-overlay-green-300);
+    --theme-border-default: var(--foundation-color-overlay-darken-200);
+    --theme-interactive-fill-tertiary-enabled: var(
+        --foundation-color-overlay-darken-100
+    );
+    --theme-interactive-fill-secondary-enabled: var(
+        --foundation-color-solid-base-white
+    );
+    --theme-surface-tertiary: var(--foundation-color-overlay-darken-50);
+  }
+
+  [data-theme-mode="dark"] {
+    --theme-surface-category-grey: var(--foundation-color-overlay-lighten-200);
+    --theme-surface-card: var(--foundation-color-overlay-lighten-100);
+    --theme-border-default: var(--foundation-color-overlay-lighten-200);
+    --theme-interactive-fill-tertiary-enabled: var(
+        --foundation-color-overlay-lighten-300
+    );
+    --theme-interactive-fill-secondary-enabled: var(
+        --foundation-color-solid-neutral-800
+    );
+    --theme-surface-tertiary: var(--foundation-color-overlay-lighten-50);
+  }
+
+  [data-themes-mode="light"] {
+    --themes-static-text-category-yellow: var(
+        --foundation-color-solid-yellow-900
+    );
+    --themes-static-text-category-green: var(--foundation-color-solid-green-900);
+    --themes-static-text-category-blue: var(--foundation-color-solid-blue-800);
+    --themes-static-text-category-neutral: var(
+        --foundation-color-solid-neutral-800-duplicate
+    );
+    --themes-static-background-sentiment-subtle-neutral: var(
+        --foundation-color-overlay-darken-200-duplicate
+    );
+  }
+
+  [data-themes-mode="dark"] {
+    --themes-static-text-category-yellow: var(
+        --foundation-color-solid-yellow-600
+    );
+    --themes-static-text-category-green: var(--foundation-color-solid-green-600);
+    --themes-static-text-category-blue: var(--foundation-color-solid-blue-500);
+    --themes-static-text-category-neutral: var(
+        --foundation-color-solid-neutral-500
+    );
+    --themes-static-background-sentiment-subtle-neutral: var(
+        --foundation-color-overlay-lighten-200-duplicate
+    );
+  }
+
+  /* ================================================================
+     Stack globals.css (without Meyer reset import)
+     ================================================================ */
+  .stack,
+  .stack * {
+    -webkit-font-smoothing: antialiased;
+    box-sizing: border-box;
+  }
+
+  /* ================================================================
+     Tasks globals.css (without Meyer reset import)
+     ================================================================ */
+  .tasks,
+  .tasks * {
+    -webkit-font-smoothing: antialiased;
+    box-sizing: border-box;
+  }
+
+  /* ================================================================
+     Stack style.css — Main layout styles
+     ================================================================ */
+  .stack {
+    background-color: var(--theme-surface-raised);
+    overflow: hidden;
+    width: 100%;
+    min-width: 706px;
+    min-height: 400px;
     position: relative;
-    width: 770px;
-    height: 440px;
-    background: url('/images/autumn.jpg') center / cover no-repeat;
-    overflow: hidden;
-    border-radius: 20px;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    perspective: 1200px;
-    transform-style: preserve-3d;
   }
 
-  /* Stack label in top-left corner of the painting */
-  .am-stack-label {
+  .stack .gathering-autumn {
     position: absolute;
-    top: 14px;
-    left: 18px;
-    color: rgba(255, 255, 255, 0.75);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-    z-index: 1;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    top: 0;
+    left: 0;
+    width: 706px;
+    height: 400px;
+    aspect-ratio: 1.84;
+    object-fit: cover;
   }
 
-  /* Bottom fog: white blur that transitions painting to white at the bottom.
-     Matches mockup.html: left:-127, top:246, width:922, height:411, blur:36px */
-  .am-fog-bottom {
+  .stack .ellipse {
+    top: 174px;
+    height: 226px;
     position: absolute;
-    left: -127px;
-    top: 246px;
-    width: 922px;
-    height: 411px;
-    background: white;
-    filter: blur(36px);
-    pointer-events: none;
-    z-index: 1;
+    left: 0;
+    width: 706px;
   }
 
-  /* ===== LEFT CARD: Automations table =====
-     Frosted glass wrapper containing the white inner card.
-     Positioned near the left edge so the -5deg rotation causes
-     the bottom-left to clip against the scene's rounded corner.
-     Matches mockup.svg: ~478x227, transform at ~(8,156) in 706-wide container.
-     Scaled to 770px scene: ~left:8, top:170, width:520 */
-  .am-card-left {
+  .stack .group {
     position: absolute;
-    left: 8px;
-    top: 170px;
-    width: 520px;
-    z-index: 2;
-    padding: 8px;
-    transform: rotateY(5deg) rotateX(2deg);
-    transform-origin: center center;
-    background: rgba(0, 0, 0, 0.04);
-    border-radius: 24px;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    box-shadow:
-      0 12px 28px rgba(0, 0, 0, 0.12),
-      0 50px 50px rgba(0, 0, 0, 0.09),
-      0 112px 68px rgba(0, 0, 0, 0.05);
+    top: 118px;
+    left: calc(50.00% - 345px);
+    width: 531px;
+    height: 260px;
   }
 
-  .am-card-left-inner {
-    background: white;
-    border-radius: 16px;
-    box-shadow:
-      0 0 0.8px rgba(0, 0, 0, 0.10),
-      0 0 1.6px rgba(0, 0, 0, 0.06),
-      0 0 3.2px rgba(0, 0, 0, 0.04);
-    overflow: hidden;
-  }
-
-  /* Column header row */
-  .am-head-row {
-    display: flex;
-    align-items: center;
-    padding: 6.40px 6.40px 6.40px 9.60px;
-  }
-
-  .am-col-main {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    gap: 6.40px;
-    min-width: 0;
-  }
-
-  .am-col-name-wrap {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    gap: 3.20px;
-    padding: 3.20px 6.40px;
-    min-width: 0;
-  }
-
-  .am-col-int-head {
-    width: 80px;
-    text-align: right;
-    padding: 3.20px 0;
-  }
-
-  .am-col-int {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 6.40px;
-  }
-
-  .am-col-time-head {
-    width: 80px;
-    text-align: right;
-    padding: 3.20px 0;
-  }
-
-  .am-col-time {
-    width: 80px;
-    text-align: right;
-  }
-
-  .am-col-more-head {
-    width: 32px;
-    padding-left: 6.40px;
-  }
-
-  .am-col-more {
-    width: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding-left: 6.40px;
-  }
-
-  .am-th {
-    color: rgba(0, 0, 0, 0.40);
-    font-size: 10.40px;
-    font-weight: 500;
-    line-height: 12.80px;
-  }
-
-  /* Automation rows */
-  .am-rows {
-    padding: 3.20px;
-  }
-
-  .am-row {
-    display: flex;
-    align-items: center;
-    padding: 6.40px 6.40px 6.40px 4.80px;
-    border-radius: 9.60px;
-  }
-
-  /* Status icons: green circle-check (#0F8A1B) or orange warning (#DF750C) */
-  .am-status-icon {
-    width: 16px;
-    height: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .am-status-icon svg {
-    width: 14px;
-    height: 14px;
-  }
-
-  .am-td-title {
-    color: rgba(0, 0, 0, 0.92);
-    font-size: 10.40px;
-    font-weight: 500;
-    line-height: 12.80px;
-  }
-
-  .am-td-time {
-    color: rgba(0, 0, 0, 0.40);
-    font-size: 10.40px;
-    font-weight: 500;
-    line-height: 12.80px;
-  }
-
-  .am-sep {
-    height: 0.8px;
-    background: rgba(0, 0, 0, 0.06);
-    border-radius: 800px;
-    margin: 0 4px;
-  }
-
-  /* Integration icons: brand-colored rounded squares.
-     Sized to match mockup.svg icon dimensions (~20x17px). */
-  .am-int-group {
-    display: flex;
-    align-items: center;
-  }
-
-  .am-int-icon {
-    width: 20px;
-    height: 17px;
-    border-radius: 3px;
-    position: relative;
-    overflow: hidden;
-    margin-left: -3px;
-    outline: 0.80px white solid;
-  }
-
-  .am-int-icon:first-child {
-    margin-left: 0;
-  }
-
-  .am-int-notion {
-    background: black;
-  }
-
-  .am-int-github {
-    background: rgba(0, 0, 0, 0.80);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .am-int-github svg {
-    width: 12px;
-    height: 12px;
-  }
-
-  .am-nq {
-    position: absolute;
-    width: 50%;
-    height: 50%;
-  }
-
-  /* ===== RIGHT CARD: Execution Rules =====
-     Absolutely positioned to overlap with the left card.
-     Matches mockup.svg: ~293x543 at (367,68) in 706-wide container.
-     Scaled to 770px: left:~400, top:~74, width:~320.
-     Using mockup.html dimensions (363px) for width. */
-  .am-card-right {
-    position: absolute;
-    left: 390px;
-    top: 74px;
-    width: 363px;
-    z-index: 3;
-    transform: rotateY(-5deg) rotateX(2deg);
-    transform-origin: center center;
-    overflow: hidden;
-    border-radius: 12.80px;
-    box-shadow:
-      -3px 11px 24px rgba(0, 0, 0, 0.10),
-      -12px 42px 44px rgba(0, 0, 0, 0.08),
-      -27px 95px 59px rgba(0, 0, 0, 0.05),
-      -48px 169px 70px rgba(0, 0, 0, 0.02);
-  }
-
-  .am-er-inner {
-    background: white;
-    border-radius: 12.80px;
-    outline: 0.64px solid rgba(0, 0, 0, 0.08);
-  }
-
-  /* Header: title + tabs */
-  .am-er-head {
-    display: flex;
-    align-items: center;
-    gap: 10.24px;
-    padding: 6.40px 11.68px;
-    border-bottom: 0.64px solid rgba(0, 0, 0, 0.06);
-  }
-
-  .am-er-title-block {
-    flex: 1;
+  .stack .automations {
     display: flex;
     flex-direction: column;
-    gap: 2.56px;
+    width: 478px;
+    align-items: center;
+    padding: 8px;
+    position: relative;
+    top: 16px;
+    left: calc(50.00% - 239px);
+    background-color: var(--theme-surface-card);
+    border-radius: 24px;
+    overflow: hidden;
+    transform: rotate(-4.64deg);
+    box-shadow:
+        0px 12.27px 27.89px #0000001a,
+        0px 50.21px 50.21px #00000017,
+        0px 200.83px 80.33px #00000003,
+        0px 313.51px 88.14px transparent;
+    backdrop-filter: blur(6px) brightness(100%);
+    -webkit-backdrop-filter: blur(6px) brightness(100%);
   }
 
-  .am-er-title {
-    color: rgba(0, 0, 0, 0.92);
-    font-size: 8.96px;
-    font-weight: 600;
-    line-height: 12.80px;
+  .stack .div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9.6px;
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
   }
 
-  .am-er-subtitle {
-    color: rgba(0, 0, 0, 0.60);
-    font-size: 8.32px;
-    font-weight: 500;
-    line-height: 10.24px;
+  .stack .div-2 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+    background-color: var(--theme-surface-raised);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow:
+        0px 0px 0.8px #0000001a,
+        0px 0px 1.6px #0000000f,
+        0px 0px 3.2px #0000000a;
   }
 
-  .am-er-tabs {
+  .stack .table {
     display: flex;
     align-items: center;
-    gap: 1.28px;
-    background: rgba(0, 0, 0, 0.04);
-    border-radius: 6.40px;
-    padding: 1.28px;
-    flex-shrink: 0;
+    justify-content: flex-end;
+    padding: 6.4px 6.4px 0px 9.6px;
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
   }
 
-  .am-er-tab {
-    padding: 2.56px 3.84px;
-    color: rgba(0, 0, 0, 0.60);
-    font-size: 8.32px;
+  .stack .column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    flex: 1;
+    flex-grow: 1;
+  }
+
+  .stack .cell {
+    align-items: flex-start;
+    padding: 3.2px 6.4px;
+    width: 100%;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4.8px;
+    position: relative;
+    align-self: stretch;
+  }
+
+  .stack .div-3 {
+    display: flex;
+    gap: 3.2px;
+    align-self: stretch;
+    width: 100%;
+    align-items: center;
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .stack .column-title {
+    position: relative;
+    display: -webkit-box;
+    align-items: center;
+    justify-content: flex-end;
+    width: fit-content;
+    margin-top: -0.8px;
+    font-family: "Inter-Medium", Helvetica;
     font-weight: 500;
-    line-height: 10.24px;
-    border-radius: 5.12px;
+    color: var(--theme-text-weak);
+    font-size: 10.4px;
+    text-align: right;
+    letter-spacing: -0.16px;
+    line-height: 12.8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+
+  .stack .cell-2 {
+    width: 235.2px;
+    align-items: flex-end;
+    padding: 3.2px 0px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4.8px;
+    position: relative;
+    align-self: stretch;
+  }
+
+  .stack .column-cell {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3.2px;
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  .stack .cell-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 76.8px;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+  }
+
+  .stack .cell-3 {
+    align-items: flex-start;
+    padding: 3.2px 0px;
+    width: 100%;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4.8px;
+    position: relative;
+    align-self: stretch;
+  }
+
+  .stack .div-4 {
+    display: inline-flex;
+    gap: 6.4px;
+    padding: 0px 0px 0px 6.4px;
+    align-items: center;
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .stack .dot-grid {
+    position: relative;
+    width: 22.4px;
+    height: 12.8px;
+    overflow: hidden;
+    opacity: 0;
+  }
+
+  .stack .vector {
+    position: absolute;
+    width: 2022.98%;
+    height: 1439.33%;
+    top: -1339.33%;
+    left: -1922.98%;
+    transform: rotate(4.64deg);
+  }
+
+  .stack .task-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 3.2px;
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  .stack .workflows-table-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 6.4px 6.4px 6.4px 4.8px;
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+    background-color: var(--theme-interactive-state-enabled);
+    border-radius: 9.6px;
+  }
+
+  .stack .div-5 {
+    display: flex;
+    align-items: center;
+    gap: 6.4px;
+    position: relative;
+    flex: 1;
+    align-self: stretch;
+    flex-grow: 1;
+  }
+
+  .stack .status {
+    flex: 0 0 auto;
+    position: relative;
+    margin-top: -0.42px;
+    margin-bottom: -0.42px;
+    margin-left: -1.87px;
+    transform: rotate(4.64deg);
+  }
+
+  .stack .task-description {
+    position: relative;
+    display: -webkit-box;
+    align-items: center;
+    width: fit-content;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: var(--theme-text-title);
+    font-size: 10.4px;
+    letter-spacing: -0.16px;
+    line-height: 12.8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+
+  .stack .container {
+    display: inline-flex;
+    gap: 6.4px;
+    align-self: stretch;
+    align-items: center;
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .stack .task-icon-container {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    align-self: stretch;
+    flex: 0 0 auto;
+  }
+
+  .stack .github-icon {
+    position: relative;
+    width: 19.73px;
+    height: 16.84px;
+    margin-left: -1.87px;
+    transform: rotate(4.64deg);
+  }
+
+  .stack .img {
+    position: relative;
+    width: 19.73px;
+    height: 16.84px;
+    margin-right: -1.87px;
+    margin-left: -6.4px;
+    transform: rotate(4.64deg);
+  }
+
+  .stack .timestamp {
+    position: relative;
+    display: -webkit-box;
+    align-items: center;
+    justify-content: flex-end;
+    width: 76.8px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: var(--theme-text-weak);
+    font-size: 10.4px;
+    text-align: right;
+    letter-spacing: -0.16px;
+    line-height: 12.8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+
+  .stack .icon-button {
+    display: flex;
+    width: 19.2px;
+    height: 19.2px;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background-color: var(--theme-interactive-state-enabled);
+    border-radius: 4.8px;
+    overflow: hidden;
+  }
+
+  .stack .dot-grid-x {
+    position: relative;
+    width: 15.79px;
+    height: 13.47px;
+    transform: rotate(4.64deg);
+  }
+
+  .stack .divider {
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    height: 1px;
+    background-color: var(--theme-border-default);
+    border-radius: 799.2px;
+  }
+
+  .stack .status-2 {
+    width: 19.73px;
+    height: 16.84px;
+    position: relative;
+    margin-top: -0.42px;
+    margin-bottom: -0.42px;
+    margin-left: -1.87px;
+    transform: rotate(4.64deg);
+  }
+
+  .stack .slack-icon {
+    position: relative;
+    width: 19.73px;
+    height: 16.84px;
+    margin-left: -6.4px;
+    transform: rotate(4.64deg);
+  }
+
+  .stack .img-2 {
+    position: relative;
+    width: 19.73px;
+    height: 16.84px;
+    margin-left: -1.87px;
+    margin-right: -1.87px;
+    transform: rotate(4.64deg);
+  }
+
+  .stack .text-wrapper {
+    opacity: 0;
+    position: relative;
+    display: -webkit-box;
+    align-items: center;
+    justify-content: flex-end;
+    width: 76.8px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: var(--theme-text-weak);
+    font-size: 10.4px;
+    text-align: right;
+    letter-spacing: -0.16px;
+    line-height: 12.8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+
+  .stack .p {
+    position: relative;
+    display: -webkit-box;
+    align-items: center;
+    flex: 1;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: var(--theme-text-title);
+    font-size: 10.4px;
+    letter-spacing: -0.16px;
+    line-height: 12.8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+
+  .stack .tasks-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 292px;
+    height: 443px;
+    align-items: center;
+    position: absolute;
+    top: 50px;
+    left: calc(50.00% + 66px);
+    border-radius: 12.8px;
+    overflow: hidden;
+    border: 0.64px solid;
+    border-color: var(--theme-border-strong);
+    transform: rotate(-4.64deg);
+    box-shadow:
+        -3px 11px 24px #00000014,
+        -12px 42px 44px #00000012,
+        -27px 95px 59px #0000000a,
+        -48px 169px 70px #00000003,
+        -75px 263px 77px transparent;
+  }
+
+  .stack .ellipse-2 {
+    top: 0;
+    height: 400px;
+    position: absolute;
+    left: 0;
+    width: 706px;
+  }
+
+  /* ================================================================
+     Tasks style.css — Execution Rules card styles
+     ================================================================ */
+  .tasks {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    background-color: var(--theme-surface-raised);
+  }
+
+  .tasks .frame {
+    display: flex;
+    flex-direction: column;
+    height: 542.72px;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6.4px;
+    position: relative;
+    flex: 1;
+    flex-grow: 1;
+  }
+
+  .tasks .div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    flex: 1;
+    align-self: stretch;
+    width: 100%;
+    flex-grow: 1;
+  }
+
+  .tasks .frame-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 5.12px;
+    padding: 6.4px 0px;
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+    border-bottom-width: 0.64px;
+    border-bottom-style: solid;
+    border-color: var(--theme-border-default);
+  }
+
+  .tasks .frame-2 {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10.24px;
+    padding: 0px 11.68px;
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  .tasks .frame-3 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2.56px;
+    position: relative;
+    flex: 1;
+    flex-grow: 1;
+  }
+
+  .tasks .text-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    margin-top: -0.64px;
+    font-family: "Inter-SemiBold", Helvetica;
+    font-weight: 600;
+    color: var(--theme-text-title);
+    font-size: 9px;
+    letter-spacing: -0.06px;
+    line-height: 12.8px;
+  }
+
+  .tasks .div-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 6.4px;
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .tasks .text-wrapper-2 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 118.4px;
+    height: 12.8px;
+    margin-top: -0.64px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: var(--theme-text-default);
+    font-size: 8.3px;
+    letter-spacing: -0.13px;
+    line-height: 10.2px;
+  }
+
+  .tasks .segmented-control {
+    height: 17.92px;
+    gap: 1.28px;
+    padding: 0px 1.28px;
+    background-color: var(--theme-surface-card);
+    border-radius: 6.4px;
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .tasks .container {
+    gap: 1.28px;
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .tasks .segmented-item {
+    height: 15.36px;
+    justify-content: center;
+    padding: 2.56px;
+    background-color: var(--theme-interactive-state-enabled);
+    border-radius: var(--foundation-unit-radius-300);
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .tasks .container-2 {
+    justify-content: center;
+    padding: 0px 1.28px;
+    align-self: stretch;
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .tasks .text {
+    display: -webkit-box;
+    width: fit-content;
+    margin-top: -1.02px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: var(--theme-text-default);
+    font-size: 8.3px;
+    letter-spacing: -0.13px;
+    line-height: 10.2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    position: relative;
+    align-items: center;
+  }
+
+  .tasks .text-container-wrapper {
+    display: inline-flex;
+    height: 15.36px;
+    align-items: center;
+    justify-content: center;
+    padding: 2.56px;
+    position: relative;
+    flex: 0 0 auto;
+    background-color: var(--theme-interactive-fill-secondary-enabled);
+    border-radius: var(--foundation-unit-radius-300);
+    box-shadow:
+        0px 0px 1.92px #0000000a,
+        0px 0px 1.28px #0000001a,
+        0px 0px 0.64px #0000000d;
+  }
+
+  .tasks .text-container {
+    display: inline-flex;
+    justify-content: center;
+    gap: 6.4px;
+    padding: 0px 1.28px;
+    flex: 0 0 auto;
+    margin-top: -0.38px;
+    margin-bottom: -0.38px;
+    position: relative;
+    align-items: center;
+  }
+
+  .tasks .text-2 {
+    display: -webkit-box;
+    width: fit-content;
+    margin-top: -0.64px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: var(--theme-text-strong);
+    font-size: 8.3px;
+    letter-spacing: -0.13px;
+    line-height: 10.2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    position: relative;
+    align-items: center;
+  }
+
+  .tasks .frame-4 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10.24px;
+    padding: 10.24px 7.68px;
+    position: relative;
+    flex: 1;
+    align-self: stretch;
+    width: 100%;
+    flex-grow: 1;
+  }
+
+  .tasks .stack {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5.12px;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+    display: flex;
+    position: relative;
+  }
+
+  .tasks .stack-2 {
+    align-items: center;
+    gap: 5.12px;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+    display: flex;
+    position: relative;
+  }
+
+  .tasks .stack-3 {
+    flex-direction: column;
+    align-items: center;
+    gap: 7.68px;
+    padding: 7.68px 10.24px;
+    flex: 1;
+    flex-grow: 1;
+    background-color: var(--theme-surface-card);
+    border-radius: 10.24px;
+    display: flex;
+    position: relative;
+  }
+
+  .tasks .text-wrapper-3 {
+    align-self: stretch;
+    position: relative;
+    margin-top: -0.64px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: var(--theme-text-default);
+    font-size: 9px;
+    letter-spacing: -0.06px;
+    line-height: 12.8px;
+  }
+
+  .tasks .stack-4 {
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+    display: flex;
+    position: relative;
+  }
+
+  .tasks .text-wrapper-4 {
+    position: relative;
+    align-self: stretch;
+    margin-top: -0.64px;
+    font-family: "Inter-SemiBold", Helvetica;
+    font-weight: 600;
+    color: var(--theme-text-strong);
+    font-size: 12.8px;
+    letter-spacing: -0.13px;
+    line-height: 17.9px;
+  }
+
+  .tasks .stack-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12.8px;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+    display: flex;
+    position: relative;
+  }
+
+  .tasks .stack-5 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3.84px;
+    padding: 5.12px;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+    background-color: var(--theme-surface-raised);
+    border-radius: 10.24px;
+    overflow: hidden;
+    box-shadow:
+        0px 0px 0.64px #0000001a,
+        0px 0px 1.28px #0000000f,
+        0px 0px 2.56px #0000000a;
+    display: flex;
+    position: relative;
+  }
+
+  .tasks .frame-5 {
+    display: flex;
+    align-items: center;
+    gap: 5.12px;
+    padding: 1.28px 0px 1.28px 5.12px;
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  .tasks .div-2 {
+    display: flex;
+    align-items: center;
+    gap: 2.56px;
+    position: relative;
+    flex: 1;
+    flex-grow: 1;
+  }
+
+  .tasks .stack-6 {
+    align-items: center;
+    gap: 7.68px;
+    flex: 1;
+    flex-grow: 1;
+    display: flex;
+    position: relative;
+  }
+
+  .tasks .div-3 {
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    flex-grow: 1;
+    display: flex;
+    position: relative;
+  }
+
+  .tasks .frame-6 {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.56px;
+    position: relative;
+    flex: 0 0 auto;
+  }
+
+  .tasks .text-wrapper-5 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    margin-top: -0.64px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: var(--theme-text-strong);
+    font-size: 9px;
+    letter-spacing: -0.06px;
+    line-height: 12.8px;
     white-space: nowrap;
   }
 
-  .am-er-tab-active {
-    background: white;
-    color: rgba(0, 0, 0, 0.80);
-    box-shadow:
-      0 0 1.92px rgba(0, 0, 0, 0.04),
-      0 0 1.28px rgba(0, 0, 0, 0.10),
-      0 0 0.64px rgba(0, 0, 0, 0.05);
-  }
-
-  .am-er-body {
-    padding: 10.24px 7.68px;
+  .tasks .button {
     display: flex;
-    flex-direction: column;
-    gap: 10.24px;
-  }
-
-  .am-er-stats {
-    display: flex;
-    gap: 5.12px;
-  }
-
-  .am-er-stat-box {
-    flex: 1;
-    padding: 7.68px 10.24px;
-    background: rgba(0, 0, 0, 0.04);
-    border-radius: 10.24px;
-    display: flex;
-    flex-direction: column;
-    gap: 7.68px;
-  }
-
-  .am-er-stat-label {
-    color: rgba(0, 0, 0, 0.60);
-    font-size: 8.96px;
-    font-weight: 500;
-    line-height: 12.80px;
-  }
-
-  .am-er-stat-value {
-    color: rgba(0, 0, 0, 0.80);
-    font-size: 12.80px;
-    font-weight: 600;
-    line-height: 17.92px;
-  }
-
-  .am-er-sched-card {
-    background: white;
-    border-radius: 10.24px;
-    box-shadow:
-      0 0 0.64px rgba(0, 0, 0, 0.10),
-      0 0 1.28px rgba(0, 0, 0, 0.06),
-      0 0 2.56px rgba(0, 0, 0, 0.04);
-    padding: 5.12px;
-    display: flex;
-    flex-direction: column;
+    width: 10.24px;
+    height: 10.24px;
     gap: 3.84px;
-  }
-
-  .am-er-sched-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.28px 5.12px;
-  }
-
-  .am-er-sched-label {
-    display: flex;
-    align-items: center;
-    gap: 7.68px;
-  }
-
-  .am-er-sched-label > span:first-child {
-    color: rgba(0, 0, 0, 0.80);
-    font-size: 8.96px;
-    font-weight: 500;
-    line-height: 12.80px;
-  }
-
-  .am-er-badge {
-    width: 13px;
-    height: 11px;
-    background: rgba(0, 0, 0, 0.06);
-    border-radius: 639px;
-    display: flex;
+    background-color: var(--theme-surface-category-grey);
+    border-radius: 639.36px;
     align-items: center;
     justify-content: center;
-    color: rgba(0, 0, 0, 0.60);
-    font-size: 8.32px;
-    font-weight: 500;
-    line-height: 10.24px;
-  }
-
-  .am-er-add-btn {
-    display: flex;
-    align-items: center;
-    gap: 2.56px;
-    padding: 2.56px 3.84px;
-    background: rgba(0, 0, 0, 0.04);
-    border-radius: 5.12px;
-    color: rgba(0, 0, 0, 0.60);
-    font-size: 8.96px;
-    font-weight: 500;
-    line-height: 12.80px;
-  }
-
-  .am-er-sched-item {
-    background: rgba(0, 0, 0, 0.02);
-    border-radius: 7.68px;
+    position: relative;
     overflow: hidden;
   }
 
-  .am-er-sched-row {
+  .tasks .task-action-text {
+    position: relative;
+    width: fit-content;
+    margin-top: -1.02px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: var(--theme-text-default);
+    font-size: 8.3px;
+    text-align: center;
+    letter-spacing: -0.13px;
+    line-height: 10.2px;
+    white-space: nowrap;
+  }
+
+  .tasks .button-2 {
+    display: inline-flex;
+    height: 17.92px;
+    padding: 2.56px 3.84px;
+    flex: 0 0 auto;
+    background-color: var(--theme-interactive-fill-tertiary-enabled);
+    border-radius: var(--foundation-unit-radius-300);
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tasks .icon-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 12.8px;
+    height: 12.8px;
+    align-items: flex-start;
+    gap: 6.4px;
+    padding: 1.28px;
+    position: relative;
+  }
+
+  .tasks .plus-large-add-large {
+    position: relative;
+    flex: 1;
+    align-self: stretch;
+    width: 100%;
+    flex-grow: 1;
+    margin-top: -0.27px;
+    margin-bottom: -0.27px;
+    margin-left: -1.19px;
+    margin-right: -1.19px;
+    transform: rotate(4.64deg);
+  }
+
+  .tasks .label-wrapper {
+    display: inline-flex;
+    justify-content: center;
+    gap: 6.4px;
+    padding: 0px 2.56px;
+    flex: 0 0 auto;
+    margin-top: -0.1px;
+    margin-bottom: -0.1px;
+    position: relative;
+    align-items: center;
+  }
+
+  .tasks .label {
+    color: var(--theme-text-default);
+    font-size: 9px;
+    letter-spacing: -0.06px;
+    line-height: 12.8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    position: relative;
+    width: fit-content;
+    margin-top: -0.64px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .tasks .drawer-content-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+    background-color: var(--theme-surface-tertiary);
+    border-radius: 7.68px;
+    overflow: hidden;
+    display: flex;
+    position: relative;
+  }
+
+  .tasks .drawer-content {
+    flex-direction: column;
+    justify-content: flex-end;
     display: flex;
     align-items: center;
-    gap: 2.56px;
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  .tasks .drawer-header {
+    justify-content: space-between;
     padding: 5.12px;
-    border-bottom: 0.64px solid rgba(0, 0, 0, 0.06);
+    border-bottom-width: 0.64px;
+    border-bottom-style: solid;
+    border-color: var(--theme-border-default);
+    display: flex;
+    align-items: center;
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
   }
 
-  .am-er-chev {
-    flex-shrink: 0;
+  .tasks .icon-button {
+    width: 15.36px;
+    height: 15.36px;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--theme-interactive-state-enabled);
+    border-radius: 3.84px;
+    display: flex;
+    position: relative;
+    overflow: hidden;
   }
 
-  .am-er-freq {
-    flex: 1;
-    color: rgba(0, 0, 0, 0.80);
-    font-size: 8.96px;
+  .tasks .img {
+    position: relative;
+    width: 12.63px;
+    height: 10.78px;
+    transform: rotate(4.64deg);
+  }
+
+  .tasks .text-wrapper-6 {
+    position: relative;
+    width: fit-content;
+    font-family: "Inter-Medium", Helvetica;
     font-weight: 500;
-    line-height: 12.80px;
+    color: var(--theme-text-strong);
+    font-size: 9px;
+    letter-spacing: -0.06px;
+    line-height: 12.8px;
+    white-space: nowrap;
   }
 
-  .am-er-arrow {
-    flex-shrink: 0;
-  }
-
-  .am-er-detail {
+  .tasks .stack-7 {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10.24px;
     padding: 2.56px 7.68px;
-  }
-
-  .am-er-detail-grid {
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
     display: flex;
+    position: relative;
   }
 
-  .am-er-detail-labels {
-    width: 121px;
-    flex-shrink: 0;
-  }
-
-  .am-er-detail-vals {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .am-er-detail-cell {
-    height: 30px;
+  .tasks .stack-8 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.56px;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
     display: flex;
+    position: relative;
+  }
+
+  .tasks .stack-9 {
+    align-items: flex-start;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+    display: flex;
+    position: relative;
+  }
+
+  .tasks .column {
+    width: 99.2px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+  }
+
+  .tasks .cell {
+    display: flex;
+    height: 23.04px;
     align-items: center;
     gap: 2.56px;
+    position: relative;
+    align-self: stretch;
+    width: 100%;
   }
 
-  .am-er-detail-vals .am-er-detail-cell {
-    height: 35px;
-  }
-
-  .am-er-col-label {
-    color: rgba(0, 0, 0, 0.60);
-    font-size: 8.96px;
-    font-weight: 500;
-    line-height: 12.80px;
-  }
-
-  .am-er-dt {
-    color: rgba(0, 0, 0, 0.80);
-    font-size: 8.96px;
-    font-weight: 500;
-    line-height: 12.80px;
-  }
-
-  .am-er-status-badge {
-    display: inline-flex;
+  .tasks .stack-10 {
     align-items: center;
-    padding: 1.28px 2.56px;
-    background: rgba(0, 204, 21, 0.08);
+    gap: 4.48px;
+    flex: 1;
+    flex-grow: 1;
+    display: flex;
+    position: relative;
+  }
+
+  .tasks .text-wrapper-7 {
+    position: relative;
+    flex: 1;
+    margin-top: -0.64px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: var(--theme-text-default);
+    font-size: 9px;
+    letter-spacing: -0.06px;
+    line-height: 12.8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+
+  .tasks .tag {
+    display: inline-flex;
+    height: 15.36px;
+    align-items: center;
+    padding: 0px 1.28px;
+    position: relative;
+    flex: 0 0 auto;
+    background-color: var(--theme-surface-category-green);
     border-radius: 3.84px;
-    color: #01710C;
-    font-size: 8.32px;
-    font-weight: 500;
-    line-height: 10.24px;
   }
 
-  .am-er-created-cell {
-    flex-wrap: wrap;
-  }
-
-  .am-er-created-prefix {
-    color: rgba(0, 0, 0, 0.60);
-    font-size: 8.96px;
-    font-weight: 500;
-    line-height: 12.80px;
-  }
-
-  .am-er-creator {
+  .tasks .frame-7 {
     display: inline-flex;
     align-items: center;
-    gap: 1.28px;
-    border-radius: 5.12px;
+    position: relative;
+    flex: 0 0 auto;
   }
 
-  .am-er-avatar {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: #C4C4C4;
-    flex-shrink: 0;
+  .tasks .task-status-wrapper {
+    flex-direction: column;
+    width: 12.8px;
+    height: 12.8px;
+    align-items: flex-start;
+    gap: 6.4px;
+    display: flex;
+    position: relative;
+    overflow: hidden;
   }
 
-  .am-er-creator-name {
-    color: rgba(0, 0, 0, 0.80);
-    font-size: 8.32px;
+  .tasks .task-status {
+    position: relative;
+    flex: 1;
+    align-self: stretch;
+    width: 100%;
+    flex-grow: 1;
+    margin-top: -0.34px;
+    margin-left: -1.49px;
+    margin-right: -1.49px;
+    transform: rotate(4.64deg);
+  }
+
+  .tasks .div-wrapper-2 {
+    display: inline-flex;
+    justify-content: center;
+    gap: 6.4px;
+    padding: 0px 1.28px;
+    flex: 0 0 auto;
+    position: relative;
+    align-items: center;
+  }
+
+  .tasks .label-2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--theme-text-category-green);
+    font-size: 8.3px;
+    text-align: center;
+    letter-spacing: -0.13px;
+    line-height: 10.2px;
+    position: relative;
+    width: fit-content;
+    margin-top: -0.64px;
+    font-family: "Inter-Medium", Helvetica;
     font-weight: 500;
-    line-height: 10.24px;
-    padding: 0 1.28px;
+    white-space: nowrap;
+  }
+
+  .tasks .text-wrapper-8 {
+    position: relative;
+    flex: 1;
+    margin-top: -0.64px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: var(--theme-text-strong);
+    font-size: 9px;
+    letter-spacing: -0.06px;
+    line-height: 12.8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+
+  .tasks .text-wrapper-9 {
+    position: relative;
+    width: fit-content;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: var(--theme-text-default);
+    font-size: 9px;
+    letter-spacing: -0.06px;
+    line-height: 12.8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+
+  .tasks .user-role {
+    display: inline-flex;
+    height: 15.36px;
+    flex: 0 0 auto;
+    border-radius: 5.12px;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .tasks .avatar-container {
+    position: relative;
+    width: 12.8px;
+    height: 12.8px;
+  }
+
+  .tasks .avatar {
+    position: relative;
+    top: 1px;
+    left: 1px;
+    width: 10px;
+    height: 10px;
+    border-radius: var(--foundation-unit-radius-round);
+    background-image: var(--prospect-avatar-url, none);
+    background-color: #C4C4C4;
+    background-size: cover;
+    background-position: 50% 50%;
+  }
+
+  .tasks .user-name {
+    display: flex;
+    width: fit-content;
+    margin-top: -0.64px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: var(--theme-text-strong);
+    font-size: 8.3px;
+    text-align: center;
+    letter-spacing: -0.13px;
+    line-height: 10.2px;
+    white-space: nowrap;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .tasks .dot-grid {
+    width: 12.01px;
+    height: 10.78px;
+    position: relative;
+    transform: rotate(4.64deg);
+  }
+
+  .tasks .avatar-2 {
+    position: relative;
+    top: 1px;
+    left: 1px;
+    width: 10px;
+    height: 10px;
+    border-radius: var(--foundation-unit-radius-round);
+    background-image: var(--prospect-avatar-url, none);
+    background-color: #C4C4C4;
+    background-size: cover;
+    background-position: 50% 50%;
+  }
+
+  .tasks .chevron-down-small {
+    width: 10.24px;
+    height: 10.24px;
+    margin-top: -492.9px;
+    margin-left: -440.92px;
+    position: relative;
+    transform: rotate(4.64deg);
+  }
+
+  .tasks .dot-grid-x {
+    width: 10.24px;
+    height: 10.24px;
+    margin-top: -492.9px;
+    margin-left: -682.21px;
+    position: relative;
+    transform: rotate(4.64deg);
+  }
+
+  .tasks .task-status-2 {
+    position: relative;
+    flex: 1;
+    align-self: stretch;
+    width: 100%;
+    flex-grow: 1;
+    margin-top: -523.39px;
+    margin-left: -550.64px;
+    transform: rotate(4.64deg);
+  }
+
+  .tasks .avatar-3 {
+    position: relative;
+    top: 1px;
+    left: 1px;
+    width: 10px;
+    height: 10px;
+    border-radius: var(--foundation-unit-radius-round);
+    background-image: var(--prospect-avatar-url, none);
+    background-color: #C4C4C4;
+    background-size: cover;
+    background-position: 50% 50%;
+  }
+
+  /* ================================================================
+     FadeInSection overrides for absolute-positioned cards within .stack
+     The wrapper must cover the .stack area so absolutely-positioned
+     children remain correctly placed relative to .stack.
+     ================================================================ */
+  .stack > :global(.fade-in-section) {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .stack > :global(.fade-in-section) > * {
+    pointer-events: auto;
+  }
+  /* Left card: slide in from left */
+  .stack > :global(.fade-in-section:has(.group)) {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  }
+  .stack > :global(.fade-in-section.is-visible:has(.group)) {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  /* Right card: slide in from right */
+  .stack > :global(.fade-in-section:has(.tasks-wrapper)) {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  }
+  .stack > :global(.fade-in-section.is-visible:has(.tasks-wrapper)) {
+    opacity: 1;
+    transform: translateX(0);
   }
 </style>
