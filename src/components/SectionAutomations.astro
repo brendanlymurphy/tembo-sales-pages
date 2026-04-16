@@ -21,17 +21,19 @@ const { prospect } = Astro.props;
   </FadeInSection>
 
   <FadeInSection>
-      <!-- Scene: autumn painting background with overlaid UI cards -->
-      <div class="am-scene">
-        <!-- Stack label top-left -->
-        <div class="am-stack-label">Stack</div>
+    <!-- Stack container: Locofy .stack CSS -->
+    <div class="am-stack">
+      <!-- Background image: Locofy .gatheringAutumnFlowers2012Icon CSS -->
+      <img class="am-autumn-bg" src="/images/autumn.jpg" alt="" />
 
-        <!-- Bottom fog overlay -->
-        <div class="am-fog-bottom"></div>
+      <!-- Bottom blur overlay: Locofy .stackChild CSS -->
+      <div class="am-blur-bottom"></div>
 
-        <!-- ===== LEFT CARD: Automations list ===== -->
-        <div class="am-card-left" data-anim-step="1" data-anim-type="slide-left">
-          <div class="am-card-left-inner">
+      <!-- ===== LEFT CARD: Automations list ===== -->
+      <!-- Locofy .group (positioning) + .automationsIcon (shadow/radius) -->
+      <div class="am-group" data-anim-step="1" data-anim-type="slide-left">
+        <div class="am-automations-card">
+          <div class="am-card-inner">
             <!-- Column headers -->
             <div class="am-head-row">
               <div class="am-col-main">
@@ -190,138 +192,139 @@ const { prospect } = Astro.props;
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- ===== RIGHT CARD: Execution Rules ===== -->
-        <div class="am-card-right" data-anim-step="2" data-anim-type="slide-right">
-          <div class="am-er-inner">
-            <!-- Header -->
-            <div class="am-er-head">
-              <div class="am-er-title-block">
-                <div class="am-er-title">Execution Rules</div>
-                <div class="am-er-subtitle">Configure your execution rules</div>
+      <!-- ===== RIGHT CARD: Execution Rules ===== -->
+      <!-- Locofy .stackIcon CSS -->
+      <div class="am-exec-rules" data-anim-step="2" data-anim-type="slide-right">
+        <div class="am-er-inner">
+          <!-- Header -->
+          <div class="am-er-head">
+            <div class="am-er-title-block">
+              <div class="am-er-title">Execution Rules</div>
+              <div class="am-er-subtitle">Configure your execution rules</div>
+            </div>
+            <div class="am-er-tabs">
+              <div class="am-er-tab">Schedules</div>
+              <div class="am-er-tab am-er-tab-active">Triggers</div>
+              <div class="am-er-tab">Runs</div>
+            </div>
+          </div>
+
+          <!-- Body -->
+          <div class="am-er-body">
+            <!-- Stat boxes -->
+            <div class="am-er-stats" data-anim-step="8">
+              <div class="am-er-stat-box">
+                <div class="am-er-stat-label">Next execution</div>
+                <div class="am-er-stat-value">In 12 hours</div>
               </div>
-              <div class="am-er-tabs">
-                <div class="am-er-tab">Schedules</div>
-                <div class="am-er-tab am-er-tab-active">Triggers</div>
-                <div class="am-er-tab">Runs</div>
+              <div class="am-er-stat-box">
+                <div class="am-er-stat-label">Runs in the last 7 days</div>
+                <div class="am-er-stat-value">8 runs</div>
               </div>
             </div>
 
-            <!-- Body -->
-            <div class="am-er-body">
-              <!-- Stat boxes -->
-              <div class="am-er-stats" data-anim-step="8">
-                <div class="am-er-stat-box">
-                  <div class="am-er-stat-label">Next execution</div>
-                  <div class="am-er-stat-value">In 12 hours</div>
+            <!-- Schedules card -->
+            <div class="am-er-sched-card" data-anim-step="9">
+              <div class="am-er-sched-head">
+                <div class="am-er-sched-label">
+                  <span>Schedules</span>
+                  <span class="am-er-badge">3</span>
                 </div>
-                <div class="am-er-stat-box">
-                  <div class="am-er-stat-label">Runs in the last 7 days</div>
-                  <div class="am-er-stat-value">8 runs</div>
+                <div class="am-er-add-btn">
+                  <svg width="9" height="8" viewBox="0 0 10 10" fill="none"><rect x="1" y="4.4" width="8" height="1.2" rx="0.6" fill="rgba(0,0,0,0.40)"/><rect x="4.4" y="1" width="1.2" height="8" rx="0.6" fill="rgba(0,0,0,0.40)"/></svg>
+                  <span>Add schedules</span>
                 </div>
               </div>
 
-              <!-- Schedules card -->
-              <div class="am-er-sched-card" data-anim-step="9">
-                <div class="am-er-sched-head">
-                  <div class="am-er-sched-label">
-                    <span>Schedules</span>
-                    <span class="am-er-badge">3</span>
-                  </div>
-                  <div class="am-er-add-btn">
-                    <svg width="9" height="8" viewBox="0 0 10 10" fill="none"><rect x="1" y="4.4" width="8" height="1.2" rx="0.6" fill="rgba(0,0,0,0.40)"/><rect x="4.4" y="1" width="1.2" height="8" rx="0.6" fill="rgba(0,0,0,0.40)"/></svg>
-                    <span>Add schedules</span>
-                  </div>
+              <!-- Schedule 1 -->
+              <div class="am-er-sched-item" data-anim-step="10">
+                <div class="am-er-sched-row">
+                  <svg class="am-er-chev" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M3.5 4L5 6L6.5 4" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="am-er-freq">Weekly on Monday at 9:00am</span>
+                  <svg class="am-er-arrow" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M4 3L6.5 5.5L4 8" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </div>
-
-                <!-- Schedule 1 -->
-                <div class="am-er-sched-item" data-anim-step="10">
-                  <div class="am-er-sched-row">
-                    <svg class="am-er-chev" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M3.5 4L5 6L6.5 4" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    <span class="am-er-freq">Weekly on Monday at 9:00am</span>
-                    <svg class="am-er-arrow" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M4 3L6.5 5.5L4 8" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </div>
-                  <div class="am-er-detail">
-                    <div class="am-er-detail-grid">
-                      <div class="am-er-detail-col am-er-detail-labels">
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Status</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Next run</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Last run</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Created by</span></div>
-                      </div>
-                      <div class="am-er-detail-col am-er-detail-vals">
-                        <div class="am-er-detail-cell"><span class="am-er-status-badge">Active</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-dt">Mon, Dec 15, 2025 at 09:00 AM</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-dt">-</span></div>
-                        <div class="am-er-detail-cell am-er-created-cell">
-                          <span class="am-er-created-prefix">2 months ago by</span>
-                          <span class="am-er-creator">
-                            <span class="am-er-avatar"></span>
-                            <span class="am-er-creator-name">{prospect.firstName}</span>
-                          </span>
-                        </div>
+                <div class="am-er-detail">
+                  <div class="am-er-detail-grid">
+                    <div class="am-er-detail-col am-er-detail-labels">
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Status</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Next run</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Last run</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Created by</span></div>
+                    </div>
+                    <div class="am-er-detail-col am-er-detail-vals">
+                      <div class="am-er-detail-cell"><span class="am-er-status-badge">Active</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-dt">Mon, Dec 15, 2025 at 09:00 AM</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-dt">-</span></div>
+                      <div class="am-er-detail-cell am-er-created-cell">
+                        <span class="am-er-created-prefix">2 months ago by</span>
+                        <span class="am-er-creator">
+                          <span class="am-er-avatar"></span>
+                          <span class="am-er-creator-name">{prospect.firstName}</span>
+                        </span>
                       </div>
                     </div>
                   </div>
                 </div>
+              </div>
 
-                <!-- Schedule 2 -->
-                <div class="am-er-sched-item" data-anim-step="11">
-                  <div class="am-er-sched-row">
-                    <svg class="am-er-chev" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M3.5 4L5 6L6.5 4" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    <span class="am-er-freq">Monthly on the 4th at 7:30am</span>
-                    <svg class="am-er-arrow" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M4 3L6.5 5.5L4 8" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </div>
-                  <div class="am-er-detail">
-                    <div class="am-er-detail-grid">
-                      <div class="am-er-detail-col am-er-detail-labels">
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Status</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Next run</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Last run</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Created by</span></div>
-                      </div>
-                      <div class="am-er-detail-col am-er-detail-vals">
-                        <div class="am-er-detail-cell"><span class="am-er-status-badge">Active</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-dt">Thu, Dec 4, 2025 at 07:30 AM</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-dt">Tue, Nov 4, 2025 at 07:34 AM</span></div>
-                        <div class="am-er-detail-cell am-er-created-cell">
-                          <span class="am-er-created-prefix">2 months ago by</span>
-                          <span class="am-er-creator">
-                            <span class="am-er-avatar"></span>
-                            <span class="am-er-creator-name">Darren Baldwin</span>
-                          </span>
-                        </div>
+              <!-- Schedule 2 -->
+              <div class="am-er-sched-item" data-anim-step="11">
+                <div class="am-er-sched-row">
+                  <svg class="am-er-chev" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M3.5 4L5 6L6.5 4" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="am-er-freq">Monthly on the 4th at 7:30am</span>
+                  <svg class="am-er-arrow" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M4 3L6.5 5.5L4 8" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="am-er-detail">
+                  <div class="am-er-detail-grid">
+                    <div class="am-er-detail-col am-er-detail-labels">
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Status</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Next run</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Last run</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Created by</span></div>
+                    </div>
+                    <div class="am-er-detail-col am-er-detail-vals">
+                      <div class="am-er-detail-cell"><span class="am-er-status-badge">Active</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-dt">Thu, Dec 4, 2025 at 07:30 AM</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-dt">Tue, Nov 4, 2025 at 07:34 AM</span></div>
+                      <div class="am-er-detail-cell am-er-created-cell">
+                        <span class="am-er-created-prefix">2 months ago by</span>
+                        <span class="am-er-creator">
+                          <span class="am-er-avatar"></span>
+                          <span class="am-er-creator-name">Darren Baldwin</span>
+                        </span>
                       </div>
                     </div>
                   </div>
                 </div>
+              </div>
 
-                <!-- Schedule 3 -->
-                <div class="am-er-sched-item" data-anim-step="12">
-                  <div class="am-er-sched-row">
-                    <svg class="am-er-chev" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M3.5 4L5 6L6.5 4" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    <span class="am-er-freq">Daily at 8:00am</span>
-                    <svg class="am-er-arrow" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M4 3L6.5 5.5L4 8" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </div>
-                  <div class="am-er-detail">
-                    <div class="am-er-detail-grid">
-                      <div class="am-er-detail-col am-er-detail-labels">
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Status</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Next Run</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Last run</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-col-label">Created by</span></div>
-                      </div>
-                      <div class="am-er-detail-col am-er-detail-vals">
-                        <div class="am-er-detail-cell"><span class="am-er-status-badge">Active</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-dt">Tomorrow at 08:00 AM</span></div>
-                        <div class="am-er-detail-cell"><span class="am-er-dt">Mon, Dec 2, 2025 at 08:31 AM</span></div>
-                        <div class="am-er-detail-cell am-er-created-cell">
-                          <span class="am-er-created-prefix">2 months ago by</span>
-                          <span class="am-er-creator">
-                            <span class="am-er-avatar"></span>
-                            <span class="am-er-creator-name">{prospect.firstName}</span>
-                          </span>
-                        </div>
+              <!-- Schedule 3 -->
+              <div class="am-er-sched-item" data-anim-step="12">
+                <div class="am-er-sched-row">
+                  <svg class="am-er-chev" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M3.5 4L5 6L6.5 4" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="am-er-freq">Daily at 8:00am</span>
+                  <svg class="am-er-arrow" width="10" height="9" viewBox="0 0 10 10" fill="none"><path d="M4 3L6.5 5.5L4 8" stroke="rgba(0,0,0,0.40)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <div class="am-er-detail">
+                  <div class="am-er-detail-grid">
+                    <div class="am-er-detail-col am-er-detail-labels">
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Status</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Next Run</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Last run</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-col-label">Created by</span></div>
+                    </div>
+                    <div class="am-er-detail-col am-er-detail-vals">
+                      <div class="am-er-detail-cell"><span class="am-er-status-badge">Active</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-dt">Tomorrow at 08:00 AM</span></div>
+                      <div class="am-er-detail-cell"><span class="am-er-dt">Mon, Dec 2, 2025 at 08:31 AM</span></div>
+                      <div class="am-er-detail-cell am-er-created-cell">
+                        <span class="am-er-created-prefix">2 months ago by</span>
+                        <span class="am-er-creator">
+                          <span class="am-er-avatar"></span>
+                          <span class="am-er-creator-name">{prospect.firstName}</span>
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -331,85 +334,96 @@ const { prospect } = Astro.props;
           </div>
         </div>
       </div>
+
+      <!-- Top blur overlay: Locofy .stackItem CSS -->
+      <div class="am-blur-top"></div>
+    </div>
   </FadeInSection>
 </section>
 
 <style>
   /* ================================================================
-     Automations Section — Autumn painting + floating UI cards
-     Layout derived from src/reference/03-automations/mockup.svg
+     Automations Section — Rebuilt from Locofy export
+     CSS values from: src/reference/03-automations/stack.module.css
      Visual reference: src/reference/03-automations/mockup.png
      ================================================================ */
 
-  /* Scene: the autumn painting background with rounded corners.
-     All cards and fog overlays are absolutely positioned children.
-     overflow:hidden clips cards at rounded borders for the
-     "breaking out of the frame" effect. */
-  .am-scene {
+  /* Locofy .stack — outer container */
+  .am-stack {
+    width: 100%;
+    height: 400px;
     position: relative;
-    width: 770px;
-    height: 440px;
-    background: url('/images/autumn.jpg') center / cover no-repeat;
-    overflow: hidden;
+    box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.04), 0px 0px 2px rgba(0, 0, 0, 0.06), 0px 0px 1px rgba(0, 0, 0, 0.1);
     border-radius: 20px;
+    background-color: #fff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+    box-sizing: border-box;
+    isolation: isolate;
+    gap: 8px;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    perspective: 1200px;
-    transform-style: preserve-3d;
   }
 
-  /* Stack label in top-left corner of the painting */
-  .am-stack-label {
+  /* Locofy .gatheringAutumnFlowers2012Icon — autumn painting background */
+  .am-autumn-bg {
+    width: 830px;
     position: absolute;
-    top: 14px;
-    left: 18px;
-    color: rgba(255, 255, 255, 0.75);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-    z-index: 1;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    margin: 0 !important;
+    top: -25px;
+    left: -31px;
+    max-height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    flex-shrink: 0;
   }
 
-  /* Bottom fog: white blur that transitions painting to white at the bottom.
-     Matches mockup.html: left:-127, top:246, width:922, height:411, blur:36px */
-  .am-fog-bottom {
-    position: absolute;
-    left: -127px;
-    top: 246px;
+  /* Locofy .stackChild — bottom blur overlay (white fog) */
+  .am-blur-bottom {
     width: 922px;
     height: 411px;
-    background: white;
-    filter: blur(36px);
-    pointer-events: none;
+    position: absolute;
+    margin: 0 !important;
+    top: 246px;
+    left: -127px;
+    filter: blur(72px);
     z-index: 1;
+    flex-shrink: 0;
+    background: white;
   }
 
-  /* ===== LEFT CARD: Automations table =====
-     Frosted glass wrapper containing the white inner card.
-     Positioned near the left edge so the -5deg rotation causes
-     the bottom-left to clip against the scene's rounded corner.
-     Matches mockup.svg: ~478x227, transform at ~(8,156) in 706-wide container.
-     Scaled to 770px scene: ~left:8, top:170, width:520 */
-  .am-card-left {
+  /* Locofy .group — Automations card positioning container */
+  .am-group {
+    width: 530.6px;
+    height: 259.6px;
     position: absolute;
-    left: 8px;
-    top: 170px;
-    width: 520px;
+    margin: 0 !important;
+    top: 117.58px;
+    left: calc(50% - 345.26px);
     z-index: 2;
-    padding: 8px;
-    transform: rotateY(5deg) rotateX(2deg);
-    transform-origin: center center;
-    background: rgba(0, 0, 0, 0.04);
+    flex-shrink: 0;
+  }
+
+  /* Locofy .automationsIcon — Automations card with Figma shadow */
+  .am-automations-card {
+    position: absolute;
+    top: 0px;
+    left: calc(50% - 265.3px);
+    box-shadow: 0px 313.5123596191406px 88.14px rgba(0, 0, 0, 0), 0px 200.82643127441406px 80.33px rgba(0, 0, 0, 0.01), 0px 50.206607818603516px 50.21px rgba(0, 0, 0, 0.09), 0px 12.272724151611328px 27.89px rgba(0, 0, 0, 0.1);
     border-radius: 24px;
+    width: 530.6px;
+    height: 259.6px;
+    overflow: hidden;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.04);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
-    box-shadow:
-      0 12px 28px rgba(0, 0, 0, 0.12),
-      0 50px 50px rgba(0, 0, 0, 0.09),
-      0 112px 68px rgba(0, 0, 0, 0.05);
   }
 
-  .am-card-left-inner {
+  /* Inner white card within the glass wrapper */
+  .am-card-inner {
     background: white;
     border-radius: 16px;
     box-shadow:
@@ -418,6 +432,39 @@ const { prospect } = Astro.props;
       0 0 3.2px rgba(0, 0, 0, 0.04);
     overflow: hidden;
   }
+
+  /* Locofy .stackIcon — Execution Rules card */
+  .am-exec-rules {
+    width: 396.2px;
+    height: 453.8px;
+    margin: 0 !important;
+    position: absolute;
+    top: 44.39px;
+    left: calc(50% + 13.96px);
+    box-shadow: -75px 263px 77px rgba(0, 0, 0, 0), -48px 169px 70px rgba(0, 0, 0, 0.01), -27px 95px 59px rgba(0, 0, 0, 0.04), -12px 42px 44px rgba(0, 0, 0, 0.07), -3px 11px 24px rgba(0, 0, 0, 0.08);
+    border-radius: 12.8px;
+    z-index: 3;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  /* Locofy .stackItem — top blur overlay (decorative haze) */
+  .am-blur-top {
+    width: 941.1px;
+    height: 727.4px;
+    position: absolute;
+    margin: 0 !important;
+    top: -60.18px;
+    left: -86px;
+    filter: blur(72px);
+    z-index: 4;
+    flex-shrink: 0;
+    pointer-events: none;
+    background: white;
+    opacity: 0.06;
+  }
+
+  /* ===== Automations card internal styles ===== */
 
   /* Column header row */
   .am-head-row {
@@ -499,7 +546,6 @@ const { prospect } = Astro.props;
     border-radius: 9.60px;
   }
 
-  /* Status icons: green circle-check (#0F8A1B) or orange warning (#DF750C) */
   .am-status-icon {
     width: 16px;
     height: 16px;
@@ -535,8 +581,7 @@ const { prospect } = Astro.props;
     margin: 0 4px;
   }
 
-  /* Integration icons: brand-colored rounded squares.
-     Sized to match mockup.svg icon dimensions (~20x17px). */
+  /* Integration icons */
   .am-int-group {
     display: flex;
     align-items: center;
@@ -578,27 +623,7 @@ const { prospect } = Astro.props;
     height: 50%;
   }
 
-  /* ===== RIGHT CARD: Execution Rules =====
-     Absolutely positioned to overlap with the left card.
-     Matches mockup.svg: ~293x543 at (367,68) in 706-wide container.
-     Scaled to 770px: left:~400, top:~74, width:~320.
-     Using mockup.html dimensions (363px) for width. */
-  .am-card-right {
-    position: absolute;
-    left: 390px;
-    top: 74px;
-    width: 363px;
-    z-index: 3;
-    transform: rotateY(-5deg) rotateX(2deg);
-    transform-origin: center center;
-    overflow: hidden;
-    border-radius: 12.80px;
-    box-shadow:
-      -3px 11px 24px rgba(0, 0, 0, 0.10),
-      -12px 42px 44px rgba(0, 0, 0, 0.08),
-      -27px 95px 59px rgba(0, 0, 0, 0.05),
-      -48px 169px 70px rgba(0, 0, 0, 0.02);
-  }
+  /* ===== Execution Rules card internal styles ===== */
 
   .am-er-inner {
     background: white;
@@ -606,7 +631,6 @@ const { prospect } = Astro.props;
     outline: 0.64px solid rgba(0, 0, 0, 0.08);
   }
 
-  /* Header: title + tabs */
   .am-er-head {
     display: flex;
     align-items: center;
