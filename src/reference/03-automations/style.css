@@ -1,0 +1,466 @@
+.stack {
+    background-color: var(--theme-surface-raised);
+    overflow: hidden;
+    width: 100%;
+    min-width: 706px;
+    min-height: 400px;
+    position: relative;
+}
+
+.stack .gathering-autumn {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 706px;
+    height: 400px;
+    aspect-ratio: 1.84;
+    object-fit: cover;
+}
+
+.stack .ellipse {
+    top: 174px;
+    height: 226px;
+    position: absolute;
+    left: 0;
+    width: 706px;
+}
+
+.stack .group {
+    position: absolute;
+    top: 118px;
+    left: calc(50.00% - 345px);
+    width: 531px;
+    height: 260px;
+}
+
+.stack .automations {
+    display: flex;
+    flex-direction: column;
+    width: 478px;
+    align-items: center;
+    padding: 8px;
+    position: relative;
+    top: 16px;
+    left: calc(50.00% - 239px);
+    background-color: var(--theme-surface-card);
+    border-radius: 24px;
+    overflow: hidden;
+    transform: rotate(-4.64deg);
+    box-shadow:
+        0px 12.27px 27.89px #0000001a,
+        0px 50.21px 50.21px #00000017,
+        0px 200.83px 80.33px #00000003,
+        0px 313.51px 88.14px transparent;
+    backdrop-filter: blur(6px) brightness(100%);
+    -webkit-backdrop-filter: blur(6px) brightness(100%);
+}
+
+.stack .div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9.6px;
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+}
+
+.stack .div-2 {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+    background-color: var(--theme-surface-raised);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow:
+        0px 0px 0.8px #0000001a,
+        0px 0px 1.6px #0000000f,
+        0px 0px 3.2px #0000000a;
+}
+
+.stack .table {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 6.4px 6.4px 0px 9.6px;
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+}
+
+.stack .column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    flex: 1;
+    flex-grow: 1;
+}
+
+.stack .cell {
+    align-items: flex-start;
+    padding: 3.2px 6.4px;
+    width: 100%;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4.8px;
+    position: relative;
+    align-self: stretch;
+}
+
+.stack .div-3 {
+    display: flex;
+    gap: 3.2px;
+    align-self: stretch;
+    width: 100%;
+    align-items: center;
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.stack .column-title {
+    position: relative;
+    display: -webkit-box;
+    align-items: center;
+    justify-content: flex-end;
+    width: fit-content;
+    margin-top: -0.8px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: var(--theme-text-weak);
+    font-size: 10.4px;
+    text-align: right;
+    letter-spacing: -0.16px;
+    line-height: 12.8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+}
+
+.stack .cell-2 {
+    width: 235.2px;
+    align-items: flex-end;
+    padding: 3.2px 0px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4.8px;
+    position: relative;
+    align-self: stretch;
+}
+
+.stack .column-cell {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3.2px;
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+}
+
+.stack .cell-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 76.8px;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+}
+
+.stack .cell-3 {
+    align-items: flex-start;
+    padding: 3.2px 0px;
+    width: 100%;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4.8px;
+    position: relative;
+    align-self: stretch;
+}
+
+.stack .div-4 {
+    display: inline-flex;
+    gap: 6.4px;
+    padding: 0px 0px 0px 6.4px;
+    align-items: center;
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.stack .dot-grid {
+    position: relative;
+    width: 22.4px;
+    height: 12.8px;
+    overflow: hidden;
+    opacity: 0;
+}
+
+.stack .vector {
+    position: absolute;
+    width: 2022.98%;
+    height: 1439.33%;
+    top: -1339.33%;
+    left: -1922.98%;
+    transform: rotate(4.64deg);
+}
+
+.stack .task-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 3.2px;
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+}
+
+.stack .workflows-table-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 6.4px 6.4px 6.4px 4.8px;
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+    background-color: var(--theme-interactive-state-enabled);
+    border-radius: 9.6px;
+}
+
+.stack .div-5 {
+    display: flex;
+    align-items: center;
+    gap: 6.4px;
+    position: relative;
+    flex: 1;
+    align-self: stretch;
+    flex-grow: 1;
+}
+
+.stack .status {
+    flex: 0 0 auto;
+    position: relative;
+    margin-top: -0.42px;
+    margin-bottom: -0.42px;
+    margin-left: -1.87px;
+    transform: rotate(4.64deg);
+}
+
+.stack .task-description {
+    position: relative;
+    display: -webkit-box;
+    align-items: center;
+    width: fit-content;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: var(--theme-text-title);
+    font-size: 10.4px;
+    letter-spacing: -0.16px;
+    line-height: 12.8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+}
+
+.stack .container {
+    display: inline-flex;
+    gap: 6.4px;
+    align-self: stretch;
+    align-items: center;
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.stack .task-icon-container {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    align-self: stretch;
+    flex: 0 0 auto;
+}
+
+.stack .github-icon {
+    position: relative;
+    width: 19.73px;
+    height: 16.84px;
+    margin-left: -1.87px;
+    transform: rotate(4.64deg);
+}
+
+.stack .img {
+    position: relative;
+    width: 19.73px;
+    height: 16.84px;
+    margin-right: -1.87px;
+    margin-left: -6.4px;
+    transform: rotate(4.64deg);
+}
+
+.stack .timestamp {
+    position: relative;
+    display: -webkit-box;
+    align-items: center;
+    justify-content: flex-end;
+    width: 76.8px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: var(--theme-text-weak);
+    font-size: 10.4px;
+    text-align: right;
+    letter-spacing: -0.16px;
+    line-height: 12.8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+}
+
+.stack .icon-button {
+    display: flex;
+    width: 19.2px;
+    height: 19.2px;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background-color: var(--theme-interactive-state-enabled);
+    border-radius: 4.8px;
+    overflow: hidden;
+}
+
+.stack .dot-grid-x {
+    position: relative;
+    width: 15.79px;
+    height: 13.47px;
+    transform: rotate(4.64deg);
+}
+
+.stack .divider {
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    height: 1px;
+    background-color: var(--theme-border-default);
+    border-radius: 799.2px;
+}
+
+.stack .status-2 {
+    width: 19.73px;
+    height: 16.84px;
+    position: relative;
+    margin-top: -0.42px;
+    margin-bottom: -0.42px;
+    margin-left: -1.87px;
+    transform: rotate(4.64deg);
+}
+
+.stack .slack-icon {
+    position: relative;
+    width: 19.73px;
+    height: 16.84px;
+    margin-left: -6.4px;
+    transform: rotate(4.64deg);
+}
+
+.stack .img-2 {
+    position: relative;
+    width: 19.73px;
+    height: 16.84px;
+    margin-left: -1.87px;
+    margin-right: -1.87px;
+    transform: rotate(4.64deg);
+}
+
+.stack .text-wrapper {
+    opacity: 0;
+    position: relative;
+    display: -webkit-box;
+    align-items: center;
+    justify-content: flex-end;
+    width: 76.8px;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: var(--theme-text-weak);
+    font-size: 10.4px;
+    text-align: right;
+    letter-spacing: -0.16px;
+    line-height: 12.8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+}
+
+.stack .p {
+    position: relative;
+    display: -webkit-box;
+    align-items: center;
+    flex: 1;
+    font-family: "Inter-Medium", Helvetica;
+    font-weight: 500;
+    color: var(--theme-text-title);
+    font-size: 10.4px;
+    letter-spacing: -0.16px;
+    line-height: 12.8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+}
+
+.stack .tasks-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 292px;
+    height: 443px;
+    align-items: center;
+    position: absolute;
+    top: 50px;
+    left: calc(50.00% + 66px);
+    border-radius: 12.8px;
+    overflow: hidden;
+    border: 0.64px solid;
+    border-color: var(--theme-border-strong);
+    transform: rotate(-4.64deg);
+    box-shadow:
+        -3px 11px 24px #00000014,
+        -12px 42px 44px #00000012,
+        -27px 95px 59px #0000000a,
+        -48px 169px 70px #00000003,
+        -75px 263px 77px transparent;
+}
+
+.stack .tasks {
+    position: relative;
+    align-self: stretch;
+    width: 100%;
+    flex: 0 0 auto;
+    margin-top: -7.7px;
+    margin-left: -47.81px;
+    transform: rotate(4.64deg);
+}
+
+.stack .ellipse-2 {
+    top: 0;
+    height: 400px;
+    position: absolute;
+    left: 0;
+    width: 706px;
+}
