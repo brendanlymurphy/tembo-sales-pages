@@ -358,6 +358,14 @@
     transform: translateX(0) translateY(0);
   }
 
+  /* Slide-left variant — cards that enter from left */
+  [data-anim-step][data-anim-type="slide-left"] {
+    transform: translateX(-20px) translateY(0);
+  }
+  [data-anim-step][data-anim-type="slide-left"].step-active {
+    transform: translateX(0) translateY(0);
+  }
+
   /* Grow-bar variant — chart bars that grow from bottom */
   [data-anim-step][data-anim-type="grow"] {
     transform: scaleY(0);
