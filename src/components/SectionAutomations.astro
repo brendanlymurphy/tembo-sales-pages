@@ -410,6 +410,8 @@ const avatarUrl = prospect.profileImageUrl || '';
     min-width: 706px;
     min-height: 400px;
     position: relative;
+    perspective: 1200px;
+    transform-style: preserve-3d;
   }
 
   .stack .gathering-autumn {
@@ -450,7 +452,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     background-color: var(--theme-surface-card);
     border-radius: 24px;
     overflow: hidden;
-    transform: rotate(-4.64deg);
+    transform: perspective(1200px) rotateY(5deg) rotateX(2deg) rotate(-4.64deg);
     box-shadow:
         0px 12.27px 27.89px #0000001a,
         0px 50.21px 50.21px #00000017,
@@ -460,7 +462,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     -webkit-backdrop-filter: blur(6px) brightness(100%);
   }
 
-  .stack .div {
+  .stack .automations .div {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -471,7 +473,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     flex: 0 0 auto;
   }
 
-  .stack .div-2 {
+  .stack .automations .div-2 {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -488,7 +490,7 @@ const avatarUrl = prospect.profileImageUrl || '';
         0px 0px 3.2px #0000000a;
   }
 
-  .stack .table {
+  .stack .automations .table {
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -499,7 +501,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     flex: 0 0 auto;
   }
 
-  .stack .column {
+  .stack .automations .column {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -508,7 +510,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     flex-grow: 1;
   }
 
-  .stack .cell {
+  .stack .automations .cell {
     align-items: flex-start;
     padding: 3.2px 6.4px;
     width: 100%;
@@ -521,7 +523,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     align-self: stretch;
   }
 
-  .stack .div-3 {
+  .stack .automations .div-3 {
     display: flex;
     gap: 3.2px;
     align-self: stretch;
@@ -531,7 +533,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     flex: 0 0 auto;
   }
 
-  .stack .column-title {
+  .stack .automations .column-title {
     position: relative;
     display: -webkit-box;
     align-items: center;
@@ -552,7 +554,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     -webkit-box-orient: vertical;
   }
 
-  .stack .cell-2 {
+  .stack .automations .cell-2 {
     width: 235.2px;
     align-items: flex-end;
     padding: 3.2px 0px;
@@ -564,7 +566,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     align-self: stretch;
   }
 
-  .stack .column-cell {
+  .stack .automations .column-cell {
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -575,7 +577,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     flex: 0 0 auto;
   }
 
-  .stack .cell-wrapper {
+  .stack .automations .cell-wrapper {
     display: flex;
     flex-direction: column;
     width: 76.8px;
@@ -584,7 +586,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     position: relative;
   }
 
-  .stack .cell-3 {
+  .stack .automations .cell-3 {
     align-items: flex-start;
     padding: 3.2px 0px;
     width: 100%;
@@ -597,7 +599,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     align-self: stretch;
   }
 
-  .stack .div-4 {
+  .stack .automations .div-4 {
     display: inline-flex;
     gap: 6.4px;
     padding: 0px 0px 0px 6.4px;
@@ -606,7 +608,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     flex: 0 0 auto;
   }
 
-  .stack .dot-grid {
+  .stack .automations .dot-grid {
     position: relative;
     width: 22.4px;
     height: 12.8px;
@@ -614,7 +616,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     opacity: 0;
   }
 
-  .stack .vector {
+  .stack .automations .vector {
     position: absolute;
     width: 2022.98%;
     height: 1439.33%;
@@ -623,7 +625,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     transform: rotate(4.64deg);
   }
 
-  .stack .task-container {
+  .stack .automations .task-container {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -634,7 +636,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     flex: 0 0 auto;
   }
 
-  .stack .workflows-table-row {
+  .stack .automations .workflows-table-row {
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -647,7 +649,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     border-radius: 9.6px;
   }
 
-  .stack .div-5 {
+  .stack .automations .div-5 {
     display: flex;
     align-items: center;
     gap: 6.4px;
@@ -657,7 +659,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     flex-grow: 1;
   }
 
-  .stack .status {
+  .stack .automations .status {
     flex: 0 0 auto;
     position: relative;
     margin-top: -0.42px;
@@ -666,9 +668,9 @@ const avatarUrl = prospect.profileImageUrl || '';
     transform: rotate(4.64deg);
   }
 
-  .stack .task-description {
+  .stack .automations .task-description {
     position: relative;
-    display: -webkit-box;
+    display: flex;
     align-items: center;
     width: fit-content;
     font-family: "Inter-Medium", Helvetica;
@@ -677,14 +679,9 @@ const avatarUrl = prospect.profileImageUrl || '';
     font-size: 10.4px;
     letter-spacing: -0.16px;
     line-height: 12.8px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
   }
 
-  .stack .container {
+  .stack .automations .container {
     display: inline-flex;
     gap: 6.4px;
     align-self: stretch;
@@ -693,7 +690,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     flex: 0 0 auto;
   }
 
-  .stack .task-icon-container {
+  .stack .automations .task-icon-container {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -702,7 +699,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     flex: 0 0 auto;
   }
 
-  .stack .github-icon {
+  .stack .automations .github-icon {
     position: relative;
     width: 19.73px;
     height: 16.84px;
@@ -710,7 +707,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     transform: rotate(4.64deg);
   }
 
-  .stack .img {
+  .stack .automations .img {
     position: relative;
     width: 19.73px;
     height: 16.84px;
@@ -719,7 +716,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     transform: rotate(4.64deg);
   }
 
-  .stack .timestamp {
+  .stack .automations .timestamp {
     position: relative;
     display: -webkit-box;
     align-items: center;
@@ -738,7 +735,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     -webkit-box-orient: vertical;
   }
 
-  .stack .icon-button {
+  .stack .automations .icon-button {
     display: flex;
     width: 19.2px;
     height: 19.2px;
@@ -750,14 +747,14 @@ const avatarUrl = prospect.profileImageUrl || '';
     overflow: hidden;
   }
 
-  .stack .dot-grid-x {
+  .stack .automations .dot-grid-x {
     position: relative;
     width: 15.79px;
     height: 13.47px;
     transform: rotate(4.64deg);
   }
 
-  .stack .divider {
+  .stack .automations .divider {
     position: relative;
     align-self: stretch;
     width: 100%;
@@ -766,7 +763,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     border-radius: 799.2px;
   }
 
-  .stack .status-2 {
+  .stack .automations .status-2 {
     width: 19.73px;
     height: 16.84px;
     position: relative;
@@ -776,7 +773,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     transform: rotate(4.64deg);
   }
 
-  .stack .slack-icon {
+  .stack .automations .slack-icon {
     position: relative;
     width: 19.73px;
     height: 16.84px;
@@ -784,7 +781,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     transform: rotate(4.64deg);
   }
 
-  .stack .img-2 {
+  .stack .automations .img-2 {
     position: relative;
     width: 19.73px;
     height: 16.84px;
@@ -793,7 +790,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     transform: rotate(4.64deg);
   }
 
-  .stack .text-wrapper {
+  .stack .automations .text-wrapper {
     opacity: 0;
     position: relative;
     display: -webkit-box;
@@ -813,9 +810,9 @@ const avatarUrl = prospect.profileImageUrl || '';
     -webkit-box-orient: vertical;
   }
 
-  .stack .p {
+  .stack .automations .p {
     position: relative;
-    display: -webkit-box;
+    display: flex;
     align-items: center;
     flex: 1;
     font-family: "Inter-Medium", Helvetica;
@@ -824,10 +821,6 @@ const avatarUrl = prospect.profileImageUrl || '';
     font-size: 10.4px;
     letter-spacing: -0.16px;
     line-height: 12.8px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
   }
 
   .stack .tasks-wrapper {
@@ -843,7 +836,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     overflow: hidden;
     border: 0.64px solid;
     border-color: var(--theme-border-strong);
-    transform: rotate(-4.64deg);
+    transform: perspective(1200px) rotateY(-5deg) rotateX(2deg) rotate(-4.64deg);
     box-shadow:
         -3px 11px 24px #00000014,
         -12px 42px 44px #00000012,
@@ -1099,6 +1092,11 @@ const avatarUrl = prospect.profileImageUrl || '';
     flex: 0 0 auto;
     display: flex;
     position: relative;
+    /* Reset properties leaked from outer .stack rule */
+    min-width: auto;
+    min-height: auto;
+    overflow: visible;
+    background-color: transparent;
   }
 
   .tasks .stack-2 {
