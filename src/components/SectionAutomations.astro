@@ -465,22 +465,25 @@ const avatarUrl = prospect.profileImageUrl || '';
     pointer-events: none;
   }
 
-  /* Soft warm cream/beige fog overlay — fades bottom of background image */
+  /* Soft warm cream/beige fog overlay — fades the bottoms of both cards
+     into the background, matching the glow effect in stack.png. Sits IN
+     FRONT of both cards (z-index 4) so the effect applies to everything. */
   .stack::after {
     content: '';
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 50%;
+    height: 55%;
     background: linear-gradient(
       to bottom,
       transparent 0%,
-      rgba(245, 240, 235, 0.25) 30%,
-      rgba(245, 240, 235, 0.6) 60%,
-      rgba(245, 240, 235, 0.9) 100%
+      rgba(245, 240, 235, 0.35) 25%,
+      rgba(245, 240, 235, 0.75) 55%,
+      rgba(245, 240, 235, 0.95) 85%,
+      rgba(245, 240, 235, 1) 100%
     );
-    z-index: 1;
+    z-index: 4;
     pointer-events: none;
   }
 
@@ -504,6 +507,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     background-color: var(--theme-surface-card);
     border-radius: 24px;
     overflow: hidden;
+    border: 0.64px solid var(--theme-border-default);
     transform: perspective(800px) rotateY(8deg) rotateX(3deg) rotate(-4.64deg);
     box-shadow:
         0px 12.27px 27.89px #0000001a,
@@ -560,6 +564,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     position: relative;
     flex: 1;
     flex-grow: 1;
+    min-width: 0;
   }
 
   .stack .automations .cell {
@@ -573,6 +578,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     gap: 4.8px;
     position: relative;
     align-self: stretch;
+    min-width: 0;
   }
 
   .stack .automations .div-3 {
@@ -583,6 +589,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     align-items: center;
     position: relative;
     flex: 0 0 auto;
+    min-width: 0;
   }
 
   .stack .automations .column-title {
@@ -607,18 +614,30 @@ const avatarUrl = prospect.profileImageUrl || '';
   }
 
   .stack .automations .cell-2 {
-    display: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 3.2px 6.4px;
+    flex: 0 0 auto;
+    width: 72px;
+    position: relative;
   }
 
   .stack .automations .column-cell {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: flex-start;
     gap: 3.2px;
     position: relative;
     align-self: stretch;
     width: 100%;
     flex: 0 0 auto;
+  }
+
+  .stack .automations .cell-2 .column-title {
+    text-align: left;
+    justify-content: flex-start;
   }
 
   .stack .automations .cell-wrapper {
@@ -691,6 +710,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     flex: 1;
     align-self: stretch;
     flex-grow: 1;
+    min-width: 0;
   }
 
   .stack .automations .status {
@@ -704,8 +724,7 @@ const avatarUrl = prospect.profileImageUrl || '';
 
   .stack .automations .task-description {
     position: relative;
-    display: flex;
-    align-items: center;
+    display: block;
     flex: 1;
     min-width: 0;
     font-family: "Inter-Medium", Helvetica;
@@ -720,19 +739,21 @@ const avatarUrl = prospect.profileImageUrl || '';
   }
 
   .stack .automations .container {
-    display: inline-flex;
+    display: flex;
     gap: 2px;
     align-self: stretch;
     align-items: center;
+    justify-content: flex-start;
     position: relative;
-    flex: 0 0 auto;
+    flex: 0 0 72px;
+    width: 72px;
     margin-left: 6px;
   }
 
   .stack .automations .task-icon-container {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     position: relative;
     align-self: stretch;
     flex: 0 0 auto;
@@ -816,9 +837,9 @@ const avatarUrl = prospect.profileImageUrl || '';
 
   .stack .automations .p {
     position: relative;
-    display: flex;
-    align-items: center;
+    display: block;
     flex: 1;
+    min-width: 0;
     font-family: "Inter-Medium", Helvetica;
     font-weight: 500;
     color: var(--theme-text-title);
@@ -839,19 +860,18 @@ const avatarUrl = prospect.profileImageUrl || '';
     position: absolute;
     top: 50px;
     left: calc(50.00% + 66px);
+    background-color: var(--theme-surface-raised);
     border-radius: 12.8px;
     overflow: hidden;
-    border: 0.64px solid;
-    border-color: var(--theme-border-strong);
-    transform: perspective(800px) rotateY(-6deg) rotateX(3deg) rotate(-4.64deg);
+    border: 0.64px solid var(--theme-border-default);
+    transform: perspective(800px) rotateY(8deg) rotateX(3deg) rotate(-4.64deg);
     box-shadow:
+        -6px 14px 28px rgba(0, 0, 0, 0.18),
+        -18px 34px 52px rgba(0, 0, 0, 0.12),
+        -32px 60px 70px rgba(0, 0, 0, 0.08),
+        -56px 110px 90px rgba(0, 0, 0, 0.05),
         0px 8px 20px rgba(0, 0, 0, 0.08),
-        0px 25px 45px rgba(0, 0, 0, 0.06),
-        -3px 11px 24px #00000014,
-        -12px 42px 44px #00000012,
-        -27px 95px 59px #0000000a,
-        -48px 169px 70px #00000003,
-        -75px 263px 77px transparent;
+        0px 25px 45px rgba(0, 0, 0, 0.06);
   }
 
   .stack .ellipse-2 {
@@ -1713,31 +1733,43 @@ const avatarUrl = prospect.profileImageUrl || '';
      FadeInSection overrides for absolute-positioned cards within .stack
      The wrapper must cover the .stack area so absolutely-positioned
      children remain correctly placed relative to .stack.
+
+     z-index layering (bottom to top) — matches stack.png reference:
+       1 — ellipse glows (background halos)
+       2 — tasks card (back) — left edge overlapped by automations; casts
+            a soft leftward shadow onto the automations card
+       3 — automations card (front) — sits atop the tasks card in the
+            overlap region so the integrations column stays visible
+       4 — bottom fog (::after) — fades both cards' bottoms into the cream
      ================================================================ */
   .stack > :global(.fade-in-section) {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    z-index: 2;
   }
   .stack > :global(.fade-in-section) > * {
     pointer-events: auto;
   }
-  /* Left card: slide in from left */
+  /* Left card (automations): slide in from left; rendered IN FRONT of
+     the tasks card so the integrations column stays visible. */
   .stack > :global(.fade-in-section:has(.group)) {
     opacity: 0;
     transform: translateX(-30px);
     transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    z-index: 3;
   }
   .stack > :global(.fade-in-section.is-visible:has(.group)) {
     opacity: 1;
     transform: translateX(0);
   }
-  /* Right card: slide in from right */
+  /* Right card (tasks): slide in from right; rendered BEHIND the
+     automations card. Its drop shadow still bleeds leftward onto the
+     automations card's right edge — the subtle haze visible in stack.png. */
   .stack > :global(.fade-in-section:has(.tasks-wrapper)) {
     opacity: 0;
     transform: translateX(30px);
     transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    z-index: 2;
   }
   .stack > :global(.fade-in-section.is-visible:has(.tasks-wrapper)) {
     opacity: 1;
