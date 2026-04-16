@@ -1,7 +1,6 @@
 ---
 import type { ProspectConfig } from '../content/prospects/_schema';
 import FadeInSection from './FadeInSection.astro';
-import MockupFrame from './MockupFrame.astro';
 
 interface Props {
   prospect: ProspectConfig;
@@ -22,7 +21,6 @@ const { prospect } = Astro.props;
   </FadeInSection>
 
   <FadeInSection>
-    <MockupFrame title="Tembo — Automations" entrance="flip-in">
       <!-- Scene: autumn painting background with overlaid UI cards -->
       <div class="am-scene">
         <!-- Stack label top-left -->
@@ -333,7 +331,6 @@ const { prospect } = Astro.props;
           </div>
         </div>
       </div>
-    </MockupFrame>
   </FadeInSection>
 </section>
 
@@ -356,6 +353,8 @@ const { prospect } = Astro.props;
     overflow: hidden;
     border-radius: 20px;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    perspective: 1200px;
+    transform-style: preserve-3d;
   }
 
   /* Stack label in top-left corner of the painting */
@@ -398,8 +397,8 @@ const { prospect } = Astro.props;
     width: 520px;
     z-index: 2;
     padding: 8px;
-    transform: rotate(-5deg);
-    transform-origin: top left;
+    transform: rotateY(5deg) rotateX(2deg);
+    transform-origin: center center;
     background: rgba(0, 0, 0, 0.04);
     border-radius: 24px;
     backdrop-filter: blur(6px);
@@ -590,8 +589,8 @@ const { prospect } = Astro.props;
     top: 74px;
     width: 363px;
     z-index: 3;
-    transform: rotate(-5deg);
-    transform-origin: top left;
+    transform: rotateY(-5deg) rotateX(2deg);
+    transform-origin: center center;
     overflow: hidden;
     border-radius: 12.80px;
     box-shadow:
