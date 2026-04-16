@@ -24,7 +24,6 @@ const avatarUrl = prospect.profileImageUrl || '';
   <div class="mockup-wrapper">
   <div class="stack" style={avatarUrl ? `--prospect-avatar-url: url('${avatarUrl}')` : ''}>
     <img class="gathering-autumn" src="/images/automations-mockup/autumn.jpg" />
-    <div class="stack-label">Stack</div>
     <img class="ellipse" src="/images/automations-mockup/ellipse-bottom.svg" />
     <FadeInSection>
       <div class="group" ><div class="automations" ><div class="div" ><div class="div-2" ><div class="table" ><div class="column" ><div class="cell" ><div class="div-3" ><div class="column-title" >Automations</div></div></div></div>
@@ -416,6 +415,7 @@ const avatarUrl = prospect.profileImageUrl || '';
      Stack style.css — Main layout styles
      ================================================================ */
   .stack {
+    background-color: var(--theme-surface-raised);
     overflow: hidden;
     width: 706px;
     height: 400px;
@@ -437,18 +437,6 @@ const avatarUrl = prospect.profileImageUrl || '';
     object-fit: cover;
   }
 
-  .stack .stack-label {
-    position: absolute;
-    top: 12px;
-    left: 16px;
-    font-family: "Inter-SemiBold", Helvetica;
-    font-weight: 600;
-    font-size: 11px;
-    color: rgba(0, 0, 0, 0.5);
-    letter-spacing: -0.1px;
-    z-index: 1;
-  }
-
   .stack .ellipse {
     top: 174px;
     height: 226px;
@@ -456,23 +444,41 @@ const avatarUrl = prospect.profileImageUrl || '';
     left: 0;
     width: 706px;
     z-index: 1;
-    opacity: 0.4;
   }
 
-  /* Soft gradient fog overlay — fades bottom of background image into page */
+  /* Soft white/cream radial glow behind cards — floating feel */
+  .stack::before {
+    content: '';
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    width: 80%;
+    height: 70%;
+    transform: translateX(-50%);
+    background: radial-gradient(
+      ellipse at 50% 50%,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 253, 248, 0.25) 40%,
+      transparent 70%
+    );
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Soft warm white/cream fog overlay — fades bottom of background image */
   .stack::after {
     content: '';
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 55%;
+    height: 50%;
     background: linear-gradient(
       to bottom,
       transparent 0%,
-      rgba(20, 20, 20, 0.25) 35%,
-      rgba(20, 20, 20, 0.6) 65%,
-      rgba(20, 20, 20, 0.85) 100%
+      rgba(255, 253, 248, 0.2) 30%,
+      rgba(255, 253, 248, 0.5) 60%,
+      rgba(255, 253, 248, 0.75) 100%
     );
     z-index: 1;
     pointer-events: none;
@@ -830,15 +836,19 @@ const avatarUrl = prospect.profileImageUrl || '';
     display: flex;
     flex-direction: column;
     width: 292px;
-    height: 370px;
+    height: 330px;
     align-items: center;
     position: absolute;
     top: 50px;
     left: calc(50.00% + 66px);
     border-radius: 12.8px;
     overflow: hidden;
+    border: 0.64px solid;
+    border-color: var(--theme-border-strong);
     transform: perspective(800px) rotateY(-6deg) rotateX(3deg) rotate(-4.64deg);
     box-shadow:
+        0px 8px 20px rgba(0, 0, 0, 0.08),
+        0px 25px 45px rgba(0, 0, 0, 0.06),
         -3px 11px 24px #00000014,
         -12px 42px 44px #00000012,
         -27px 95px 59px #0000000a,
