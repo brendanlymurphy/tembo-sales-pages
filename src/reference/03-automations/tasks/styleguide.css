@@ -1,0 +1,178 @@
+:root {
+    --body-medium-regular-font-family: "Inter", Helvetica;
+    --body-medium-regular-font-weight: 500;
+    --body-medium-regular-font-size: 14px;
+    --body-medium-regular-letter-spacing: -0.28px;
+    --body-medium-regular-line-height: 20px;
+    --body-medium-regular-font-style: normal;
+    --body-small-medium-font-family: "Inter", Helvetica;
+    --body-small-medium-font-weight: 500;
+    --body-small-medium-font-size: 13px;
+    --body-small-medium-letter-spacing: -0.20000000298023224px;
+    --body-small-medium-line-height: 16px;
+    --body-small-medium-font-style: normal;
+    --body-default-medium-font-family: "Inter", Helvetica;
+    --body-default-medium-font-weight: 500;
+    --body-default-medium-font-size: 14px;
+    --body-default-medium-letter-spacing: -0.10000000149011612px;
+    --body-default-medium-line-height: 20px;
+    --body-default-medium-font-style: normal;
+    --raised:
+        0px 0px 3px 0px rgba(0, 0, 0, 0.04), 0px 0px 2px 0px rgba(0, 0, 0, 0.1), 0px 0px 1px 0px rgba(
+            0,
+            0,
+            0,
+            0.05
+        );
+    --theme-surface-raised: var(--foundation-color-solid-base-white);
+    --theme-text-title: var(--foundation-color-overlay-darken-1400);
+    --theme-text-default: var(--foundation-color-overlay-darken-1100);
+    --theme-text-strong: var(--foundation-color-overlay-darken-1300);
+    --theme-text-category-green: var(--foundation-color-solid-green-700);
+    --theme-interactive-state-enabled: var(
+        --foundation-color-overlay-darken-none
+    );
+    --theme-surface-category-grey: var(--foundation-color-overlay-darken-200);
+    --theme-surface-card: var(--foundation-color-overlay-darken-100);
+    --theme-surface-category-green: var(--foundation-color-overlay-green-300);
+    --theme-border-default: var(--foundation-color-overlay-darken-200);
+    --theme-interactive-fill-tertiary-enabled: var(
+        --foundation-color-overlay-darken-100
+    );
+    --theme-interactive-fill-secondary-enabled: var(
+        --foundation-color-solid-base-white
+    );
+    --theme-surface-tertiary: var(--foundation-color-overlay-darken-50);
+    --foundation-color-solid-base-white: rgba(255, 255, 255, 1);
+    --foundation-unit-radius-round: 99999px;
+    --foundation-color-overlay-darken-1400: rgba(0, 0, 0, 0.92);
+    --foundation-color-overlay-darken-1100: rgba(0, 0, 0, 0.6);
+    --foundation-color-overlay-darken-1300: rgba(0, 0, 0, 0.8);
+    --foundation-color-solid-green-700: rgba(1, 113, 12, 1);
+    --foundation-color-solid-neutral-900: rgba(33, 33, 33, 1);
+    --foundation-unit-radius-300: 8px;
+    --foundation-color-overlay-darken-none: rgba(0, 0, 0, 0);
+    --foundation-color-overlay-darken-200: rgba(0, 0, 0, 0.06);
+    --foundation-color-overlay-darken-100: rgba(0, 0, 0, 0.04);
+    --foundation-color-overlay-green-300: rgba(0, 204, 21, 0.08);
+    --foundation-color-overlay-lighten-1200: rgba(255, 255, 255, 0.72);
+    --foundation-color-overlay-lighten-1300: rgba(255, 255, 255, 0.8);
+    --foundation-color-solid-green-500: rgba(37, 177, 52, 1);
+    --foundation-color-overlay-lighten-none: rgba(255, 255, 255, 0);
+    --foundation-color-overlay-darken-50: rgba(0, 0, 0, 0.02);
+    --foundation-color-overlay-lighten-200: rgba(255, 255, 255, 0.06);
+    --foundation-color-overlay-lighten-100: rgba(255, 255, 255, 0.04);
+    --foundation-color-overlay-lighten-1400: rgba(255, 255, 255, 0.92);
+    --foundation-color-overlay-lighten-300: rgba(255, 255, 255, 0.08);
+    --foundation-color-solid-neutral-800: rgba(71, 71, 71, 1);
+    --foundation-color-overlay-lighten-50: rgba(255, 255, 255, 0.02);
+    --foundation-unit-radius-200: 6px;
+    --themes-static-text-category-yellow: var(
+        --foundation-color-solid-yellow-900
+    );
+    --themes-static-text-category-green: var(--foundation-color-solid-green-900);
+    --themes-static-text-category-blue: var(--foundation-color-solid-blue-800);
+    --themes-static-text-category-neutral: var(
+        --foundation-color-solid-neutral-800-duplicate
+    );
+    --themes-static-background-sentiment-subtle-neutral: var(
+        --foundation-color-overlay-darken-200-duplicate
+    );
+    --foundation-color-solid-yellow-900: rgba(116, 80, 6, 1);
+    --foundation-color-solid-green-900: rgba(10, 92, 24, 1);
+    --foundation-color-solid-blue-800: rgba(15, 81, 138, 1);
+    --foundation-color-solid-neutral-800-duplicate: rgba(102, 102, 102, 1);
+    --foundation-unit-radius-round-duplicate: 99999px;
+    --foundation-unit-radius-100: 4px;
+    --foundation-color-solid-yellow-600: rgba(242, 166, 13, 1);
+    --foundation-color-solid-green-600: rgba(49, 196, 73, 1);
+    --foundation-color-solid-blue-500: rgba(36, 150, 249, 1);
+    --foundation-color-solid-neutral-500: rgba(178, 178, 178, 1);
+    --foundation-color-overlay-blue-400: rgba(0, 122, 229, 0.12);
+    --foundation-color-overlay-darken-200-duplicate: rgba(0, 0, 0, 0.06);
+    --foundation-color-overlay-yellow-400: rgba(255, 187, 51, 0.12);
+    --foundation-color-overlay-green-400: rgba(49, 196, 73, 0.12);
+    --foundation-color-overlay-lighten-200-duplicate: rgba(255, 255, 255, 0.06);
+}
+
+/*
+
+To enable a theme in your HTML, simply add one of the following data attributes to an HTML element, like so:
+
+<body data-theme-mode="light">
+        <!-- the rest of your content -->
+</body>
+
+You can apply the theme on any DOM node, not just the `body`
+
+*/
+
+[data-theme-mode="light"] {
+    --theme-surface-raised: var(--foundation-color-solid-base-white);
+    --theme-text-title: var(--foundation-color-overlay-darken-1400);
+    --theme-text-default: var(--foundation-color-overlay-darken-1100);
+    --theme-text-strong: var(--foundation-color-overlay-darken-1300);
+    --theme-text-category-green: var(--foundation-color-solid-green-700);
+    --theme-interactive-state-enabled: var(
+        --foundation-color-overlay-darken-none
+    );
+    --theme-surface-category-grey: var(--foundation-color-overlay-darken-200);
+    --theme-surface-card: var(--foundation-color-overlay-darken-100);
+    --theme-border-default: var(--foundation-color-overlay-darken-200);
+    --theme-interactive-fill-tertiary-enabled: var(
+        --foundation-color-overlay-darken-100
+    );
+    --theme-interactive-fill-secondary-enabled: var(
+        --foundation-color-solid-base-white
+    );
+    --theme-surface-tertiary: var(--foundation-color-overlay-darken-50);
+}
+
+[data-theme-mode="dark"] {
+    --theme-surface-raised: var(--foundation-color-solid-neutral-900);
+    --theme-text-title: var(--foundation-color-overlay-lighten-1400);
+    --theme-text-default: var(--foundation-color-overlay-lighten-1200);
+    --theme-text-strong: var(--foundation-color-overlay-lighten-1300);
+    --theme-text-category-green: var(--foundation-color-solid-green-500);
+    --theme-interactive-state-enabled: var(
+        --foundation-color-overlay-lighten-none
+    );
+    --theme-surface-category-grey: var(--foundation-color-overlay-lighten-200);
+    --theme-surface-card: var(--foundation-color-overlay-lighten-100);
+    --theme-border-default: var(--foundation-color-overlay-lighten-200);
+    --theme-interactive-fill-tertiary-enabled: var(
+        --foundation-color-overlay-lighten-300
+    );
+    --theme-interactive-fill-secondary-enabled: var(
+        --foundation-color-solid-neutral-800
+    );
+    --theme-surface-tertiary: var(--foundation-color-overlay-lighten-50);
+}
+
+[data-themes-mode="light"] {
+    --themes-static-text-category-yellow: var(
+        --foundation-color-solid-yellow-900
+    );
+    --themes-static-text-category-green: var(--foundation-color-solid-green-900);
+    --themes-static-text-category-blue: var(--foundation-color-solid-blue-800);
+    --themes-static-text-category-neutral: var(
+        --foundation-color-solid-neutral-800-duplicate
+    );
+    --themes-static-background-sentiment-subtle-neutral: var(
+        --foundation-color-overlay-darken-200-duplicate
+    );
+}
+
+[data-themes-mode="dark"] {
+    --themes-static-text-category-yellow: var(
+        --foundation-color-solid-yellow-600
+    );
+    --themes-static-text-category-green: var(--foundation-color-solid-green-600);
+    --themes-static-text-category-blue: var(--foundation-color-solid-blue-500);
+    --themes-static-text-category-neutral: var(
+        --foundation-color-solid-neutral-500
+    );
+    --themes-static-background-sentiment-subtle-neutral: var(
+        --foundation-color-overlay-lighten-200-duplicate
+    );
+}
