@@ -467,7 +467,8 @@ const avatarUrl = prospect.profileImageUrl || '';
 
   /* Soft warm cream/beige fog overlay — fades the bottoms of both cards
      into the background, matching the glow effect in stack.png. Sits IN
-     FRONT of both cards (z-index 4) so the effect applies to everything. */
+     FRONT of both cards (z-index 4) so the effect applies to everything.
+     Opacity slightly reduced so cards stay legible at the bottom. */
   .stack::after {
     content: '';
     position: absolute;
@@ -478,10 +479,10 @@ const avatarUrl = prospect.profileImageUrl || '';
     background: linear-gradient(
       to bottom,
       transparent 0%,
-      rgba(245, 240, 235, 0.35) 25%,
-      rgba(245, 240, 235, 0.75) 55%,
-      rgba(245, 240, 235, 0.95) 85%,
-      rgba(245, 240, 235, 1) 100%
+      rgba(245, 240, 235, 0.22) 30%,
+      rgba(245, 240, 235, 0.55) 60%,
+      rgba(245, 240, 235, 0.82) 85%,
+      rgba(245, 240, 235, 0.95) 100%
     );
     z-index: 4;
     pointer-events: none;
@@ -502,8 +503,8 @@ const avatarUrl = prospect.profileImageUrl || '';
     align-items: center;
     padding: 8px;
     position: relative;
-    top: 16px;
-    left: calc(50.00% - 239px);
+    top: 38px;
+    left: calc(50.00% - 300px);
     background-color: var(--theme-surface-card);
     border-radius: 24px;
     overflow: hidden;
@@ -855,23 +856,24 @@ const avatarUrl = prospect.profileImageUrl || '';
     display: flex;
     flex-direction: column;
     width: 292px;
-    height: 310px;
+    height: 440px;
     align-items: center;
     position: absolute;
-    top: 50px;
-    left: calc(50.00% + 66px);
+    top: 6px;
+    left: calc(50.00% + 80px);
     background-color: var(--theme-surface-raised);
     border-radius: 12.8px;
     overflow: hidden;
     border: 0.64px solid var(--theme-border-default);
     transform: perspective(800px) rotateY(8deg) rotateX(3deg) rotate(-4.64deg);
+    transform-origin: top center;
     box-shadow:
-        -6px 14px 28px rgba(0, 0, 0, 0.18),
-        -18px 34px 52px rgba(0, 0, 0, 0.12),
-        -32px 60px 70px rgba(0, 0, 0, 0.08),
-        -56px 110px 90px rgba(0, 0, 0, 0.05),
-        0px 8px 20px rgba(0, 0, 0, 0.08),
-        0px 25px 45px rgba(0, 0, 0, 0.06);
+        -10px 0px 20px rgba(0, 0, 0, 0.10),
+        -16px 6px 26px rgba(0, 0, 0, 0.12),
+        -28px 18px 44px rgba(0, 0, 0, 0.10),
+        -44px 38px 64px rgba(0, 0, 0, 0.07),
+        -64px 70px 90px rgba(0, 0, 0, 0.05),
+        0px 8px 20px rgba(0, 0, 0, 0.06);
   }
 
   .stack .ellipse-2 {
@@ -1736,10 +1738,10 @@ const avatarUrl = prospect.profileImageUrl || '';
 
      z-index layering (bottom to top) — matches stack.png reference:
        1 — ellipse glows (background halos)
-       2 — tasks card (back) — left edge overlapped by automations; casts
-            a soft leftward shadow onto the automations card
-       3 — automations card (front) — sits atop the tasks card in the
-            overlap region so the integrations column stays visible
+       2 — automations card (back) — sits behind the tasks card on its right;
+            its right edge gets shadow-painted by the tasks card overlap
+       3 — tasks card (front) — left edge overlaps the automations card and
+            casts a faint leftward drop shadow onto its right side
        4 — bottom fog (::after) — fades both cards' bottoms into the cream
      ================================================================ */
   .stack > :global(.fade-in-section) {
@@ -1750,26 +1752,26 @@ const avatarUrl = prospect.profileImageUrl || '';
   .stack > :global(.fade-in-section) > * {
     pointer-events: auto;
   }
-  /* Left card (automations): slide in from left; rendered IN FRONT of
-     the tasks card so the integrations column stays visible. */
+  /* Left card (automations): slide in from left; rendered BEHIND the tasks
+     card so the tasks card's leftward drop shadow lands on automations. */
   .stack > :global(.fade-in-section:has(.group)) {
     opacity: 0;
     transform: translateX(-30px);
     transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-    z-index: 3;
+    z-index: 2;
   }
   .stack > :global(.fade-in-section.is-visible:has(.group)) {
     opacity: 1;
     transform: translateX(0);
   }
-  /* Right card (tasks): slide in from right; rendered BEHIND the
-     automations card. Its drop shadow still bleeds leftward onto the
-     automations card's right edge — the subtle haze visible in stack.png. */
+  /* Right card (tasks): slide in from right; rendered IN FRONT of the
+     automations card. Its leftward drop shadow paints onto the right edge
+     of the automations card — the soft haze visible in stack.png. */
   .stack > :global(.fade-in-section:has(.tasks-wrapper)) {
     opacity: 0;
     transform: translateX(30px);
     transition: opacity 0.7s ease-out, transform 0.7s ease-out;
-    z-index: 2;
+    z-index: 3;
   }
   .stack > :global(.fade-in-section.is-visible:has(.tasks-wrapper)) {
     opacity: 1;
