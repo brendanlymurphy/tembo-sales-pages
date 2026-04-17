@@ -35,7 +35,7 @@ cat > "$CONFIG_FILE" << EOF
   "heroHeadline": "${FIRST_NAME}, scroll to see exactly how Tembo would work alongside your engineering team...",
   "heroSubtext": "We built this walkthrough specifically for ${COMPANY}.",
   "calendarStats": { "prsOpened": 14, "issuesClosed": 9, "hoursReclaimed": 23 },
-  "sections": { "how": true, "codebase": true, "multiRepo": true, "automations": true, "feedback": true, "proof": true },
+  "sections": { "how": true, "codebase": true, "multiRepo": true, "automations": true, "agentChoice": true, "feedback": true, "proof": true },
   "ctaType": "calendly",
   "ctaUrl": "${CTA_URL}",
   "ctaLabel": "Book a 15-min walkthrough",

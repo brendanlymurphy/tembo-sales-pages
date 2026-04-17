@@ -28,6 +28,7 @@ export interface ProspectConfig {
     codebase: boolean;
     multiRepo: boolean;
     automations: boolean;
+    agentChoice: boolean;
     feedback: boolean;
     proof: boolean;
   };

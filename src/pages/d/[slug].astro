@@ -6,6 +6,7 @@ import SectionHow from '../../components/SectionHow.astro';
 import SectionCodebase from '../../components/SectionCodebase.astro';
 import SectionMultiRepo from '../../components/SectionMultiRepo.astro';
 import SectionAutomations from '../../components/SectionAutomations.astro';
+import SectionAgentChoice from '../../components/SectionAgentChoice.astro';
 import SectionFeedback from '../../components/SectionFeedback.astro';
 import SectionProof from '../../components/SectionProof.astro';
 import CTA from '../../components/CTA.astro';
@@ -55,6 +56,7 @@ const sceneCount = 3
   + (p.sections.codebase ? 1 : 0)
   + (p.sections.multiRepo ? 1 : 0)
   + (p.sections.automations ? 1 : 0)
+  + (p.sections.agentChoice ? 1 : 0)
   + (p.sections.feedback ? 1 : 0)
   + (p.sections.proof ? 1 : 0);
 const heroExtraTargets = 1; // Extra snap target so hero text finishes before transition
@@ -90,6 +92,11 @@ const snapTargetCount = sceneCount + heroExtraTargets;
         {p.sections.automations && (
           <div class="scene">
             <SectionAutomations prospect={p} />
+          </div>
+        )}
+        {p.sections.agentChoice && (
+          <div class="scene">
+            <SectionAgentChoice prospect={p} />
           </div>
         )}
         {p.sections.multiRepo && (
