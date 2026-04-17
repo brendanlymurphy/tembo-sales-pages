@@ -1,0 +1,87 @@
+:root {
+    --body-default-medium-font-family: "Inter", Helvetica;
+    --body-default-medium-font-weight: 500;
+    --body-default-medium-font-size: 14px;
+    --body-default-medium-letter-spacing: -0.10000000149011612px;
+    --body-default-medium-line-height: 20px;
+    --body-default-medium-font-style: normal;
+    --theme-surface-raised: var(--foundation-color-solid-base-white);
+    --theme-text-strong: var(--foundation-color-overlay-darken-1300);
+    --theme-text-weak: var(--foundation-color-overlay-darken-900);
+    --theme-text-default: var(--foundation-color-overlay-darken-1100);
+    --theme-border-default: var(--foundation-color-overlay-darken-200);
+    --theme-interactive-state-enabled: var(
+        --foundation-color-overlay-darken-none
+    );
+    --theme-component-border-enabled: var(--foundation-color-overlay-darken-600);
+    --theme-interactive-state-hover: var(--foundation-color-overlay-darken-100);
+    --theme-interactive-fill-secondary-enabled: var(
+        --foundation-color-solid-base-white
+    );
+    --foundation-color-solid-base-white: rgba(255, 255, 255, 1);
+    --foundation-color-solid-neutral-900: rgba(33, 33, 33, 1);
+    --foundation-color-overlay-darken-1300: rgba(0, 0, 0, 0.8);
+    --foundation-color-overlay-darken-900: rgba(0, 0, 0, 0.4);
+    --foundation-color-overlay-darken-1100: rgba(0, 0, 0, 0.6);
+    --foundation-color-overlay-darken-200: rgba(0, 0, 0, 0.06);
+    --foundation-color-overlay-darken-none: rgba(0, 0, 0, 0);
+    --foundation-unit-radius-300: 8px;
+    --foundation-color-overlay-blue-300: rgba(0, 131, 245, 0.08);
+    --foundation-color-overlay-darken-600: rgba(0, 0, 0, 0.2);
+    --foundation-color-overlay-darken-100: rgba(0, 0, 0, 0.04);
+    --foundation-color-overlay-lighten-1300: rgba(255, 255, 255, 0.8);
+    --foundation-color-overlay-lighten-1000: rgba(255, 255, 255, 0.5);
+    --foundation-color-overlay-lighten-1200: rgba(255, 255, 255, 0.72);
+    --foundation-color-overlay-lighten-200: rgba(255, 255, 255, 0.06);
+    --foundation-color-overlay-lighten-none: rgba(255, 255, 255, 0);
+    --foundation-color-overlay-lighten-700: rgba(255, 255, 255, 0.24);
+    --foundation-color-overlay-lighten-300: rgba(255, 255, 255, 0.08);
+    --foundation-color-solid-neutral-800: rgba(56, 56, 56, 1);
+    --foundation-unit-size-none: 0px;
+    --foundation-unit-size-100: 4px;
+    --foundation-unit-radius-100: 4px;
+}
+
+/*
+
+To enable a theme in your HTML, simply add one of the following data attributes to an HTML element, like so:
+
+<body data-theme-mode="light">
+        <!-- the rest of your content -->
+</body>
+
+You can apply the theme on any DOM node, not just the `body`
+
+*/
+
+[data-theme-mode="light"] {
+    --theme-surface-raised: var(--foundation-color-solid-base-white);
+    --theme-text-strong: var(--foundation-color-overlay-darken-1300);
+    --theme-text-weak: var(--foundation-color-overlay-darken-900);
+    --theme-text-default: var(--foundation-color-overlay-darken-1100);
+    --theme-border-default: var(--foundation-color-overlay-darken-200);
+    --theme-interactive-state-enabled: var(
+        --foundation-color-overlay-darken-none
+    );
+    --theme-component-border-enabled: var(--foundation-color-overlay-darken-600);
+    --theme-interactive-state-hover: var(--foundation-color-overlay-darken-100);
+    --theme-interactive-fill-secondary-enabled: var(
+        --foundation-color-solid-base-white
+    );
+}
+
+[data-theme-mode="dark"] {
+    --theme-surface-raised: var(--foundation-color-solid-neutral-900);
+    --theme-text-strong: var(--foundation-color-overlay-lighten-1300);
+    --theme-text-weak: var(--foundation-color-overlay-lighten-1000);
+    --theme-text-default: var(--foundation-color-overlay-lighten-1200);
+    --theme-border-default: var(--foundation-color-overlay-lighten-200);
+    --theme-interactive-state-enabled: var(
+        --foundation-color-overlay-lighten-none
+    );
+    --theme-component-border-enabled: var(--foundation-color-overlay-lighten-700);
+    --theme-interactive-state-hover: var(--foundation-color-overlay-lighten-300);
+    --theme-interactive-fill-secondary-enabled: var(
+        --foundation-color-solid-neutral-800
+    );
+}
