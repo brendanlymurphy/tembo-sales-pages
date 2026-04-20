@@ -214,7 +214,7 @@ const { prospect } = Astro.props;
       background-color: var(--theme-surface-raised);
       overflow: hidden;
       width: 100%;
-      min-height: 500px;
+      min-height: 360px;
       position: relative;
       border-radius: 12px;
   }
@@ -248,14 +248,17 @@ const { prospect } = Astro.props;
       z-index: 2;
   }
 
-  /* Cards wrapper — centered horizontally within the full-width mockup */
+  /* Cards wrapper — centered horizontally within the full-width mockup.
+     Scaled down so the background feels proportionally wider than the cards
+     and the whole section takes less vertical space. */
   .mockup .group {
       position: relative;
-      top: 51px;
+      top: 20px;
       left: 50%;
-      transform: translateX(-50%);
       width: 435px;
-      height: 421px;
+      height: 340px;
+      transform: translateX(-50%) scale(0.78);
+      transform-origin: top center;
       z-index: 3;
   }
 
