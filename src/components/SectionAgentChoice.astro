@@ -9,20 +9,23 @@ interface Props {
 const { prospect } = Astro.props;
 ---
 
-<section class="sales-section">
-  <FadeInSection>
-    <p class="text-sm font-medium text-black/50 uppercase tracking-widest mb-3">Step 4</p>
-    <h2 class="section-headline mb-2">
-      Any agent. Any model.<br /><span class="gradient-text">Zero lock-in.</span>
-    </h2>
-    <p class="section-body mb-3 text-base">
-      Claude Code, Codex, Cursor, Amp, OpenCode — pick the right agent for each task. Switch in one click, not one migration.
-    </p>
-  </FadeInSection>
+<section class="sales-section agent-choice-section">
+  <div class="agent-choice-layout">
+    <FadeInSection>
+      <div class="agent-choice-text">
+        <p class="text-sm font-medium text-black/50 uppercase tracking-widest mb-3">Step 4</p>
+        <h2 class="section-headline mb-2">
+          Any agent. Any model.<br /><span class="gradient-text">Zero lock-in.</span>
+        </h2>
+        <p class="section-body mb-3 text-base">
+          Claude Code, Codex, Cursor, Amp, OpenCode — pick the right agent for each task. Switch in one click, not one migration.
+        </p>
+      </div>
+    </FadeInSection>
 
-  <FadeInSection>
-    <div class="agent-choice-wrapper">
-      <div class="mockup" ><img class="landscape-by-the" src="/images/agent-choice-mockup/background-painting.jpg" />
+    <FadeInSection>
+      <div class="agent-choice-wrapper">
+        <div class="mockup" ><img class="landscape-by-the" src="/images/agent-choice-mockup/background-painting.jpg" />
 <div class="group" ><div class="frame" ><div class="div" ><div class="icon-wrapper" ><img class="img" src="/images/agent-choice-mockup/Anthropic-top-icon.svg" /></div>
 <div class="claude-wrapper" ><img class="img" src="/images/agent-choice-mockup/claude-top-icon.svg" /></div></div>
 <div class="frame-2" ><div class="task-title" >Claude Code: Opus 4.7</div>
@@ -105,8 +108,9 @@ const { prospect } = Astro.props;
 <div class="stack-wrapper" ><div class="frame-wrapper" ><div class="frame-5" ><div class="text-wrapper-4" >Deepseek R1</div></div></div></div></div>
 <div class="stack-2" ><img class="model-icon" src="/images/agent-choice-mockup/chatgpt.svg" />
 <div class="stack-wrapper" ><div class="frame-wrapper" ><div class="frame-5" ><div class="text-wrapper-4" >Deepseek V3.1</div></div></div></div></div></div></div></div></div></div></div>
-    </div>
-  </FadeInSection>
+      </div>
+    </FadeInSection>
+  </div>
 </section>
 
 <style>
@@ -205,6 +209,76 @@ const { prospect } = Astro.props;
     display: flex;
     justify-content: center;
     width: 100%;
+  }
+
+  /* ================================================================
+     Side-by-side layout: text on the left, mockup on the right.
+     Both columns are vertically centered; the container itself is
+     horizontally centered on the page.
+     ================================================================ */
+  .agent-choice-section {
+    max-width: 72rem !important;
+  }
+
+  .agent-choice-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+  }
+
+  @media (min-width: 900px) {
+    .agent-choice-layout {
+      flex-direction: row;
+      align-items: center;
+      gap: 3rem;
+    }
+    .agent-choice-layout > :global(.fade-in-section:first-child) {
+      flex: 0 0 38%;
+      max-width: 38%;
+    }
+    .agent-choice-layout > :global(.fade-in-section:last-child) {
+      flex: 1 1 0%;
+      min-width: 0;
+      width: 100%;
+    }
+  }
+
+  /* Entrance animations — match other sections.
+     Text slides in from left; mockup slides in from right. */
+  .agent-choice-layout > :global(.fade-in-section:first-child) {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.7s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .agent-choice-layout > :global(.fade-in-section:first-child.is-visible) {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .agent-choice-layout > :global(.fade-in-section:last-child) {
+    opacity: 0;
+    transform: translateX(40px) scale(0.96);
+    transition: opacity 0.8s ease-out, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: 0.15s;
+  }
+  .agent-choice-layout > :global(.fade-in-section.is-visible:last-child) {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+
+  @media (max-width: 899px) {
+    .agent-choice-layout > :global(.fade-in-section:first-child) {
+      transform: translateY(20px);
+    }
+    .agent-choice-layout > :global(.fade-in-section:last-child) {
+      transform: translateY(30px) scale(0.97);
+    }
+    .agent-choice-layout > :global(.fade-in-section:first-child.is-visible),
+    .agent-choice-layout > :global(.fade-in-section.is-visible:last-child) {
+      transform: translateY(0) scale(1);
+    }
   }
 
   /* ================================================================
