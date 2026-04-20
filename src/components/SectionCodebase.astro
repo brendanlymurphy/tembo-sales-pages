@@ -48,13 +48,7 @@ const prData = [
 
   <FadeInSection>
     <div class="mr-roses-wrap">
-      <div class="mr-roses-bg" style="background-image: url('/images/roses.jpg');"></div>
-      <MockupFrame theme="light" entrance="scale-blur">
-        <Fragment slot="bar">
-          <div class="mr-bar-center">
-            <span class="mr-bar-label">app.tembo.io</span>
-          </div>
-        </Fragment>
+      <MockupFrame theme="light" entrance="scale-blur" title="app.tembo.io" barTextClass="text-black/40">
         <div class="mr-outer">
           <div class="mr-content">
             <!-- Task title -->
@@ -358,37 +352,12 @@ const prData = [
      Spacing and typography values from Figma reference
      ================================================================ */
 
-  /* Roses background wrapper */
+  /* Mockup wrapper */
   .mr-roses-wrap {
     position: relative;
-    border-radius: 20px;
-    overflow: hidden;
-    padding: 16px 40px;
-  }
-  .mr-roses-bg {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    border-radius: 20px;
   }
   .mr-roses-wrap .mockup-frame {
-    position: relative;
-    z-index: 1;
     margin-bottom: 0;
-  }
-
-  /* Bar title (centered) */
-  .mr-bar-center {
-    flex: 1;
-    text-align: center;
-  }
-  .mr-bar-label {
-    color: rgba(0, 0, 0, 0.40);
-    font-size: 12px;
-    font-family: 'Inter', sans-serif;
-    font-weight: 500;
-    line-height: 16px;
   }
 
   /* Main content area */
@@ -399,7 +368,7 @@ const prData = [
   }
 
   .mr-content {
-    padding: 20px 16px 0;
+    padding: 14px 16px 0;
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -438,7 +407,7 @@ const prData = [
 
   /* Metadata block */
   .mr-meta-block {
-    padding: 32px 8px 0 8px;
+    padding: 16px 8px 0 8px;
     display: flex;
     flex-direction: column;
     gap: 8px;

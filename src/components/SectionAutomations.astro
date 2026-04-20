@@ -24,7 +24,6 @@ const avatarUrl = prospect.profileImageUrl || '';
   <div class="mockup-wrapper">
   <div class="stack" style={avatarUrl ? `--prospect-avatar-url: url('${avatarUrl}')` : ''}>
     <img class="gathering-autumn" src="/images/automations-mockup/autumn.jpg" />
-    <img class="ellipse" src="/images/automations-mockup/ellipse-bottom.svg" />
     <FadeInSection>
       <div class="group" ><div class="automations" ><div class="div" ><div class="div-2" ><div class="table" ><div class="column" ><div class="cell" ><div class="div-3" ><div class="column-title" >Automations</div></div></div></div>
 <div class="cell-2" ><div class="column-cell" ><div class="column-title" >Integrations</div></div></div>
@@ -121,7 +120,6 @@ const avatarUrl = prospect.profileImageUrl || '';
 <div class="user-role" ><div class="avatar-container" ><div class="avatar-3" ></div></div>
 <div class="div-wrapper-2" ><div class="user-name" >{prospect.firstName} {prospect.lastName}</div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div>
     </FadeInSection>
-    <img class="ellipse-2" src="/images/automations-mockup/ellipse-top.svg" />
   </div>
   </div>
 </section>
@@ -484,52 +482,22 @@ const avatarUrl = prospect.profileImageUrl || '';
     object-fit: cover;
   }
 
-  .stack .ellipse {
-    top: 174px;
-    height: 226px;
-    position: absolute;
-    left: 0;
-    width: 706px;
-    z-index: 1;
-  }
-
-  /* Soft warm radial glow behind cards — floating feel */
-  .stack::before {
-    content: '';
-    position: absolute;
-    top: 40%;
-    left: 50%;
-    width: 80%;
-    height: 70%;
-    transform: translateX(-50%);
-    background: radial-gradient(
-      ellipse at 50% 50%,
-      rgba(245, 240, 235, 0.5) 0%,
-      rgba(245, 240, 235, 0.3) 40%,
-      transparent 70%
-    );
-    z-index: 1;
-    pointer-events: none;
-  }
-
-  /* Soft warm cream/beige fog overlay — fades the bottoms of both cards
-     into the background, matching the glow effect in stack.png. Sits IN
-     FRONT of both cards (z-index 4) so the effect applies to everything.
-     Opacity slightly reduced so cards stay legible at the bottom. */
+  /* Soft white fog at the bottom — matches mockup #4 (agent-choice) exactly.
+     A simple vertical linear gradient fading transparent → white. Sits above
+     the cards so the effect applies to everything. */
   .stack::after {
     content: '';
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 55%;
+    height: 45%;
     background: linear-gradient(
       to bottom,
       transparent 0%,
-      rgba(245, 240, 235, 0.22) 30%,
-      rgba(245, 240, 235, 0.55) 60%,
-      rgba(245, 240, 235, 0.82) 85%,
-      rgba(245, 240, 235, 0.95) 100%
+      rgba(255, 255, 255, 0.25) 40%,
+      rgba(255, 255, 255, 0.55) 70%,
+      rgba(255, 255, 255, 0.8) 100%
     );
     z-index: 4;
     pointer-events: none;
@@ -922,16 +890,6 @@ const avatarUrl = prospect.profileImageUrl || '';
         0px 8px 20px rgba(0, 0, 0, 0.06);
   }
 
-  .stack .ellipse-2 {
-    top: 0;
-    height: 400px;
-    position: absolute;
-    left: 0;
-    width: 706px;
-    z-index: 1;
-    pointer-events: none;
-  }
-
   /* ================================================================
      Tasks style.css — Execution Rules card styles
      ================================================================ */
@@ -1199,7 +1157,7 @@ const avatarUrl = prospect.profileImageUrl || '';
     padding: 7.68px 10.24px;
     flex: 1;
     flex-grow: 1;
-    background-color: var(--theme-surface-card);
+    background-color: #F5F5F5;
     border-radius: 10.24px;
     display: flex;
     position: relative;
@@ -1782,13 +1740,12 @@ const avatarUrl = prospect.profileImageUrl || '';
      The wrapper must cover the .stack area so absolutely-positioned
      children remain correctly placed relative to .stack.
 
-     z-index layering (bottom to top) — matches stack.png reference:
-       1 — ellipse glows (background halos)
+     z-index layering (bottom to top):
        2 — automations card (back) — sits behind the tasks card on its right;
             its right edge gets shadow-painted by the tasks card overlap
        3 — tasks card (front) — left edge overlaps the automations card and
             casts a faint leftward drop shadow onto its right side
-       4 — bottom fog (::after) — fades both cards' bottoms into the cream
+       4 — bottom fog (::after) — fades both cards' bottoms to white, matching mockup #4
      ================================================================ */
   .stack > :global(.fade-in-section) {
     position: absolute;
