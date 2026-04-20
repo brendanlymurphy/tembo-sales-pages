@@ -257,28 +257,78 @@ const { prospect } = Astro.props;
     transform: translateX(0);
   }
 
+  /* Mockup wrapper: just a gentle fade-in — individual cards animate
+     with their own staggered entrances below. */
   .agent-choice-layout > :global(.fade-in-section:last-child) {
     opacity: 0;
-    transform: translateX(40px) scale(0.96);
-    transition: opacity 0.8s ease-out, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-    transition-delay: 0.15s;
+    transform: none;
+    transition: opacity 0.5s ease-out;
   }
   .agent-choice-layout > :global(.fade-in-section.is-visible:last-child) {
     opacity: 1;
-    transform: translateX(0) scale(1);
   }
 
   @media (max-width: 899px) {
     .agent-choice-layout > :global(.fade-in-section:first-child) {
       transform: translateY(20px);
     }
-    .agent-choice-layout > :global(.fade-in-section:last-child) {
-      transform: translateY(30px) scale(0.97);
+    .agent-choice-layout > :global(.fade-in-section:first-child.is-visible) {
+      transform: translateY(0);
     }
-    .agent-choice-layout > :global(.fade-in-section:first-child.is-visible),
-    .agent-choice-layout > :global(.fade-in-section.is-visible:last-child) {
-      transform: translateY(0) scale(1);
-    }
+  }
+
+  /* ================================================================
+     Staggered card entrances inside the mockup.
+     Each element (title chip, left modal, right modal, background)
+     fades/slides in on its own beat so the scene feels alive rather
+     than one static image sliding on.
+     ================================================================ */
+
+  /* Background landscape: gentle fade + subtle zoom */
+  .mockup .landscape-by-the {
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 1s ease-out, transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .agent-choice-layout > :global(.fade-in-section.is-visible) .mockup .landscape-by-the {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Title chip ("Claude Code: Opus 4.7") drops down from above */
+  .mockup .frame {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.96);
+    transition: opacity 0.55s ease-out, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: 0.2s;
+  }
+  .agent-choice-layout > :global(.fade-in-section.is-visible) .mockup .frame {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Left modal (Filter agents…) slides up from below with fade */
+  .mockup .modal {
+    opacity: 0;
+    transform: translateY(22px) scale(0.94);
+    transition: opacity 0.6s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: 0.4s;
+  }
+  .agent-choice-layout > :global(.fade-in-section.is-visible) .mockup .modal {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Right modal (Filter models…) slides up after the left modal */
+  .mockup .modal-2 {
+    opacity: 0;
+    transform: translateY(22px) scale(0.94);
+    transition: opacity 0.6s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: 0.65s;
+  }
+  .agent-choice-layout > :global(.fade-in-section.is-visible) .mockup .modal-2 {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 
   /* ================================================================
