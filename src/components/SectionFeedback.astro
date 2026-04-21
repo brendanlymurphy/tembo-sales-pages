@@ -1,16 +1,14 @@
 ---
 import type { ProspectConfig } from '../content/prospects/_schema';
 import FadeInSection from './FadeInSection.astro';
-import MockupFrame from './MockupFrame.astro';
 
 interface Props {
   prospect: ProspectConfig;
 }
 
 const { prospect } = Astro.props;
-const repo = prospect.repos?.[0] || 'api';
-const org = prospect.company.toLowerCase().replace(/\s+/g, '-');
 const initial = prospect.firstName.charAt(0).toUpperCase();
+const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
 ---
 
 <section class="sales-section">
@@ -20,167 +18,651 @@ const initial = prospect.firstName.charAt(0).toUpperCase();
       Iterate like you would<br /><span class="gradient-text">with any teammate.</span>
     </h2>
     <p class="section-body mb-3">
-      Leave feedback on the PR. Tembo updates the code and pushes new commits.
+      Leave feedback on the PR. Tembo updates the code and pushes new commits. {prospect.firstName}, same review flow your team already uses.
     </p>
   </FadeInSection>
 
   <FadeInSection>
-    <MockupFrame title={`GitHub — ${org}/${repo} #247`} entrance="slide-left">
-      <!-- GitHub dark mode: exact Primer colors -->
-      <div style="background:#0d1117; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; color:#e6edf3;">
+    <div class="gh-mockup">
 
-        <!-- PR header bar -->
-        <div class="flex items-center gap-2 px-5 py-3" style="border-bottom:1px solid #30363d;" data-anim-step="1">
-          <svg class="w-4 h-4 flex-shrink-0" style="color:#3fb950;" viewBox="0 0 16 16" fill="currentColor">
-            <path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854v4.792a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0-8.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"/><path d="M11 2.5h-1V4h1a1 1 0 0 1 1 1v5.628a2.251 2.251 0 1 0 1.5 0V5A2.5 2.5 0 0 0 11 2.5Zm1 10.25a.75.75 0 1 1 1.5 0 .75.75 0 0 1-1.5 0Z"/>
+      <!-- PR title bar -->
+      <div class="gh-pr-header" data-anim-step="1">
+        <div class="gh-pr-title-row">
+          <h3 class="gh-pr-title">
+            fix: add null safety to stripe webhook handler
+            <span class="gh-pr-num">#251</span>
+          </h3>
+        </div>
+        <div class="gh-pr-meta">
+          <span class="gh-pr-state">
+            <svg class="gh-state-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor">
+              <path d="M1.5 8a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0ZM8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm.5 4.75a.75.75 0 0 0-1.5 0v3.5a.75.75 0 0 0 .471.696l2.5 1a.75.75 0 0 0 .557-1.392L8.5 7.742V4.75Z"></path>
+            </svg>
+            Open
+          </span>
+          <span class="gh-pr-meta-text">
+            <strong>tembo[bot]</strong> wants to merge 1 commit into
+            <code class="gh-ref">main</code>
+            from
+            <code class="gh-ref">tembo/null-safety-stripe-webhook</code>
+          </span>
+        </div>
+      </div>
+
+      <!-- File diff card -->
+      <div class="gh-file-card" data-anim-step="2">
+        <!-- File header -->
+        <div class="gh-file-header">
+          <svg class="gh-chevron" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M12.78 6.22a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L3.22 7.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L8 9.94l3.72-3.72a.75.75 0 0 1 1.06 0Z"/>
           </svg>
-          <span class="text-[14px] font-semibold" style="color:#e6edf3;">fix: add null safety to stripe webhook handler</span>
-          <span class="text-[14px]" style="color:#7d8590;">#247</span>
+          <svg class="gh-file-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V4.664a.25.25 0 0 0-.073-.177l-2.914-2.914a.25.25 0 0 0-.177-.073Z"/>
+          </svg>
+          <span class="gh-file-name">src/webhooks/stripe.ts</span>
+          <span class="gh-file-diffstat">
+            <span class="gh-diff-add">+24</span>
+            <span class="gh-diff-del">−6</span>
+            <span class="gh-diff-bar" aria-hidden="true">
+              <span class="gh-diff-block gh-diff-block-add"></span>
+              <span class="gh-diff-block gh-diff-block-add"></span>
+              <span class="gh-diff-block gh-diff-block-add"></span>
+              <span class="gh-diff-block gh-diff-block-add"></span>
+              <span class="gh-diff-block gh-diff-block-del"></span>
+            </span>
+          </span>
         </div>
 
-        <!-- File diff header (GitHub's file tree tab) -->
-        <div class="flex items-center gap-2 px-5 py-2" style="border-bottom:1px solid #30363d; background:#161b22;">
-          <!-- Expand/collapse chevron -->
-          <svg class="w-4 h-4 flex-shrink-0" style="color:#7d8590;" fill="currentColor" viewBox="0 0 16 16"><path d="m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z"/></svg>
-          <!-- File icon -->
-          <svg class="w-4 h-4 flex-shrink-0" style="color:#7d8590;" fill="currentColor" viewBox="0 0 16 16"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V4.664a.25.25 0 0 0-.073-.177l-2.914-2.914a.25.25 0 0 0-.177-.073Z"/></svg>
-          <span class="text-[13px]" style="color:#e6edf3; font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;">src/webhooks/stripe.ts</span>
-          <!-- Diff badge -->
-          <div class="ml-auto flex items-center gap-3 text-[12px]" style="font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;">
-            <span style="color:#3fb950;">+24</span>
-            <span style="color:#f85149;">−6</span>
-            <!-- Diff bar -->
-            <div class="flex gap-[2px]">
-              <div class="w-[8px] h-[8px]" style="background:#3fb950; border-radius:2px;"></div>
-              <div class="w-[8px] h-[8px]" style="background:#3fb950; border-radius:2px;"></div>
-              <div class="w-[8px] h-[8px]" style="background:#3fb950; border-radius:2px;"></div>
-              <div class="w-[8px] h-[8px]" style="background:#3fb950; border-radius:2px;"></div>
-              <div class="w-[8px] h-[8px]" style="background:#f85149; border-radius:2px;"></div>
-            </div>
+        <!-- Diff body -->
+        <div class="gh-diff">
+          <div class="gh-diff-hunk">
+            <span class="gh-diff-gutter"></span>
+            <span class="gh-diff-gutter"></span>
+            <span class="gh-diff-hunk-text">@@ -38,4 +38,10 @@ export async function handleWebhook</span>
           </div>
-        </div>
-
-        <!-- Diff view — GitHub dark mode exact colors -->
-        <div class="text-[13px] leading-[20px]" style="font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace; border-bottom:1px solid #30363d;" data-anim-step="2">
-          <!-- Hunk header -->
-          <div class="px-0 py-0 flex" style="background:rgba(56,139,253,0.1); color:#7d8590;">
-            <span class="inline-block w-[40px] text-right px-2 py-[2px] select-none" style="color:#7d8590; min-width:40px;"></span>
-            <span class="inline-block w-[40px] text-right px-2 py-[2px] select-none" style="color:#7d8590; min-width:40px;"></span>
-            <span class="flex-1 px-3 py-[2px]" style="color:#7d8590;">@@ -38,4 +38,10 @@ export async function handleWebhook</span>
+          <div class="gh-diff-line gh-diff-line-ctx">
+            <span class="gh-diff-gutter">38</span>
+            <span class="gh-diff-gutter">38</span>
+            <span class="gh-diff-sign"> </span>
+            <span class="gh-diff-code">export async function handleWebhook(event: Stripe.Event) {'{'}</span>
           </div>
-          <!-- Context line -->
-          <div class="flex" style="background:#0d1117;">
-            <span class="inline-block w-[40px] text-right px-2 py-[1px] select-none" style="color:#484f58; border-right:1px solid #30363d; min-width:40px;">38</span>
-            <span class="inline-block w-[40px] text-right px-2 py-[1px] select-none" style="color:#484f58; border-right:1px solid #30363d; min-width:40px;">38</span>
-            <span class="flex-1 px-3 py-[1px]" style="color:#e6edf3;">{'  '}export async function <span style="color:#d2a8ff;">handleWebhook</span>(event: Stripe.Event) {'{'}</span>
+          <div class="gh-diff-line gh-diff-line-del">
+            <span class="gh-diff-gutter">39</span>
+            <span class="gh-diff-gutter"></span>
+            <span class="gh-diff-sign">-</span>
+            <span class="gh-diff-code">  const customer = event.data.object.customer;</span>
           </div>
-          <!-- Deletion lines -->
-          <div class="flex" style="background:rgba(248,81,73,0.1);">
-            <span class="inline-block w-[40px] text-right px-2 py-[1px] select-none" style="color:#f85149; border-right:1px solid #30363d; background:rgba(248,81,73,0.1); min-width:40px;">39</span>
-            <span class="inline-block w-[40px] text-right px-2 py-[1px] select-none" style="border-right:1px solid #30363d; min-width:40px;"></span>
-            <span class="flex-1 px-3 py-[1px]" style="color:#f85149;">{'−  '}const customer = event.data.object.customer;</span>
+          <div class="gh-diff-line gh-diff-line-del">
+            <span class="gh-diff-gutter">40</span>
+            <span class="gh-diff-gutter"></span>
+            <span class="gh-diff-sign">-</span>
+            <span class="gh-diff-code">  const email = customer.email;</span>
           </div>
-          <div class="flex" style="background:rgba(248,81,73,0.1);">
-            <span class="inline-block w-[40px] text-right px-2 py-[1px] select-none" style="color:#f85149; border-right:1px solid #30363d; background:rgba(248,81,73,0.1); min-width:40px;">40</span>
-            <span class="inline-block w-[40px] text-right px-2 py-[1px] select-none" style="border-right:1px solid #30363d; min-width:40px;"></span>
-            <span class="flex-1 px-3 py-[1px]" style="color:#f85149;">{'−  '}const email = customer.email;</span>
+          <div class="gh-diff-line gh-diff-line-add">
+            <span class="gh-diff-gutter"></span>
+            <span class="gh-diff-gutter">39</span>
+            <span class="gh-diff-sign">+</span>
+            <span class="gh-diff-code">  const customer = event.data.object?.customer;</span>
           </div>
-          <!-- Addition lines -->
-          <div class="flex" style="background:rgba(63,185,80,0.15);">
-            <span class="inline-block w-[40px] text-right px-2 py-[1px] select-none" style="border-right:1px solid #30363d; min-width:40px;"></span>
-            <span class="inline-block w-[40px] text-right px-2 py-[1px] select-none" style="color:#3fb950; border-right:1px solid #30363d; background:rgba(63,185,80,0.1); min-width:40px;">39</span>
-            <span class="flex-1 px-3 py-[1px]" style="color:#3fb950;">{'+ '}const customer = event.data.object<span style="background:rgba(63,185,80,0.4); border-radius:2px;">?.</span>customer;</span>
-          </div>
-          <div class="flex" style="background:rgba(63,185,80,0.15);">
-            <span class="inline-block w-[40px] text-right px-2 py-[1px] select-none" style="border-right:1px solid #30363d; min-width:40px;"></span>
-            <span class="inline-block w-[40px] text-right px-2 py-[1px] select-none" style="color:#3fb950; border-right:1px solid #30363d; background:rgba(63,185,80,0.1); min-width:40px;">40</span>
-            <span class="flex-1 px-3 py-[1px]" style="color:#3fb950;">{'+ '}if (!customer) return logger.<span style="color:#d2a8ff;">warn</span>(<span style="color:#a5d6ff;">'Missing customer'</span>, {'{'} eventId {'}'});</span>
-          </div>
-        </div>
-
-        <!-- Review conversation (GitHub timeline) -->
-        <div class="px-5 py-3 space-y-2">
-          <!-- Reviewer comment — GitHub review comment card -->
-          <div class="flex items-start gap-3" data-anim-step="3">
-            <!-- GitHub uses circular avatars -->
-            {prospect.profileImageUrl ? (
-              <img src={prospect.profileImageUrl} alt={prospect.firstName} class="w-[32px] h-[32px] rounded-full flex-shrink-0 object-cover" />
-            ) : (
-              <div class="w-[32px] h-[32px] rounded-full flex-shrink-0 flex items-center justify-center text-[13px] font-semibold" style="background:#6B4C9A; color:#fff; border-radius:50%;">{initial}</div>
-            )}
-            <div class="flex-1 min-w-0 rounded-md overflow-hidden" style="border:1px solid #30363d; border-radius:6px;">
-              <!-- Comment header -->
-              <div class="flex items-center gap-2 px-4 py-2" style="background:#161b22; border-bottom:1px solid #30363d;">
-                <span class="text-[14px] font-semibold" style="color:#e6edf3;">{prospect.firstName}</span>
-                <span class="text-[14px]" style="color:#7d8590;">reviewed just now</span>
-                <!-- Changes requested badge -->
-                <span class="ml-auto inline-flex items-center gap-1 text-[12px] px-[8px] py-[2px] rounded-full font-medium" style="background:rgba(210,153,34,0.1); color:#d29922; border:1px solid rgba(210,153,34,0.4); border-radius:2em;">
-                  <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 16 16"><path d="M3.404 3.404a6.5 6.5 0 1 0 9.192 9.192 6.5 6.5 0 0 0-9.192-9.192ZM2.344 2.343a8 8 0 1 1 11.314 11.314A8 8 0 0 1 2.343 2.343ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>
-                  Changes requested
-                </span>
-              </div>
-              <!-- Comment body -->
-              <div class="px-4 py-3" style="background:#0d1117;">
-                <p class="text-[14px] leading-relaxed" style="color:#e6edf3;">
-                  Good catch on the null check, but we should also handle the case where <code class="text-[13px] px-[5px] py-[2px] rounded" style="background:#161b22; border:1px solid #30363d; border-radius:6px; font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;">customer.email</code> is missing — we've seen Stripe send events without it. Also please add a metric counter so we can track how often this happens.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tembo bot response with commits -->
-          <div class="flex items-start gap-3" data-anim-step="4">
-            <div class="w-[32px] h-[32px] rounded-full flex-shrink-0 flex items-center justify-center" style="background:#30363d; border-radius:50%;"><svg class="w-[16px] h-[16px]" viewBox="0 0 153 152" fill="#fff"><path fill-rule="evenodd" clip-rule="evenodd" d="M68.165 68.028C71.979 21.556 33.794-3.367.163.367V32.497c21.898-4.98 41.114 13.83 35.807 35.531h32.195Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M84.835 68.028c-3.814-46.472 34.371-71.395 68.002-67.661V32.497c-21.897-4.98-41.113 13.83-35.807 35.531H84.835Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M60.929 83.972c-3.815 46.472 34.371 71.395 68.002 67.661V119.503c-21.898 4.98-41.114-13.829-35.807-35.531H60.929Z"/></svg></div>
-            <div class="flex-1 min-w-0 rounded-md overflow-hidden" style="border:1px solid #30363d; border-radius:6px;">
-              <!-- Comment header -->
-              <div class="flex items-center gap-2 px-4 py-2" style="background:#161b22; border-bottom:1px solid #30363d;">
-                <span class="text-[14px] font-semibold" style="color:#e6edf3;">tembo[bot]</span>
-                <span class="text-[12px] px-[6px] py-[1px] rounded font-medium" style="background:rgba(56,139,253,0.1); color:#58a6ff; border:1px solid rgba(56,139,253,0.4); border-radius:2em;">bot</span>
-                <span class="text-[14px]" style="color:#7d8590;">pushed 2 commits just now</span>
-              </div>
-              <!-- Comment body with commits -->
-              <div class="px-4 py-3" style="background:#0d1117;">
-                <!-- Commit list (GitHub timeline style) -->
-                <div class="space-y-[6px] mb-3">
-                  <div class="flex items-center gap-2" data-anim-step="5">
-                    <svg class="w-4 h-4 flex-shrink-0" style="color:#3fb950;" fill="currentColor" viewBox="0 0 16 16">
-                      <path d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z" />
-                    </svg>
-                    <code class="text-[12px]" style="color:#58a6ff; font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;">a3f8d2c</code>
-                    <span class="text-[14px]" style="color:#e6edf3;">Add email fallback + handle missing customer fields</span>
-                  </div>
-                  <div class="flex items-center gap-2" data-anim-step="6">
-                    <svg class="w-4 h-4 flex-shrink-0" style="color:#3fb950;" fill="currentColor" viewBox="0 0 16 16">
-                      <path d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z" />
-                    </svg>
-                    <code class="text-[12px]" style="color:#58a6ff; font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;">e7b1f09</code>
-                    <span class="text-[14px]" style="color:#e6edf3;">Add webhook_customer_missing metric counter</span>
-                  </div>
-                </div>
-
-                <p class="text-[14px] leading-relaxed" style="color:#e6edf3;">
-                  Updated — added email fallback and a <code class="text-[13px] px-[5px] py-[2px] rounded" style="background:#161b22; border:1px solid #30363d; border-radius:6px; font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;">metrics.increment()</code> call matching your existing pattern. Added test coverage for both cases.
-                </p>
-
-                <!-- CI status bar -->
-                <div class="mt-3 pt-3 flex items-center gap-3 text-[12px]" style="border-top:1px solid #30363d;" data-anim-step="7">
-                  <div class="flex items-center gap-[6px]">
-                    <svg class="w-4 h-4" style="color:#3fb950;" fill="currentColor" viewBox="0 0 16 16">
-                      <path d="M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16Zm3.78-9.72a.751.751 0 0 0-.018-1.042.751.751 0 0 0-1.042-.018L6.75 9.19 5.28 7.72a.751.751 0 0 0-1.042.018.751.751 0 0 0-.018 1.042l2 2a.75.75 0 0 0 1.06 0Z" />
-                    </svg>
-                    <span style="color:#e6edf3;">All checks passed</span>
-                  </div>
-                  <span style="color:#30363d;">·</span>
-                  <span style="color:#3fb950; font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;">+38</span>
-                  <span style="color:#f85149; font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;">−6</span>
-                  <span style="color:#30363d;">·</span>
-                  <span style="color:#7d8590;">3 files changed</span>
-                </div>
-              </div>
-            </div>
+          <div class="gh-diff-line gh-diff-line-add">
+            <span class="gh-diff-gutter"></span>
+            <span class="gh-diff-gutter">40</span>
+            <span class="gh-diff-sign">+</span>
+            <span class="gh-diff-code">  if (!customer) return logger.warn('Missing customer', {'{'} eventId {'}'});</span>
           </div>
         </div>
       </div>
-    </MockupFrame>
+
+      <!-- Timeline connector -->
+      <div class="gh-timeline-rail" aria-hidden="true"></div>
+
+      <!-- Reviewer comment -->
+      <div class="gh-comment gh-comment-review" data-anim-step="3">
+        {prospect.profileImageUrl ? (
+          <img src={prospect.profileImageUrl} alt={prospect.firstName} class="gh-avatar" />
+        ) : (
+          <div class="gh-avatar gh-avatar-fallback">{initial}</div>
+        )}
+        <div class="gh-comment-box">
+          <div class="gh-comment-header">
+            <span class="gh-comment-author">{handle}</span>
+            <span class="gh-comment-meta">requested changes</span>
+            <span class="gh-comment-sep">·</span>
+            <span class="gh-comment-meta">just now</span>
+            <span class="gh-badge gh-badge-changes">
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
+                <path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L9.06 8l3.22 3.22a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L8 9.06l-3.22 3.22a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"/>
+              </svg>
+              Changes requested
+            </span>
+          </div>
+          <div class="gh-comment-body">
+            <p>
+              Good catch on the null check, but we should also handle the case where
+              <code class="gh-inline-code">customer.email</code> is missing — we've seen Stripe send events without it. Also please add a metric counter so we can track how often this happens.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tembo bot commits -->
+      <div class="gh-comment" data-anim-step="4">
+        <div class="gh-avatar gh-avatar-tembo">
+          <svg viewBox="0 0 153 152" width="20" height="20" fill="#ffffff" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M68.165 68.028C71.979 21.556 33.794-3.367.163.367V32.497c21.898-4.98 41.114 13.83 35.807 35.531h32.195Z"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M84.835 68.028c-3.814-46.472 34.371-71.395 68.002-67.661V32.497c-21.897-4.98-41.113 13.83-35.807 35.531H84.835Z"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M60.929 83.972c-3.815 46.472 34.371 71.395 68.002 67.661V119.503c-21.898 4.98-41.114-13.829-35.807-35.531H60.929Z"/>
+          </svg>
+        </div>
+        <div class="gh-comment-box">
+          <div class="gh-comment-header">
+            <span class="gh-comment-author">tembo[bot]</span>
+            <span class="gh-badge gh-badge-bot">bot</span>
+            <span class="gh-comment-meta">pushed 2 commits</span>
+            <span class="gh-comment-sep">·</span>
+            <span class="gh-comment-meta">just now</span>
+          </div>
+
+          <div class="gh-commits">
+            <div class="gh-commit">
+              <svg class="gh-commit-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/>
+              </svg>
+              <code class="gh-sha">a3f8d2c</code>
+              <span class="gh-commit-msg">Add email fallback + handle missing customer fields</span>
+            </div>
+            <div class="gh-commit">
+              <svg class="gh-commit-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/>
+              </svg>
+              <code class="gh-sha">e7b1f09</code>
+              <span class="gh-commit-msg">Add webhook_customer_missing metric counter</span>
+            </div>
+          </div>
+
+          <div class="gh-comment-body">
+            <p>
+              Updated — added email fallback and a <code class="gh-inline-code">metrics.increment()</code> call matching your existing pattern. Added test coverage for both cases.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- All checks passed bar -->
+      <div class="gh-checks" data-anim-step="5">
+        <svg class="gh-check-icon" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path d="M8 16A8 8 0 1 1 8 0a8 8 0 0 1 0 16Zm3.78-9.72a.751.751 0 0 0-.018-1.042.751.751 0 0 0-1.042-.018L6.75 9.19 5.28 7.72a.751.751 0 0 0-1.042.018.751.751 0 0 0-.018 1.042l2 2a.75.75 0 0 0 1.06 0Z"/>
+        </svg>
+        <span class="gh-checks-label">All checks passed</span>
+        <span class="gh-checks-sep">·</span>
+        <span class="gh-diff-add">+38</span>
+        <span class="gh-diff-del">−6</span>
+        <span class="gh-checks-sep">·</span>
+        <span class="gh-checks-meta">3 files changed</span>
+      </div>
+
+    </div>
   </FadeInSection>
 </section>
+
+<style>
+  /* ================================================================
+     GitHub PR mockup — exact light-mode replica.
+     Palette, fonts and spacing taken from github.com light mode.
+     ================================================================ */
+
+  .gh-mockup {
+    background: #ffffff;
+    color: #1f2328;
+    border: 1px solid #d1d9e0;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(31, 35, 40, 0.04),
+                0 8px 24px rgba(66, 74, 83, 0.12);
+    padding: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ---- PR header ---- */
+  .gh-pr-header {
+    padding-bottom: 14px;
+    border-bottom: 1px solid #d1d9e0;
+    margin-bottom: 14px;
+  }
+  .gh-pr-title {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.25;
+    color: #1f2328;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.2px;
+  }
+  .gh-pr-num {
+    color: #59636e;
+    font-weight: 300;
+    margin-left: 4px;
+  }
+  .gh-pr-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #59636e;
+  }
+  .gh-pr-meta strong {
+    color: #1f2328;
+    font-weight: 600;
+  }
+  .gh-pr-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #1f883d;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    padding: 5px 10px;
+    border-radius: 2em;
+  }
+  .gh-state-icon {
+    margin-right: 2px;
+  }
+  .gh-pr-meta-text {
+    color: #59636e;
+  }
+  .gh-ref {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 12px;
+    background: #eff1f3;
+    color: #1f2328;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+
+  /* ---- File diff card ---- */
+  .gh-file-card {
+    border: 1px solid #d1d9e0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .gh-file-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #f6f8fa;
+    border-bottom: 1px solid #d1d9e0;
+    font-size: 12px;
+  }
+  .gh-chevron {
+    color: #59636e;
+    flex-shrink: 0;
+  }
+  .gh-file-icon {
+    color: #59636e;
+    flex-shrink: 0;
+  }
+  .gh-file-name {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 12px;
+    color: #1f2328;
+    font-weight: 600;
+  }
+  .gh-file-diffstat {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .gh-diff-add { color: #1a7f37; }
+  .gh-diff-del { color: #cf222e; }
+  .gh-diff-bar {
+    display: inline-flex;
+    gap: 1px;
+    align-items: center;
+  }
+  .gh-diff-block {
+    width: 8px;
+    height: 8px;
+    border-radius: 1px;
+    display: inline-block;
+  }
+  .gh-diff-block-add { background: #1a7f37; }
+  .gh-diff-block-del { background: #cf222e; }
+
+  /* ---- Diff body ---- */
+  .gh-diff {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 12px;
+    line-height: 20px;
+    background: #ffffff;
+  }
+  .gh-diff-hunk,
+  .gh-diff-line {
+    display: flex;
+    align-items: stretch;
+  }
+  .gh-diff-hunk {
+    background: #ddf4ff;
+    color: #59636e;
+    padding: 2px 0;
+  }
+  .gh-diff-hunk .gh-diff-gutter {
+    color: #59636e;
+    background: transparent;
+  }
+  .gh-diff-hunk-text {
+    padding: 0 10px;
+    color: #59636e;
+    white-space: pre;
+  }
+  .gh-diff-gutter {
+    min-width: 50px;
+    width: 50px;
+    padding: 0 10px;
+    text-align: right;
+    color: #59636e;
+    background: #f6f8fa;
+    border-right: 1px solid transparent;
+    user-select: none;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+  .gh-diff-sign {
+    width: 20px;
+    min-width: 20px;
+    padding: 0 4px;
+    text-align: center;
+    user-select: none;
+    flex-shrink: 0;
+  }
+  .gh-diff-code {
+    padding: 0 10px 0 0;
+    white-space: pre;
+    overflow-x: auto;
+    flex: 1;
+    min-width: 0;
+  }
+  .gh-diff-line-ctx .gh-diff-code { color: #1f2328; }
+  .gh-diff-line-add {
+    background: #e6ffec;
+  }
+  .gh-diff-line-add .gh-diff-gutter {
+    background: #ccffd8;
+    color: #1a7f37;
+  }
+  .gh-diff-line-add .gh-diff-sign,
+  .gh-diff-line-add .gh-diff-code {
+    color: #1f2328;
+  }
+  .gh-diff-line-add .gh-diff-sign {
+    background: #e6ffec;
+    color: #1a7f37;
+  }
+  .gh-diff-line-del {
+    background: #ffebe9;
+  }
+  .gh-diff-line-del .gh-diff-gutter {
+    background: #ffd7d5;
+    color: #82071e;
+  }
+  .gh-diff-line-del .gh-diff-sign,
+  .gh-diff-line-del .gh-diff-code {
+    color: #1f2328;
+  }
+  .gh-diff-line-del .gh-diff-sign {
+    background: #ffebe9;
+    color: #82071e;
+  }
+
+  /* ---- Timeline connector between diff and comments ---- */
+  .gh-timeline-rail {
+    width: 2px;
+    height: 16px;
+    background: #d1d9e0;
+    margin: 0 0 0 19px;
+  }
+
+  /* ---- Comments ---- */
+  .gh-comment {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+  .gh-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    object-fit: cover;
+    background: #f6f8fa;
+    border: 1px solid rgba(31, 35, 40, 0.08);
+  }
+  .gh-avatar-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0969da;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+  }
+  .gh-avatar-tembo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1f2328;
+    border: none;
+  }
+  .gh-comment-box {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #d1d9e0;
+    border-radius: 6px;
+    background: #ffffff;
+    overflow: hidden;
+    position: relative;
+  }
+  /* GitHub shows a triangular "speech bubble" pointer on comment boxes.
+     Approximated here with a 1px-bordered notch on the left edge. */
+  .gh-comment-box::before,
+  .gh-comment-box::after {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 11px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+  }
+  .gh-comment-box::before {
+    border-width: 8px 8px 8px 0;
+    border-color: transparent #d1d9e0 transparent transparent;
+  }
+  .gh-comment-box::after {
+    border-width: 7px 7px 7px 0;
+    border-color: transparent #f6f8fa transparent transparent;
+    left: -7px;
+    top: 12px;
+  }
+  /* Review comment header sits on the #f6f8fa surface, so the pointer
+     needs to match. */
+  .gh-comment-review .gh-comment-box::after {
+    border-color: transparent #f6f8fa transparent transparent;
+  }
+  .gh-comment-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: #f6f8fa;
+    border-bottom: 1px solid #d1d9e0;
+    font-size: 13px;
+    color: #59636e;
+    flex-wrap: wrap;
+  }
+  .gh-comment-author {
+    font-weight: 600;
+    color: #1f2328;
+  }
+  .gh-comment-meta {
+    color: #59636e;
+  }
+  .gh-comment-sep {
+    color: #59636e;
+  }
+  .gh-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 0 7px;
+    line-height: 18px;
+    border-radius: 2em;
+    border: 1px solid transparent;
+  }
+  /* GitHub's "Changes requested" badge — warning/orange palette */
+  .gh-badge-changes {
+    background: #fff1e5;
+    color: #bc4c00;
+    border-color: rgba(188, 76, 0, 0.2);
+    margin-left: 2px;
+  }
+  .gh-badge-bot {
+    background: #ffffff;
+    color: #59636e;
+    border-color: #d1d9e0;
+  }
+  .gh-comment-body {
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #1f2328;
+  }
+  .gh-comment-body p {
+    margin: 0;
+    line-height: 1.5;
+  }
+  .gh-inline-code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 85%;
+    background: rgba(175, 184, 193, 0.2);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    color: #1f2328;
+  }
+
+  /* ---- Commits list inside bot comment ---- */
+  .gh-commits {
+    padding: 8px 16px;
+    border-bottom: 1px solid #d1d9e0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .gh-commit {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #1f2328;
+  }
+  .gh-commit-icon {
+    color: #59636e;
+    flex-shrink: 0;
+  }
+  .gh-sha {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 12px;
+    color: #0969da;
+    background: transparent;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .gh-commit-msg {
+    color: #1f2328;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  /* ---- All checks passed bar ---- */
+  .gh-checks {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border: 1px solid #d1d9e0;
+    border-radius: 6px;
+    background: #f6f8fa;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .gh-check-icon {
+    color: #1a7f37;
+    flex-shrink: 0;
+  }
+  .gh-checks-label {
+    color: #1f2328;
+    font-weight: 600;
+  }
+  .gh-checks-sep {
+    color: #59636e;
+  }
+  .gh-checks-meta {
+    color: #59636e;
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 640px) {
+    .gh-mockup {
+      padding: 14px;
+      font-size: 13px;
+    }
+    .gh-pr-title {
+      font-size: 18px;
+    }
+    .gh-comment { gap: 8px; }
+    .gh-avatar { width: 32px; height: 32px; }
+    .gh-avatar-fallback { font-size: 13px; }
+    .gh-comment-box::before,
+    .gh-comment-box::after { display: none; }
+    .gh-diff-gutter { min-width: 32px; width: 32px; padding: 0 4px; }
+    .gh-commit-msg {
+      white-space: normal;
+    }
+  }
+
+  /* Entrance stagger — each anchored step fades/slides in sequentially.
+     The surrounding .scene controller adds .step-active on a timer. */
+  .gh-mockup [data-anim-step] {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  }
+  .gh-mockup [data-anim-step].step-active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gh-mockup [data-anim-step] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+</style>
