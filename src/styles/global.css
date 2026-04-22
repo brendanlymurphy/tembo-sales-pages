@@ -168,7 +168,11 @@
   .scene > * {
     width: 100%;
   }
-  /* Constrain sections inside scenes to fit within viewport */
+  /* Constrain sections inside scenes to fit within viewport.
+     When content can't shrink to fit (very short viewports or large
+     mockups), allow the section itself to scroll so nothing gets
+     clipped off-screen. overscroll-behavior keeps this inner scroll
+     from chaining up and breaking the page-level scroll snap. */
   .scene .sales-section {
     padding-top: 1.5rem;
     padding-bottom: 1.5rem;
@@ -176,6 +180,24 @@
     flex-direction: column;
     max-height: calc(100vh - 3rem);
     box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+  }
+  .scene .sales-section::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scene .sales-section::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scene .sales-section::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.18);
+    border-radius: 3px;
+  }
+  .scene .sales-section::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.3);
   }
   /* Let mockup wrapper + frame shrink within the scene flex layout */
   .scene .fade-in-section:has(.mockup-frame) {

@@ -200,10 +200,10 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
     <FadeInSection>
       <div class="feedback-text">
         <p class="text-sm font-medium text-black/50 uppercase tracking-widest mb-3">Step 5</p>
-        <h2 class="section-headline">
+        <h2 class="section-headline mb-2">
           Iterate like you would<br /><span class="gradient-text">with any teammate.</span>
         </h2>
-        <p class="section-body mb-3">
+        <p class="section-body mb-3 text-base">
           Leave feedback on the PR. Tembo updates the code and pushes new commits. {prospect.firstName}, same review flow your team already uses.
         </p>
       </div>
@@ -295,33 +295,33 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
     background: #ffffff;
     color: #1f2328;
     border: 1px solid #d1d9e0;
-    border-radius: 12px;
+    border-radius: 10px;
     box-shadow: 0 1px 2px rgba(31, 35, 40, 0.04),
                 0 8px 24px rgba(66, 74, 83, 0.12);
-    padding: 14px;
+    padding: 10px;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
-    font-size: 12px;
+    font-size: 10px;
     line-height: 1.45;
     -webkit-font-smoothing: antialiased;
     overflow: hidden;
     position: relative;
     width: 100%;
-    max-width: 560px;
+    max-width: 440px;
     margin: 0 auto;
   }
 
   /* ---- PR header ---- */
   .gh-pr-header {
-    padding-bottom: 10px;
+    padding-bottom: 8px;
     border-bottom: 1px solid #d1d9e0;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .gh-pr-title {
-    font-size: 17px;
+    font-size: 13px;
     font-weight: 400;
     line-height: 1.25;
     color: #1f2328;
-    margin: 0 0 6px 0;
+    margin: 0 0 4px 0;
     letter-spacing: -0.2px;
   }
   .gh-pr-num {
@@ -332,9 +332,9 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
   .gh-pr-meta {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     flex-wrap: wrap;
-    font-size: 11px;
+    font-size: 9px;
     color: #59636e;
   }
   .gh-pr-meta strong {
@@ -344,16 +344,16 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
   .gh-pr-state {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     background: #1f883d;
     color: #ffffff;
-    font-size: 11px;
+    font-size: 9px;
     font-weight: 500;
     line-height: 1;
-    padding: 4px 8px;
+    padding: 3px 6px;
     border-radius: 2em;
   }
-  .gh-pr-state .gh-state-icon { width: 12px; height: 12px; }
+  .gh-pr-state .gh-state-icon { width: 10px; height: 10px; }
   .gh-state-icon {
     margin-right: 2px;
   }
@@ -362,11 +362,11 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
   }
   .gh-ref {
     font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-    font-size: 11px;
+    font-size: 9px;
     background: #eff1f3;
     color: #1f2328;
-    padding: 1px 5px;
-    border-radius: 6px;
+    padding: 1px 4px;
+    border-radius: 5px;
   }
 
   /* ---- File diff card ---- */
@@ -379,11 +379,11 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
   .gh-file-header {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
+    gap: 5px;
+    padding: 5px 10px;
     background: #f6f8fa;
     border-bottom: 1px solid #d1d9e0;
-    font-size: 11px;
+    font-size: 9px;
   }
   .gh-chevron {
     color: #59636e;
@@ -395,7 +395,7 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
   }
   .gh-file-name {
     font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-    font-size: 11px;
+    font-size: 9px;
     color: #1f2328;
     font-weight: 600;
   }
@@ -403,9 +403,9 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
     margin-left: auto;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-    font-size: 11px;
+    font-size: 9px;
     font-weight: 500;
   }
   .gh-diff-add { color: #1a7f37; }
@@ -416,8 +416,8 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
     align-items: center;
   }
   .gh-diff-block {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 1px;
     display: inline-block;
   }
@@ -427,8 +427,8 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
   /* ---- Diff body ---- */
   .gh-diff {
     font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-    font-size: 11px;
-    line-height: 17px;
+    font-size: 9px;
+    line-height: 14px;
     background: #ffffff;
   }
   .gh-diff-hunk,
@@ -451,9 +451,9 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
     white-space: pre;
   }
   .gh-diff-gutter {
-    min-width: 34px;
-    width: 34px;
-    padding: 0 6px;
+    min-width: 28px;
+    width: 28px;
+    padding: 0 5px;
     text-align: right;
     color: #59636e;
     background: #f6f8fa;
@@ -463,8 +463,8 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
     flex-shrink: 0;
   }
   .gh-diff-sign {
-    width: 16px;
-    min-width: 16px;
+    width: 14px;
+    min-width: 14px;
     padding: 0 2px;
     text-align: center;
     user-select: none;
@@ -513,21 +513,21 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
   /* ---- Timeline connector between diff and comments ---- */
   .gh-timeline-rail {
     width: 2px;
-    height: 12px;
+    height: 10px;
     background: #d1d9e0;
-    margin: 0 0 0 15px;
+    margin: 0 0 0 12px;
   }
 
   /* ---- Comments ---- */
   .gh-comment {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     align-items: flex-start;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .gh-avatar {
-    width: 28px;
-    height: 28px;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
     flex-shrink: 0;
     object-fit: cover;
@@ -540,7 +540,7 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
     justify-content: center;
     background: #0969da;
     color: #ffffff;
-    font-size: 12px;
+    font-size: 10px;
     font-weight: 600;
     border: none;
   }
@@ -551,7 +551,7 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
     background: #1f2328;
     border: none;
   }
-  .gh-avatar-tembo svg { width: 16px; height: 16px; }
+  .gh-avatar-tembo svg { width: 13px; height: 13px; }
   .gh-comment-box {
     flex: 1;
     min-width: 0;
@@ -591,11 +591,11 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
   .gh-comment-header {
     display: flex;
     align-items: center;
-    gap: 5px;
-    padding: 6px 10px;
+    gap: 4px;
+    padding: 5px 8px;
     background: #f6f8fa;
     border-bottom: 1px solid #d1d9e0;
-    font-size: 11px;
+    font-size: 9px;
     color: #59636e;
     flex-wrap: wrap;
   }
@@ -612,15 +612,15 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
   .gh-badge {
     display: inline-flex;
     align-items: center;
-    gap: 3px;
-    font-size: 10px;
+    gap: 2px;
+    font-size: 8px;
     font-weight: 500;
-    padding: 0 6px;
-    line-height: 16px;
+    padding: 0 5px;
+    line-height: 14px;
     border-radius: 2em;
     border: 1px solid transparent;
   }
-  .gh-badge svg { width: 10px; height: 10px; }
+  .gh-badge svg { width: 8px; height: 8px; }
   /* GitHub's "Changes requested" badge — warning/orange palette */
   .gh-badge-changes {
     background: #fff1e5;
@@ -634,8 +634,8 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
     border-color: #d1d9e0;
   }
   .gh-comment-body {
-    padding: 10px 12px;
-    font-size: 12px;
+    padding: 8px 10px;
+    font-size: 10px;
     color: #1f2328;
   }
   .gh-comment-body p {
@@ -647,34 +647,34 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
     font-size: 85%;
     background: rgba(175, 184, 193, 0.2);
     padding: 0.15em 0.35em;
-    border-radius: 6px;
+    border-radius: 5px;
     color: #1f2328;
   }
 
   /* ---- Commits list inside bot comment ---- */
   .gh-commits {
-    padding: 6px 12px;
+    padding: 5px 10px;
     border-bottom: 1px solid #d1d9e0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
   }
   .gh-commit {
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-size: 11px;
+    gap: 5px;
+    font-size: 9px;
     color: #1f2328;
   }
   .gh-commit-icon {
     color: #59636e;
     flex-shrink: 0;
-    width: 14px;
-    height: 14px;
+    width: 12px;
+    height: 12px;
   }
   .gh-sha {
     font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-    font-size: 11px;
+    font-size: 9px;
     color: #0969da;
     background: transparent;
     padding: 0;
@@ -690,21 +690,21 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
 
   /* ---- All checks passed bar ---- */
   .gh-checks {
-    margin-top: 10px;
-    padding: 8px 12px;
+    margin-top: 8px;
+    padding: 6px 10px;
     border: 1px solid #d1d9e0;
-    border-radius: 6px;
+    border-radius: 5px;
     background: #f6f8fa;
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-size: 11px;
+    gap: 5px;
+    font-size: 9px;
   }
   .gh-check-icon {
     color: #1a7f37;
     flex-shrink: 0;
-    width: 14px;
-    height: 14px;
+    width: 12px;
+    height: 12px;
   }
   .gh-checks-label {
     color: #1f2328;
@@ -720,14 +720,14 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
   /* ---- Responsive ---- */
   @media (max-width: 640px) {
     .gh-mockup {
-      padding: 12px;
+      padding: 8px;
     }
     .gh-pr-title {
-      font-size: 15px;
+      font-size: 12px;
     }
     .gh-comment-box::before,
     .gh-comment-box::after { display: none; }
-    .gh-diff-gutter { min-width: 26px; width: 26px; padding: 0 3px; }
+    .gh-diff-gutter { min-width: 22px; width: 22px; padding: 0 3px; }
     .gh-commit-msg { white-space: normal; }
     /* Hide the more verbose branch metadata on very small screens */
     .gh-pr-meta-text { display: none; }
