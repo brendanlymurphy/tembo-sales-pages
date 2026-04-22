@@ -34,21 +34,12 @@ const prData = [
 ];
 ---
 
-<section class="sales-section">
-  <FadeInSection>
-    <p class="text-sm font-medium text-black/50 uppercase tracking-widest mb-3">Step 2</p>
-    <h2 class="section-headline mb-2">
-      One task. Multiple repos.<br /><span class="gradient-text">Coordinated changes.</span>
-    </h2>
-    <p class="section-body mb-3 text-base">
-      A single task can open PRs across multiple repositories, even across platforms.
-      Update {prospect.company}'s API and client libraries in one coordinated change.
-    </p>
-  </FadeInSection>
-
-  <FadeInSection>
-    <div class="mr-roses-wrap">
-      <MockupFrame theme="light" entrance="scale-blur" title="app.tembo.io" barTextClass="text-black/40">
+<section class="sales-section codebase-section">
+  <div class="codebase-layout">
+    <FadeInSection>
+      <div class="codebase-mockup-wrap">
+        <div class="mr-roses-wrap">
+          <MockupFrame theme="light" entrance="scale-blur" title="app.tembo.io" barTextClass="text-black/40">
         <div class="mr-outer">
           <div class="mr-content">
             <!-- Task title -->
@@ -341,12 +332,98 @@ const prData = [
             </div>
           </div>
         </div>
-      </MockupFrame>
-    </div>
-  </FadeInSection>
+          </MockupFrame>
+        </div>
+      </div>
+    </FadeInSection>
+
+    <FadeInSection>
+      <div class="codebase-text">
+        <p class="text-sm font-medium text-black/50 uppercase tracking-widest mb-3">Step 2</p>
+        <h2 class="section-headline mb-2">
+          One task. Multiple repos.<br /><span class="gradient-text">Coordinated changes.</span>
+        </h2>
+        <p class="section-body mb-3 text-base">
+          A single task can open PRs across multiple repositories, even across platforms.
+          Update {prospect.company}'s API and client libraries in one coordinated change.
+        </p>
+      </div>
+    </FadeInSection>
+  </div>
 </section>
 
 <style>
+  /* ================================================================
+     Side-by-side layout (mirror of Step 5 / SectionFeedback).
+     Mockup on the LEFT, text on the RIGHT; both vertically centered and
+     the whole container horizontally centered on the page.
+     ================================================================ */
+  .codebase-section {
+    max-width: 72rem !important;
+  }
+  .codebase-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+  }
+  .codebase-mockup-wrap {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+  .codebase-text {
+    width: 100%;
+  }
+
+  @media (min-width: 900px) {
+    .codebase-layout {
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    /* Mockup column (first FadeInSection) on the LEFT */
+    .codebase-layout > :global(.fade-in-section:first-child) {
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 440px;
+    }
+    /* Text column (second FadeInSection) on the RIGHT */
+    .codebase-layout > :global(.fade-in-section:last-child) {
+      flex: 0 1 auto;
+      max-width: 340px;
+    }
+  }
+
+  /* Entrance — text slides in from the right, mockup fades in softly */
+  .codebase-layout > :global(.fade-in-section:last-child) {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.7s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .codebase-layout > :global(.fade-in-section:last-child.is-visible) {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .codebase-layout > :global(.fade-in-section:first-child) {
+    opacity: 0;
+    transform: none;
+    transition: opacity 0.5s ease-out;
+  }
+  .codebase-layout > :global(.fade-in-section:first-child.is-visible) {
+    opacity: 1;
+  }
+  @media (max-width: 899px) {
+    .codebase-layout > :global(.fade-in-section:last-child) {
+      transform: translateY(20px);
+    }
+    .codebase-layout > :global(.fade-in-section:last-child.is-visible) {
+      transform: translateY(0);
+    }
+  }
+
   /* ================================================================
      Multi-Repo Operations Mockup — Light theme, Tembo app UI
      Spacing and typography values from Figma reference
@@ -355,6 +432,9 @@ const prData = [
   /* Mockup wrapper */
   .mr-roses-wrap {
     position: relative;
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
   }
   .mr-roses-wrap .mockup-frame {
     margin-bottom: 0;
@@ -368,7 +448,7 @@ const prData = [
   }
 
   .mr-content {
-    padding: 14px 16px 0;
+    padding: 10px 10px 0;
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -382,15 +462,15 @@ const prData = [
   .mr-title-row {
     display: flex;
     align-items: flex-start;
-    gap: 24px;
+    gap: 10px;
   }
   .mr-title-text {
     flex: 1;
     color: rgba(0, 0, 0, 0.92);
-    font-size: 20px;
+    font-size: 15px;
     font-family: 'Inter', sans-serif;
     font-weight: 600;
-    line-height: 28px;
+    line-height: 20px;
   }
   .mr-title-dots {
     width: 28px;
@@ -407,24 +487,24 @@ const prData = [
 
   /* Metadata block */
   .mr-meta-block {
-    padding: 16px 8px 0 8px;
+    padding: 10px 4px 0 4px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
   }
   .mr-meta-row {
-    height: 24px;
+    height: 22px;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
   }
   .mr-meta-label {
-    width: 92px;
+    width: 68px;
     color: rgba(0, 0, 0, 0.60);
-    font-size: 14px;
+    font-size: 11px;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
-    line-height: 20px;
+    line-height: 16px;
     flex-shrink: 0;
   }
   .mr-meta-pill {
@@ -444,11 +524,11 @@ const prData = [
   }
   .mr-meta-pill-text {
     color: rgba(0, 0, 0, 0.80);
-    font-size: 13px;
+    font-size: 11px;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
-    line-height: 16px;
-    padding: 0 4px;
+    line-height: 14px;
+    padding: 0 3px;
   }
   .mr-meta-pill-chevron {
     opacity: 0.4;
@@ -471,38 +551,38 @@ const prData = [
   }
   .mr-origin-text {
     color: #474747;
-    font-size: 13px;
+    font-size: 11px;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
-    line-height: 16px;
-    padding: 0 4px;
+    line-height: 14px;
+    padding: 0 3px;
   }
 
   /* Separator */
   .mr-separator {
-    height: 12px;
+    height: 8px;
   }
 
   /* Tabs */
   .mr-tabs-area {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
   }
   .mr-tabs {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
   }
   .mr-tab {
-    height: 28px;
-    padding: 4px 10px;
-    border-radius: 8px;
+    height: 24px;
+    padding: 3px 8px;
+    border-radius: 6px;
     color: rgba(0, 0, 0, 0.60);
-    font-size: 14px;
+    font-size: 11px;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
-    line-height: 20px;
+    line-height: 16px;
     display: flex;
     align-items: center;
   }
@@ -538,7 +618,7 @@ const prData = [
   .mr-pr-top-row {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     flex-wrap: wrap;
   }
   .mr-pr-icon {
@@ -546,44 +626,44 @@ const prData = [
   }
   .mr-pr-number {
     color: rgba(0, 0, 0, 0.60);
-    font-size: 13px;
+    font-size: 11px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    line-height: 14px;
+  }
+  .mr-pr-title {
+    color: rgba(0, 0, 0, 0.80);
+    font-size: 12px;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
     line-height: 16px;
   }
-  .mr-pr-title {
-    color: rgba(0, 0, 0, 0.80);
-    font-size: 14px;
-    font-family: 'Inter', sans-serif;
-    font-weight: 500;
-    line-height: 20px;
-  }
   .mr-pr-diff-area {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 4px;
-    border-radius: 8px;
-    height: 24px;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 6px;
+    height: 22px;
   }
   .mr-diff-add {
     color: #01710C;
-    font-size: 14px;
+    font-size: 11px;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
-    line-height: 20px;
+    line-height: 16px;
   }
   .mr-diff-sep {
     color: rgba(0, 0, 0, 0.60);
-    font-size: 14px;
+    font-size: 11px;
     font-weight: 500;
   }
   .mr-diff-del {
     color: #AD0000;
-    font-size: 14px;
+    font-size: 11px;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
-    line-height: 20px;
+    line-height: 16px;
   }
   .mr-diff-divider {
     width: 1px;
@@ -592,23 +672,23 @@ const prData = [
   }
   .mr-view-diff {
     color: rgba(0, 0, 0, 0.40);
-    font-size: 13px;
+    font-size: 11px;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
-    line-height: 16px;
+    line-height: 14px;
   }
   .mr-pr-bottom-row {
     display: flex;
     align-items: center;
-    gap: 4px;
-    padding-left: 24px;
+    gap: 3px;
+    padding-left: 16px;
   }
   .mr-pr-time {
     color: rgba(0, 0, 0, 0.60);
-    font-size: 13px;
+    font-size: 11px;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
-    line-height: 16px;
+    line-height: 14px;
     padding: 0 2px;
   }
   .mr-repo-tag {
@@ -627,62 +707,62 @@ const prData = [
   }
   .mr-repo-tag-text {
     color: #474747;
-    font-size: 13px;
+    font-size: 11px;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
-    line-height: 16px;
-    padding: 0 4px;
+    line-height: 14px;
+    padding: 0 3px;
   }
 
   /* PR action buttons */
   .mr-pr-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     padding: 2px 0;
     flex-shrink: 0;
   }
   .mr-btn-secondary {
-    height: 28px;
-    padding: 4px 10px;
+    height: 24px;
+    padding: 3px 8px;
     background: rgba(0, 0, 0, 0.04);
-    border-radius: 8px;
+    border-radius: 6px;
     border: none;
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     color: rgba(0, 0, 0, 0.60);
-    font-size: 14px;
+    font-size: 11px;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
-    line-height: 20px;
+    line-height: 16px;
     cursor: pointer;
   }
   .mr-btn-primary {
-    height: 28px;
-    padding: 4px 10px;
+    height: 24px;
+    padding: 3px 8px;
     background: #141414;
     box-shadow: 0px 1px 2px rgba(255, 255, 255, 0.16) inset, 0px -1px 2px rgba(255, 255, 255, 0.12) inset, 0px 0px 0px 1px rgba(0, 0, 0, 0.22);
-    border-radius: 8px;
+    border-radius: 6px;
     border: none;
     color: rgba(255, 255, 255, 0.92);
-    font-size: 14px;
+    font-size: 11px;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
-    line-height: 20px;
+    line-height: 16px;
     cursor: pointer;
   }
   .mr-btn-view-all {
-    height: 28px;
-    padding: 4px 10px;
+    height: 24px;
+    padding: 3px 8px;
     background: rgba(0, 0, 0, 0.04);
-    border-radius: 8px;
+    border-radius: 6px;
     border: none;
     color: rgba(0, 0, 0, 0.60);
-    font-size: 14px;
+    font-size: 11px;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
-    line-height: 20px;
+    line-height: 16px;
     cursor: pointer;
   }
 
@@ -705,10 +785,10 @@ const prData = [
   .mr-actions-log-title {
     flex: 1;
     color: rgba(0, 0, 0, 0.80);
-    font-size: 13px;
+    font-size: 11px;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
-    line-height: 16px;
+    line-height: 14px;
   }
   .mr-actions-log-body {
     padding-top: 4px;
@@ -752,21 +832,21 @@ const prData = [
   .mr-log-entry-title {
     flex: 1;
     color: rgba(0, 0, 0, 0.80);
-    font-size: 14px;
-    font-family: 'Inter', sans-serif;
-    font-weight: 500;
-    line-height: 20px;
-  }
-  .mr-log-timestamp {
-    color: rgba(0, 0, 0, 0.40);
     font-size: 11px;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
-    line-height: 14px;
+    line-height: 16px;
+  }
+  .mr-log-timestamp {
+    color: rgba(0, 0, 0, 0.40);
+    font-size: 10px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    line-height: 12px;
     flex-shrink: 0;
   }
   .mr-log-entry-body {
-    padding: 4px 4px 4px 30px;
+    padding: 3px 3px 3px 20px;
   }
 
   /* Log message */
@@ -782,10 +862,10 @@ const prData = [
   }
   .mr-log-msg-text {
     color: rgba(0, 0, 0, 0.60);
-    font-size: 13px;
+    font-size: 11px;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
-    line-height: 16px;
+    line-height: 14px;
   }
 
   /* Diff card in editing file log */
@@ -803,10 +883,10 @@ const prData = [
   }
   .mr-diff-filename {
     color: rgba(0, 0, 0, 0.60);
-    font-size: 13px;
+    font-size: 11px;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
-    line-height: 16px;
+    line-height: 14px;
   }
   .mr-diff-table {
     border-radius: 8px;
@@ -819,15 +899,15 @@ const prData = [
     min-height: 24px;
   }
   .mr-diff-gutter {
-    width: 32px;
+    width: 22px;
     flex-shrink: 0;
     text-align: center;
     color: rgba(0, 0, 0, 0.40);
-    font-size: 13px;
+    font-size: 11px;
     font-family: 'Inter', sans-serif;
     font-weight: 520;
-    line-height: 20px;
-    padding: 2px 8px;
+    line-height: 16px;
+    padding: 2px 4px;
     border-right: 1px solid rgba(0, 0, 0, 0.08);
     display: flex;
     align-items: center;
@@ -835,17 +915,21 @@ const prData = [
   }
   .mr-diff-code {
     flex: 1;
-    padding: 2px 8px;
+    padding: 2px 6px;
     display: flex;
     align-items: center;
+    min-width: 0;
+    overflow: hidden;
   }
   .mr-diff-code code {
     color: rgba(0, 0, 0, 0.80);
-    font-size: 14px;
+    font-size: 11px;
     font-family: 'SF Mono', monospace;
     font-weight: 500;
-    line-height: 20px;
+    line-height: 16px;
     white-space: pre;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .mr-diff-added .mr-diff-gutter,
   .mr-diff-added .mr-diff-code {
@@ -876,17 +960,21 @@ const prData = [
 
   /* Code tag pills */
   .mr-code-tag {
-    height: 20px;
+    height: 18px;
     display: inline-flex;
     align-items: center;
     padding: 0 4px;
     background: rgba(0, 0, 0, 0.06);
-    border-radius: 6px;
+    border-radius: 5px;
     color: #474747;
-    font-size: 13px;
+    font-size: 10px;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
-    line-height: 16px;
+    line-height: 14px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .mr-log-tag-row {
     padding-top: 4px;
@@ -902,9 +990,9 @@ const prData = [
   }
   .mr-log-search-label {
     color: rgba(0, 0, 0, 0.60);
-    font-size: 13px;
+    font-size: 11px;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
-    line-height: 16px;
+    line-height: 14px;
   }
 </style>

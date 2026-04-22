@@ -235,6 +235,32 @@
     }
   }
 
+  /* Very short viewports: let the section itself scroll when the mockup
+     auto-scaling can't shrink content enough to fit. This only kicks in
+     on severely constrained viewports so that normal-height windows
+     don't capture wheel scroll and break page scroll-snapping.
+     overscroll-behavior: contain prevents the inner scroll from chaining
+     out to the page. */
+  @media (max-height: 600px) {
+    .scene .sales-section {
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+    }
+    .scene .sales-section::-webkit-scrollbar {
+      width: 6px;
+    }
+    .scene .sales-section::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .scene .sales-section::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.18);
+      border-radius: 3px;
+    }
+  }
+
   /* ================================================================
      MOCKUP ENTRANCE ANIMATIONS
      Each MockupFrame gets a unique scroll-triggered entrance.
