@@ -240,18 +240,21 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
     .feedback-layout {
       flex-direction: row;
       align-items: center;
-      gap: 3rem;
+      justify-content: center;
+      gap: 2rem;
     }
-    /* Mockup column (first FadeInSection in DOM) on the LEFT, wider */
+    /* Mockup column (first FadeInSection in DOM) on the LEFT — size to
+       the mockup's natural width so the column doesn't leave dead space. */
     .feedback-layout > :global(.fade-in-section:first-child) {
-      flex: 1 1 0%;
+      flex: 0 1 auto;
       min-width: 0;
-      width: 100%;
+      max-width: 440px;
     }
-    /* Text column (second FadeInSection) on the RIGHT, narrower */
+    /* Text column (second FadeInSection) on the RIGHT — narrower, sits
+       right next to the mockup so the pair reads as one centered unit. */
     .feedback-layout > :global(.fade-in-section:last-child) {
-      flex: 0 0 38%;
-      max-width: 38%;
+      flex: 0 1 auto;
+      max-width: 340px;
     }
   }
 
