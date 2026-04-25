@@ -1,0 +1,289 @@
+---
+import type { ProspectConfig } from '../content/prospects/_schema';
+import FadeInSection from './FadeInSection.astro';
+
+interface Props {
+  prospect: ProspectConfig;
+}
+
+const { prospect } = Astro.props;
+
+// Trust-signal cards. Step indices line up with [data-anim-step] reveal cadence
+// driven by the scene controller in [slug].astro (250ms between steps).
+// Order is top-left → top-right → middle-left → ... so the diagonal stagger
+// reads naturally.
+const cards = [
+  {
+    title: 'SOC 2 Type II',
+    description: 'Independently audited and certified',
+    icon: 'shield',
+  },
+  {
+    title: 'Your VPC',
+    description: 'Code never leaves your network',
+    icon: 'lock',
+  },
+  {
+    title: 'Full audit trail',
+    description: 'Every agent action logged and traceable',
+    icon: 'clipboard',
+  },
+  {
+    title: 'SSO',
+    description: 'Okta, Azure AD, Google Workspace',
+    icon: 'key',
+  },
+  {
+    title: 'Any cloud',
+    description: 'AWS, GCP, Azure, or bare metal',
+    icon: 'cloud',
+  },
+  {
+    title: 'GDPR compliant',
+    description: 'HIPAA in progress',
+    icon: 'check',
+  },
+];
+---
+
+<section class="sales-section security-section">
+  <FadeInSection>
+    <p class="text-sm font-medium text-black/50 uppercase tracking-widest mb-3">Step 6</p>
+    <h2 class="section-headline mb-2">
+      Enterprise-grade security.<br /><span class="gradient-text">Built in from day one.</span>
+    </h2>
+    <p class="section-body mb-3 text-base">
+      SOC 2 Type II certified. Deploys inside your VPC. {prospect.firstName}, your code, credentials, and data never leave your network.
+    </p>
+  </FadeInSection>
+
+  <FadeInSection>
+    <div class="security-panel">
+      <div class="security-grid">
+        {cards.map((card, i) => (
+          <div class="security-card" data-anim-step={i + 1}>
+            <div class="security-icon" aria-hidden="true">
+              {card.icon === 'shield' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.5 4 5.5v6c0 4.5 3.2 8.6 8 10 4.8-1.4 8-5.5 8-10v-6l-8-3Z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              )}
+              {card.icon === 'lock' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="11" width="16" height="10" rx="2" />
+                  <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                  <circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none" />
+                </svg>
+              )}
+              {card.icon === 'clipboard' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="4" width="14" height="17" rx="2" />
+                  <path d="M9 3.5h6a1 1 0 0 1 1 1V6a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" />
+                  <path d="M8.5 11h7M8.5 14h7M8.5 17h4.5" />
+                </svg>
+              )}
+              {card.icon === 'key' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="8" cy="15" r="4" />
+                  <path d="m10.8 12.2 8.2-8.2" />
+                  <path d="m17 6 2 2" />
+                  <path d="m14.5 8.5 2 2" />
+                </svg>
+              )}
+              {card.icon === 'cloud' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7.5 19a4.5 4.5 0 0 1-.5-8.97 6 6 0 0 1 11.66 1.5A4 4 0 0 1 17.5 19h-10Z" />
+                </svg>
+              )}
+              {card.icon === 'check' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m8.5 12.2 2.4 2.4 4.6-4.8" />
+                </svg>
+              )}
+            </div>
+            <div class="security-card-body">
+              <h3 class="security-card-title">{card.title}</h3>
+              <p class="security-card-desc">{card.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="security-trust-link" data-anim-step="7">
+        <a href="https://trust.delve.co/tembo" target="_blank" rel="noopener noreferrer">
+          View Trust Center
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 3.5h7.5V11" />
+            <path d="m12.5 3.5-9 9" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </FadeInSection>
+</section>
+
+<style>
+  /* ================================================================
+     Step 6 — Enterprise Security trust panel.
+
+     Visually distinct from Steps 1–5: no MockupFrame, no window chrome,
+     no painted background. A clean light "infographic" container with
+     a 2×3 grid of trust-signal cards. Cards use simple monochrome SVG
+     icons (no emoji) and consistent typography.
+     ================================================================ */
+  .security-section {
+    max-width: 56rem !important;
+  }
+
+  .security-panel {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.04),
+      0 12px 32px rgba(15, 23, 42, 0.06);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    color: #0f172a;
+  }
+
+  @media (min-width: 768px) {
+    .security-panel {
+      padding: 2rem;
+    }
+  }
+
+  /* 2×3 grid — collapses to a single column on narrow screens */
+  .security-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 640px) {
+    .security-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+  }
+
+  .security-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+    padding: 1rem 1.125rem;
+    background: #fafbfc;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    border-radius: 10px;
+  }
+
+  .security-icon {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #475569;
+  }
+  .security-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .security-card-body {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .security-card-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #0f172a;
+    margin: 0 0 0.125rem 0;
+    letter-spacing: -0.005em;
+  }
+
+  .security-card-desc {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: #475569;
+    margin: 0;
+  }
+
+  .security-trust-link {
+    margin-top: 1.25rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .security-trust-link a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #475569;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .security-trust-link a:hover {
+    color: #0f172a;
+    border-bottom-color: rgba(15, 23, 42, 0.2);
+  }
+
+  /* ================================================================
+     Staggered entrance — diagonal sweep top-left → bottom-right.
+     Cards pre-animate with their own fade/translate, then become
+     `step-active` on the scene's auto-anim timer (250ms between steps).
+     The "View Trust Center" link uses step 7 so it lands last.
+
+     We override the global [data-anim-step] CSS (which has translateY=10
+     and 0.45s transition) with a slightly softer 0.5s curve so the cards
+     feel calm/enterprise rather than snappy.
+     ================================================================ */
+  .security-card[data-anim-step],
+  .security-trust-link[data-anim-step] {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.5s ease-out,
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .security-card[data-anim-step].step-active,
+  .security-trust-link[data-anim-step].step-active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Reduced motion fallback — show everything immediately, no transitions */
+  @media (prefers-reduced-motion: reduce) {
+    .security-card[data-anim-step],
+    .security-trust-link[data-anim-step] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* On short viewports, tighten padding so the panel fits inside the
+     viewport-locked scene without auto-scroll kicking in. */
+  @media (max-height: 700px) {
+    .security-panel {
+      padding: 1.125rem;
+    }
+    .security-card {
+      padding: 0.75rem 0.875rem;
+      gap: 0.75rem;
+    }
+    .security-icon { width: 24px; height: 24px; }
+    .security-icon svg { width: 18px; height: 18px; }
+    .security-card-title { font-size: 0.875rem; }
+    .security-card-desc { font-size: 0.75rem; line-height: 1.35; }
+    .security-trust-link { margin-top: 0.875rem; }
+  }
+</style>

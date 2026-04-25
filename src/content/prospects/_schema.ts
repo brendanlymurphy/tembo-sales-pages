@@ -30,7 +30,7 @@ export interface ProspectConfig {
     automations: boolean;
     agentChoice: boolean;
     feedback: boolean;
-    proof: boolean;
+    security: boolean;
   };
   ctaType: 'calendly' | 'link' | 'email';
   ctaUrl: string;

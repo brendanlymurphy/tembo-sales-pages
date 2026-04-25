@@ -18,8 +18,18 @@
     "Production issues sitting untriaged across large codebases",
     "Cross-repo changes that take days of manual coordination"
   ],
-  "repos": ["core-platform", "flight-systems", "data-pipeline", "infra"],
-  "techStack": ["Java", "Python", "Kubernetes", "Terraform"],
+  "repos": [
+    "core-platform",
+    "flight-systems",
+    "data-pipeline",
+    "infra"
+  ],
+  "techStack": [
+    "Java",
+    "Python",
+    "Kubernetes",
+    "Terraform"
+  ],
   "heroHeadline": "CiCi, this is Tembo running alongside GE Aerospace's engineering team.",
   "heroSubtext": "Built for your stack and workflow. Not a generic demo.",
   "calendarStats": {
@@ -34,7 +44,7 @@
     "automations": true,
     "agentChoice": true,
     "feedback": true,
-    "proof": true
+    "security": true
   },
   "ctaType": "calendly",
   "ctaUrl": "https://calendly.com/tembo/demo",
