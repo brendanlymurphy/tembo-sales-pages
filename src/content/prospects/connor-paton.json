@@ -3,11 +3,11 @@
   "firstName": "Connor",
   "lastName": "Paton",
   "fullName": "Connor Paton",
-  "role": "CGO",
+  "role": "Founder",
   "company": "Acme Corp",
-  "companyLogo": null,
-  "profileImage": null,
-  "companyImage": null,
+  "companyLogo": noshable.png,
+  "profileImage": connor_paton.jpeg,
+  "companyImage": noshable.png,
   "targetAudience": [
     "Engineering teams that want agents shipping code, not just suggesting it",
     "Platform teams coordinating changes across multiple repos",
@@ -30,7 +30,7 @@
     "PostgreSQL",
     "Terraform"
   ],
-  "heroHeadline": "Connor, this is how your team delegates to Tembo.",
+  "heroHeadline": "Connor, this is how your team could delegate to Tembo.",
   "heroSubtext": "Built for your stack. Your workflow. No generic demo.",
   "calendarStats": {
     "prsOpened": 14,
@@ -45,10 +45,10 @@
     "feedback": true,
     "security": true
   },
-  "ctaType": "calendly",
-  "ctaUrl": "https://calendly.com/tembo/demo",
-  "ctaLabel": "Book a 15-min walkthrough",
-  "senderName": "Brendan",
+  "ctaType": "avoma",
+  "ctaUrl": "https://book.avoma.com/tembo/30-minute-meeting/",
+  "ctaLabel": "Book a 30-min walkthrough",
+  "senderName": "Connor",
   "senderRole": "Growth @ Tembo",
   "createdAt": "2026-03-31",
   "expiresAt": null
