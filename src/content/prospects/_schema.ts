@@ -26,7 +26,6 @@ export interface ProspectConfig {
   sections: {
     how: boolean;
     codebase: boolean;
-    multiRepo: boolean;
     automations: boolean;
     agentChoice: boolean;
     feedback: boolean;

@@ -40,7 +40,6 @@
   "sections": {
     "how": true,
     "codebase": true,
-    "multiRepo": true,
     "automations": true,
     "agentChoice": true,
     "feedback": true,

@@ -4,7 +4,6 @@ import Hero from '../../components/Hero.astro';
 import CalendarTease from '../../components/CalendarTease.astro';
 import SectionHow from '../../components/SectionHow.astro';
 import SectionCodebase from '../../components/SectionCodebase.astro';
-import SectionMultiRepo from '../../components/SectionMultiRepo.astro';
 import SectionAutomations from '../../components/SectionAutomations.astro';
 import SectionAgentChoice from '../../components/SectionAgentChoice.astro';
 import SectionFeedback from '../../components/SectionFeedback.astro';
@@ -54,7 +53,6 @@ const p = prospect;
 const sceneCount = 3
   + (p.sections.how ? 1 : 0)
   + (p.sections.codebase ? 1 : 0)
-  + (p.sections.multiRepo ? 1 : 0)
   + (p.sections.automations ? 1 : 0)
   + (p.sections.agentChoice ? 1 : 0)
   + (p.sections.feedback ? 1 : 0)
@@ -84,11 +82,6 @@ const snapTargetCount = sceneCount + heroExtraTargets;
         {p.sections.codebase && (
           <div class="scene">
             <SectionCodebase prospect={p} />
-          </div>
-        )}
-        {p.sections.multiRepo && (
-          <div class="scene">
-            <SectionMultiRepo prospect={p} />
           </div>
         )}
         {p.sections.automations && (
