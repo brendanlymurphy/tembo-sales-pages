@@ -1,5 +1,6 @@
 ---
 import type { ProspectConfig } from '../content/prospects/_schema';
+import TrustedLogos from './TrustedLogos.astro';
 
 interface Props {
   prospect: ProspectConfig;
@@ -8,18 +9,18 @@ interface Props {
 const { prospect } = Astro.props;
 ---
 
-<section class="sales-section text-center" data-cta>
-  <div class="max-w-xl mx-auto">
+<section class="cta-section text-center" data-cta>
+  <div class="cta-inner">
     <div class="fade-in-section">
-      <div class="w-16 h-px bg-black/10 mx-auto mb-16"></div>
+      <div class="w-16 h-px bg-black/10 mx-auto mb-10"></div>
     </div>
     <div class="fade-in-section">
-      <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-6 text-black/[0.92]">
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-5 text-black/[0.92]">
         Ready to start delegating?
       </h2>
     </div>
     <div class="fade-in-section">
-      <p class="section-body mb-10">
+      <p class="section-body mb-8">
         {prospect.firstName}, let's get Tembo running on {prospect.company}'s repos.
         Pick a time — start free, scale when ready.
       </p>
@@ -33,9 +34,52 @@ const { prospect } = Astro.props;
       </a>
     </div>
     <div class="fade-in-section">
-      <div class="mt-16 text-sm text-black/40">
+      <div class="mt-8 text-sm text-black/40">
         <p>— {prospect.senderName}, {prospect.senderRole}</p>
       </div>
     </div>
   </div>
+  <div class="fade-in-section cta-trusted-wrap">
+    <TrustedLogos />
+  </div>
 </section>
+
+<style>
+  /* CTA gets its own wrapper so the trusted-logos carousel can extend wider
+     than the narrow .max-w-2xl reading column used by other sections, while
+     still fitting inside the scene viewport. */
+  .cta-section {
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    max-height: calc(100vh - 3rem);
+  }
+  @media (min-height: 800px) {
+    .cta-section {
+      padding-top: 2rem;
+      padding-bottom: 2rem;
+    }
+  }
+  @media (max-height: 700px) {
+    .cta-trusted-wrap { margin-top: 1.25rem; }
+  }
+  .cta-inner {
+    width: 100%;
+    max-width: 36rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cta-trusted-wrap {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 2rem;
+  }
+</style>
