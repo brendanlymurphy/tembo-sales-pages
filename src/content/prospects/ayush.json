@@ -18,8 +18,18 @@
     "Cross-project changes that need coordination across repos",
     "Client deadlines slipping because code review and iteration take too long"
   ],
-  "repos": ["client-portal", "data-platform", "api-gateway", "shared-components"],
-  "techStack": ["React", "Python", "Azure", "Terraform"],
+  "repos": [
+    "client-portal",
+    "data-platform",
+    "api-gateway",
+    "shared-components"
+  ],
+  "techStack": [
+    "React",
+    "Python",
+    "Azure",
+    "Terraform"
+  ],
   "heroHeadline": "Ayush, this is Tembo running alongside Deloitte's engineering team.",
   "heroSubtext": "Built for your stack and workflow. Not a generic demo.",
   "calendarStats": {
@@ -34,7 +44,8 @@
     "automations": true,
     "agentChoice": true,
     "feedback": true,
-    "proof": true
+    "proof": true,
+    "security": true
   },
   "ctaType": "calendly",
   "ctaUrl": "https://calendly.com/tembo/demo",

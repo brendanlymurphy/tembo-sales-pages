@@ -18,8 +18,18 @@
     "Production bugs sitting in the queue while the team sleeps",
     "Cross-repo changes that take days of manual coordination"
   ],
-  "repos": ["api", "web-app", "shared-lib", "docs"],
-  "techStack": ["Next.js", "TypeScript", "PostgreSQL", "Terraform"],
+  "repos": [
+    "api",
+    "web-app",
+    "shared-lib",
+    "docs"
+  ],
+  "techStack": [
+    "Next.js",
+    "TypeScript",
+    "PostgreSQL",
+    "Terraform"
+  ],
   "heroHeadline": "Connor, this is how your team delegates to Tembo.",
   "heroSubtext": "Built for your stack. Your workflow. No generic demo.",
   "calendarStats": {
@@ -34,7 +44,8 @@
     "automations": true,
     "agentChoice": true,
     "feedback": true,
-    "proof": true
+    "proof": true,
+    "security": true
   },
   "ctaType": "calendly",
   "ctaUrl": "https://calendly.com/tembo/demo",

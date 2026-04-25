@@ -18,8 +18,18 @@
     "Bug fixes and updates stuck in the backlog for weeks",
     "Manual coordination slowing down feature launches"
   ],
-  "repos": ["church-app", "website", "giving-platform", "volunteer-portal"],
-  "techStack": ["React", "Node.js", "PostgreSQL", "AWS"],
+  "repos": [
+    "church-app",
+    "website",
+    "giving-platform",
+    "volunteer-portal"
+  ],
+  "techStack": [
+    "React",
+    "Node.js",
+    "PostgreSQL",
+    "AWS"
+  ],
   "heroHeadline": "Matt, this is Tembo working across Crossroads Church's repos.",
   "heroSubtext": "Built for your stack and workflow. Not a generic demo.",
   "calendarStats": {
@@ -34,7 +44,8 @@
     "automations": true,
     "agentChoice": true,
     "feedback": true,
-    "proof": true
+    "proof": true,
+    "security": true
   },
   "ctaType": "calendly",
   "ctaUrl": "https://calendly.com/tembo/demo",

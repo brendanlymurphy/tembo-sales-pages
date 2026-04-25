@@ -8,6 +8,7 @@ import SectionAutomations from '../../components/SectionAutomations.astro';
 import SectionAgentChoice from '../../components/SectionAgentChoice.astro';
 import SectionFeedback from '../../components/SectionFeedback.astro';
 import SectionProof from '../../components/SectionProof.astro';
+import SectionSecurity from '../../components/SectionSecurity.astro';
 import CTA from '../../components/CTA.astro';
 import type { ProspectConfig } from '../../content/prospects/_schema';
 
@@ -56,7 +57,8 @@ const sceneCount = 3
   + (p.sections.automations ? 1 : 0)
   + (p.sections.agentChoice ? 1 : 0)
   + (p.sections.feedback ? 1 : 0)
-  + (p.sections.proof ? 1 : 0);
+  + (p.sections.proof ? 1 : 0)
+  + (p.sections.security ? 1 : 0);
 const heroExtraTargets = 1; // Extra snap target so hero text finishes before transition
 // Snap targets: 1 per scene + extra for hero's scroll-typed text stop
 const snapTargetCount = sceneCount + heroExtraTargets;
@@ -105,6 +107,11 @@ const snapTargetCount = sceneCount + heroExtraTargets;
         {p.sections.proof && (
           <div class="scene">
             <SectionProof prospect={p} />
+          </div>
+        )}
+        {p.sections.security && (
+          <div class="scene">
+            <SectionSecurity prospect={p} />
           </div>
         )}
         <div class="scene">
