@@ -170,6 +170,17 @@ const scrollTypeText = scrollParts.join(' ');
     }, 800);
 
     // ── Phase 2: Scroll-driven typewriter ──
+    // On mobile the sticky scroll-track is disabled (see global.css),
+    // so the scroll-progress math would be nonsense. Render the second
+    // line as a static paragraph instead.
+    const isMobile = window.matchMedia('(max-width: 899px)').matches;
+    if (isMobile) {
+      scrollTyped.textContent = scrollText;
+      scrollLine.style.display = 'block';
+      showCursor(null);
+      return;
+    }
+
     const track = document.querySelector('.scroll-track') as HTMLElement;
     const scenes = document.querySelectorAll('.scene');
     const count = scenes.length;

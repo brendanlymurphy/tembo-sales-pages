@@ -385,6 +385,26 @@ const { prospect } = Astro.props;
       z-index: 3;
   }
 
+  /* On narrow phones the 435px group, even scaled to 0.78, is wider than
+     the available content area, so .mockup's overflow: hidden would clip
+     the right modal. Step the scale down so the whole group fits. */
+  @media (max-width: 480px) {
+      .mockup .group {
+          transform: translateX(-50%) scale(0.62);
+      }
+      .mockup {
+          min-height: 280px;
+      }
+  }
+  @media (max-width: 360px) {
+      .mockup .group {
+          transform: translateX(-50%) scale(0.54);
+      }
+      .mockup {
+          min-height: 240px;
+      }
+  }
+
   .mockup .frame {
       display: inline-flex;
       height: 28px;

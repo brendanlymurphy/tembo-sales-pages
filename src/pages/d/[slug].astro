@@ -120,8 +120,18 @@ const snapTargetCount = sceneCount + heroExtraTargets;
 
   <script>
     (function () {
-      // Bail out for reduced motion — CSS handles the fallback layout
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      // Bail out for reduced motion or narrow viewports — CSS lays out
+      // every scene in normal flow there, so driving transforms from
+      // scroll progress would just fight the static layout.
+      const isMobile = window.matchMedia('(max-width: 899px)').matches;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || isMobile) {
+        // Make sure step reveals and fade-ins are visible immediately —
+        // the scene controller is what normally adds those classes, and
+        // we just opted out of running.
+        document.querySelectorAll('.fade-in-section').forEach((el) => el.classList.add('is-visible'));
+        document.querySelectorAll('[data-anim-step]').forEach((el) => el.classList.add('step-active'));
+        return;
+      }
 
       const track = document.querySelector('.scroll-track') as HTMLElement;
       const scenes = [...document.querySelectorAll('.scene')] as HTMLElement[];

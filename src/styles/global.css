@@ -401,6 +401,94 @@
     transform: scaleY(1);
   }
 
+  /* ================================================================
+     MOBILE / NARROW VIEWPORT FALLBACK
+     The cinematic sticky-scroll layout locks each scene to 100vh and
+     hides overflow. On phones, the combined headline + body copy +
+     mockup cannot fit inside that height (the mockup auto-scaler bottoms
+     out at scale 0.3 and content gets clipped). Rather than fight that,
+     mirror the reduced-motion fallback: stack scenes in normal flow,
+     let the page scroll naturally, and reveal all content. The scroll
+     controller and hero-scroll-typewriter bail out at the same
+     breakpoint so nothing tries to drive transforms on now-static
+     elements.
+     ================================================================ */
+  @media (max-width: 899px) {
+    html {
+      scroll-snap-type: none;
+    }
+    .scroll-track {
+      height: auto !important;
+    }
+    .scroll-viewport {
+      position: relative;
+      height: auto;
+      margin-bottom: 0;
+      overflow: visible;
+    }
+    .snap-target {
+      display: none;
+    }
+    .scene {
+      position: relative;
+      opacity: 1;
+      pointer-events: auto;
+      overflow: visible;
+      will-change: auto;
+      padding: 0;
+    }
+    .scene > * {
+      max-height: none;
+    }
+    /* Let each section size naturally and use comfortable mobile padding
+       instead of the cinema-mode 1.5rem clamp. */
+    .scene .sales-section {
+      max-height: none;
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+      overflow: visible;
+    }
+    /* Make sure section content can never overflow the screen horizontally. */
+    .scene .sales-section,
+    .scene .sales-section * {
+      max-width: 100%;
+    }
+    /* Reveal fade-in content immediately — the scene controller is the
+       only thing that toggles is-visible inside the scroll-track, and
+       we've just disabled it on mobile. */
+    .fade-in-section {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    /* Drop the dramatic entrance transforms on mockups — they were tuned
+       for the desktop cinema mode and look glitchy in normal flow. */
+    .mockup-frame[data-entrance] {
+      transform: none !important;
+      filter: none !important;
+      transition: none !important;
+    }
+    [data-anim-step] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    /* Mockups whose internal content has a hard min-width (e.g. the Slack
+       thread mockup) must shrink with the viewport, not force horizontal
+       overflow on the page. */
+    .mockup-frame .st-outer,
+    .mockup-frame .mr-outer {
+      min-width: 0 !important;
+    }
+    /* The hero is normally 100vh-locked so the scroll cue sits at the
+       bottom edge; in stacked mode let it size to its content instead. */
+    section.relative.min-h-screen {
+      min-height: 0;
+      padding-top: 5rem;
+      padding-bottom: 5rem;
+    }
+  }
+
   /* Reduced motion: disable sticky scroll and snap, show all content stacked */
   @media (prefers-reduced-motion: reduce) {
     html {
