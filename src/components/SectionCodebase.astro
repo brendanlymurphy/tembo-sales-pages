@@ -339,7 +339,6 @@ const prData = [
 
     <FadeInSection>
       <div class="codebase-text">
-        <p class="text-sm font-medium text-black/50 uppercase tracking-widest mb-3">Step 2</p>
         <h2 class="section-headline mb-2">
           One task. Multiple repos.<br /><span class="gradient-text">Coordinated changes.</span>
         </h2>
@@ -447,8 +446,15 @@ const prData = [
     min-width: 0;
   }
 
+  /* Match the mockup-frame-body bg to the mr-outer bg so any sub-pixel
+     height mismatch from the scaling math doesn't expose a white sliver
+     under the gray content. */
+  .mr-roses-wrap :global(.mockup-frame-body) {
+    background: #FAFAFA;
+  }
+
   .mr-content {
-    padding: 10px 10px 0;
+    padding: 10px 10px 10px;
     display: flex;
     flex-direction: column;
     gap: 0;
