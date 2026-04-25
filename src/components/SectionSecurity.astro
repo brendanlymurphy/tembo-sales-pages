@@ -285,4 +285,56 @@ const cards = [
     .security-card-desc { font-size: 0.75rem; line-height: 1.35; }
     .security-trust-link { margin-top: 0.875rem; }
   }
+
+  /* Scale-to-fit wrapper. The panel's natural box height stays the same
+     (so the staggered reveal layout doesn't jump), but a transform: scale
+     is applied to it via JS when the section would otherwise overflow the
+     scene. The negative margin-bottom collapses the visual whitespace
+     left below the scaled panel so the section's flex centering still
+     looks right. */
+  .security-panel {
+    transform-origin: top center;
+    will-change: transform;
+  }
 </style>
+
+<script>
+  // Scale the .security-panel down whenever the section's natural height
+  // would overflow the viewport-locked .scene. Same idea as MockupFrame:
+  // figure out how much of the section is "everything but the panel",
+  // subtract from the scene's available height, and use the rest as the
+  // panel's height budget. Apply the resulting scale via transform and
+  // collapse the leftover layout box with a negative margin-bottom so the
+  // flex-centered scene still looks right.
+  function fitSecurityPanel() {
+    document.querySelectorAll<HTMLElement>('.security-section').forEach((section) => {
+      const panel = section.querySelector<HTMLElement>('.security-panel');
+      if (!panel) return;
+
+      // Reset to measure naturals
+      panel.style.transform = '';
+      panel.style.marginBottom = '';
+
+      const scene = section.closest('.scene') as HTMLElement | null;
+      const scenePaddingY = 48; // .scene has padding: 1.5rem 0
+      const sceneHeight = scene && scene.clientHeight > 0 ? scene.clientHeight : window.innerHeight;
+      const viewportAvailable = sceneHeight - scenePaddingY;
+
+      const naturalSectionHeight = section.scrollHeight;
+      const naturalPanelHeight = panel.offsetHeight;
+
+      if (naturalSectionHeight <= viewportAvailable || naturalPanelHeight <= 0) return;
+
+      const otherContentHeight = naturalSectionHeight - naturalPanelHeight;
+      const targetPanelHeight = Math.max(120, viewportAvailable - otherContentHeight);
+      const scale = Math.min(1, targetPanelHeight / naturalPanelHeight);
+
+      panel.style.transform = `scale(${scale})`;
+      panel.style.marginBottom = `-${naturalPanelHeight * (1 - scale)}px`;
+    });
+  }
+
+  fitSecurityPanel();
+  window.addEventListener('resize', fitSecurityPanel);
+  document.addEventListener('astro:page-load', fitSecurityPanel);
+</script>
