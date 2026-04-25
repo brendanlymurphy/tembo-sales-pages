@@ -225,7 +225,10 @@ const handle = prospect.firstName.toLowerCase().replace(/[^a-z0-9-]/g, '');
        row layout. When the layout collapses to a single column on mobile
        we want text first and mockup below, so reverse the column order. */
     flex-direction: column-reverse;
-    align-items: center;
+    /* `stretch` lets both flex items share the cross-axis size on mobile
+       so the text block and mockup line up at the same left/right edges.
+       Desktop overrides to `center` for vertical centering in row mode. */
+    align-items: stretch;
     gap: 2rem;
     width: 100%;
   }

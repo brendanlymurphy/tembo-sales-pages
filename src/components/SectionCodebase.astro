@@ -367,7 +367,11 @@ const prData = [
        column on mobile we want the text on top and the mockup below it,
        so reverse the column order. */
     flex-direction: column-reverse;
-    align-items: center;
+    /* `stretch` (the default) makes both flex items fill the cross axis
+       on mobile so the text block and mockup wrapper share the same
+       left/right edges. Desktop overrides to `center` for vertical
+       centering when the layout flips to row. */
+    align-items: stretch;
     gap: 2rem;
     width: 100%;
   }
