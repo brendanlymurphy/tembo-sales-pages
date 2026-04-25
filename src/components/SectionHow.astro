@@ -129,6 +129,14 @@ const shortName = prospect.firstName.substring(0, 5).toLowerCase();
     min-width: 533px;
   }
 
+  /* On narrow viewports, drop the hard min-width so the mockup can shrink
+     to fit the screen instead of forcing horizontal overflow. */
+  @media (max-width: 640px) {
+    .st-outer {
+      min-width: 0;
+    }
+  }
+
   /* Thread panel */
   .st-thread {
     background: white;

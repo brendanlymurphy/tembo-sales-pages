@@ -59,39 +59,50 @@ const hasBarSlot = Astro.slots.has('bar');
         delete bodyEl.dataset.mockupOverflow;
 
         const frame = bodyEl.closest('.mockup-frame') as HTMLElement;
-        const bar = frame?.querySelector('.mockup-frame-bar') as HTMLElement;
-        const barHeight = bar ? bar.offsetHeight : 0;
         const section = frame?.closest('.sales-section') as HTMLElement;
+        const scene = frame?.closest('.scene') as HTMLElement | null;
 
         // Reset aside layout so we measure in column mode first
         if (section) section.classList.remove('layout-aside');
 
         const bodyWidth = bodyEl.clientWidth;
 
-        // Calculate available height for the mockup body
-        let otherContentHeight = 0;
-        if (section) {
-          for (const child of Array.from(section.children)) {
-            if ((child as HTMLElement).contains(frame)) break;
-            otherContentHeight += (child as HTMLElement).offsetHeight || 0;
-          }
-          const cs = getComputedStyle(section);
-          otherContentHeight += parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-        }
-
-        const screenBuffer = 64; // 32px top + 32px bottom
-        const maxBodyHeight = Math.max(150, window.innerHeight - otherContentHeight - barHeight - screenBuffer);
-
         // Width-based scale
         const naturalWidth = inner.scrollWidth;
         const widthScale = naturalWidth > bodyWidth ? bodyWidth / naturalWidth : 1;
 
-        // Height-based scale: shrink content to fit available vertical space
-        const naturalHeight = inner.scrollHeight;
-        const heightScale = naturalHeight > maxBodyHeight ? maxBodyHeight / naturalHeight : 1;
+        // Height-based scale: shrink the mockup so the entire SECTION fits
+        // inside the viewport-locked .scene. We measure the section's
+        // natural total height (which includes any sibling content like
+        // the headline and body copy — even when they are visually above
+        // the frame because of a flex column-reverse layout) and subtract
+        // it from the available scene height. Anything by which the
+        // section would overflow the scene must come out of the mockup
+        // body, since that's the only piece we can scale.
+        let heightScale = 1;
+        if (section) {
+          // .scene has `padding: 1.5rem 0`, so the available vertical space
+          // inside it is `sceneHeight - 48`. Use the rendered scene height
+          // when we can (more accurate than window.innerHeight on devices
+          // with chrome / virtual keyboards).
+          const scenePaddingY = 48;
+          const sceneHeight = scene && scene.clientHeight > 0 ? scene.clientHeight : window.innerHeight;
+          const viewportAvailable = sceneHeight - scenePaddingY;
 
-        // Use the more restrictive scale so content fits both dimensions
-        const scale = Math.max(0.3, Math.min(widthScale, heightScale));
+          const naturalSectionHeight = section.scrollHeight;
+          const naturalInnerHeight = inner.scrollHeight;
+
+          if (naturalSectionHeight > viewportAvailable && naturalInnerHeight > 0) {
+            const otherContentHeight = naturalSectionHeight - naturalInnerHeight;
+            const targetInnerHeight = Math.max(120, viewportAvailable - otherContentHeight);
+            heightScale = targetInnerHeight / naturalInnerHeight;
+          }
+        }
+
+        // Use the more restrictive scale so content fits both dimensions.
+        // No scale floor — mobile widths can legitimately demand <0.3, and
+        // clamping there is what causes mockups to overflow on phones.
+        const scale = Math.min(widthScale, heightScale);
 
         if (scale < 1) {
           inner.style.width = `${100 / scale}%`;

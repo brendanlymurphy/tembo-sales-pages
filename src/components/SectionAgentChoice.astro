@@ -222,7 +222,10 @@ const { prospect } = Astro.props;
   .agent-choice-layout {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    /* `stretch` makes both flex items share the cross-axis width on mobile
+       so the headline and mockup wrapper share the same left/right edges.
+       Desktop overrides to `center` for vertical centering in row mode. */
+    align-items: stretch;
     gap: 2rem;
     width: 100%;
   }
@@ -374,13 +377,19 @@ const { prospect } = Astro.props;
   /* Cards wrapper — centered horizontally within the full-width mockup.
      Scaled down so the background feels proportionally wider than the cards
      and the whole section takes less vertical space. */
+  /* The .group is laid out at a fixed 435px wide; we shrink it visually
+     with transform: scale. The scale value is set by JS at the bottom of
+     this component so it tracks the .mockup's actual rendered width and
+     guarantees the cards never overflow the container, no matter how
+     narrow the screen is. The 0.78 fallback matches the desktop
+     appearance so the initial pre-script render isn't broken. */
   .mockup .group {
       position: relative;
       top: 20px;
       left: 50%;
       width: 435px;
       height: 340px;
-      transform: translateX(-50%) scale(0.78);
+      transform: translateX(-50%) scale(var(--group-scale, 0.78));
       transform-origin: top center;
       z-index: 3;
   }
@@ -1036,3 +1045,30 @@ const { prospect } = Astro.props;
   }
 
 </style>
+
+<script>
+  // Fluidly scale the .mockup .group so it always fits the .mockup container
+  // (no matter how narrow the viewport is), capped at 0.78 — the same scale
+  // the original Anima export used on desktop. The .group is a fixed 435px
+  // wide composition, so the safe scale is `(containerWidth - buffer) / 435`.
+  function fitAgentChoiceMockup() {
+    document.querySelectorAll<HTMLElement>('.agent-choice-section .mockup').forEach((mockup) => {
+      const group = mockup.querySelector<HTMLElement>('.group');
+      if (!group) return;
+      const NATURAL_GROUP_WIDTH = 435;
+      const BUFFER = 16; // breathing room so the modal shadows don't touch the .mockup edge
+      const available = mockup.clientWidth - BUFFER;
+      const scale = Math.min(0.78, available / NATURAL_GROUP_WIDTH);
+      // Floor at a small positive number to avoid scale(0)/negative on weird layouts.
+      const safe = Math.max(0.2, scale);
+      mockup.style.setProperty('--group-scale', String(safe));
+      // Keep the .mockup's height proportional so it doesn't tower over the
+      // now-small cards on phones. Card composition is ~422px tall at scale 1.
+      mockup.style.minHeight = `${Math.round(422 * safe + 40)}px`;
+    });
+  }
+
+  fitAgentChoiceMockup();
+  window.addEventListener('resize', fitAgentChoiceMockup);
+  document.addEventListener('astro:page-load', fitAgentChoiceMockup);
+</script>

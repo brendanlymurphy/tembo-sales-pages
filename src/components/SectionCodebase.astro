@@ -362,8 +362,16 @@ const prData = [
   }
   .codebase-layout {
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    /* Mockup appears first in the DOM (so it lands on the LEFT in the
+       desktop row layout below). When the layout collapses to a single
+       column on mobile we want the text on top and the mockup below it,
+       so reverse the column order. */
+    flex-direction: column-reverse;
+    /* `stretch` (the default) makes both flex items fill the cross axis
+       on mobile so the text block and mockup wrapper share the same
+       left/right edges. Desktop overrides to `center` for vertical
+       centering when the layout flips to row. */
+    align-items: stretch;
     gap: 2rem;
     width: 100%;
   }
