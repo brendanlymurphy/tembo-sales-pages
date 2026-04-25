@@ -80,9 +80,6 @@ const logos = [
     gap: 3.5rem;
     animation: trusted-scroll 40s linear infinite;
   }
-  .trusted-track:hover {
-    animation-play-state: paused;
-  }
   .trusted-logo {
     flex: 0 0 auto;
     /* Fixed slot size so every logo occupies the same horizontal space */
@@ -100,11 +97,6 @@ const logos = [
     object-fit: contain;
     opacity: 0.55;
     filter: grayscale(100%);
-    transition: opacity 0.2s ease, filter 0.2s ease;
-  }
-  .trusted-logo img:hover {
-    opacity: 1;
-    filter: grayscale(0%);
   }
 
   @keyframes trusted-scroll {
