@@ -28,6 +28,8 @@ cat > "$CONFIG_FILE" << EOF
   "role": "${ROLE}",
   "company": "${COMPANY}",
   "companyLogo": null,
+  "profileImage": null,
+  "companyImage": null,
   "targetAudience": ["TODO"],
   "painPoints": ["TODO"],
   "repos": ["api", "frontend"],
