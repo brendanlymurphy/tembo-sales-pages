@@ -44,7 +44,6 @@
     "automations": true,
     "agentChoice": true,
     "feedback": true,
-    "proof": true,
     "security": true
   },
   "ctaType": "calendly",
