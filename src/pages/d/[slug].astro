@@ -74,9 +74,6 @@ const snapTargetCount = sceneCount + heroExtraTargets;
         <div class="scene">
           <Hero prospect={p} />
         </div>
-        <div class="scene">
-          <CalendarTease prospect={p} />
-        </div>
         {p.sections.how && (
           <div class="scene">
             <SectionHow prospect={p} />
@@ -107,6 +104,9 @@ const snapTargetCount = sceneCount + heroExtraTargets;
             <SectionSecurity prospect={p} />
           </div>
         )}
+        <div class="scene">
+          <CalendarTease prospect={p} />
+        </div>
         <div class="scene">
           <CTA prospect={p} />
         </div>
@@ -251,7 +251,7 @@ const snapTargetCount = sceneCount + heroExtraTargets;
 
               // Wait for mockup entrance animation before revealing steps
               const initialDelay = 1000;
-              const stepInterval = 250;
+              const stepInterval = 120;
 
               animSteps.forEach((el) => {
                 const step = parseInt((el as HTMLElement).dataset.animStep || '0', 10);
