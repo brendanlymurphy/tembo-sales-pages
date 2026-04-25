@@ -10,7 +10,7 @@ interface Props {
 const { prospect } = Astro.props;
 const repo = prospect.repos?.[0] || 'api';
 const initial = prospect.firstName.charAt(0).toUpperCase();
-const shortName = prospect.firstName.substring(0, 5).toLowerCase();
+const shortName = prospect.firstName.toLowerCase();
 ---
 
 <section class="sales-section">
