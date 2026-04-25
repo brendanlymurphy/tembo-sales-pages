@@ -1,0 +1,150 @@
+---
+// Infinite horizontal scrolling logo marquee.
+// Logos are rendered twice in the track so the animation can loop seamlessly:
+// translating the track by exactly -50% lands the second copy where the
+// first one started, producing a perfectly continuous loop.
+const logos = [
+  'Group 1.png',
+  'Group 2.png',
+  'Group 3.png',
+  'Group 4.png',
+  'Group 5.png',
+  'Group 6.png',
+  'Group 7.png',
+  'Group 8.png',
+  'Group 9.png',
+  'Group 10.png',
+  'Group 11.png',
+  'Group 12.png',
+  'Group 13.png',
+  'Group 14.png',
+];
+---
+
+<div class="trusted-logos w-2/3 mx-auto">
+  <p class="trusted-label">Trusted by:</p>
+  <div class="trusted-marquee" aria-hidden="false">
+    <div class="trusted-track">
+      {logos.map((file) => (
+        <div class="trusted-logo">
+          <img src={`/images/logos/${file}`} alt="Trusted company logo" loading="lazy" />
+        </div>
+      ))}
+      {logos.map((file) => (
+        <div class="trusted-logo" aria-hidden="true">
+          <img src={`/images/logos/${file}`} alt="" loading="lazy" />
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .trusted-logos {
+    margin-top: 2.5rem;
+  }
+  .trusted-label {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.4);
+    margin-bottom: 1.25rem;
+  }
+  .trusted-marquee {
+    overflow: hidden;
+    position: relative;
+    /* Soft fade on the edges so logos drift in/out gracefully */
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      black 8%,
+      black 92%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      black 8%,
+      black 92%,
+      transparent 100%
+    );
+  }
+  .trusted-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    /* Gap defines spacing between logos; same gap is used between the
+       original set and the duplicated set, so the loop is seamless. */
+    gap: 3.5rem;
+    animation: trusted-scroll 40s linear infinite;
+  }
+  .trusted-track:hover {
+    animation-play-state: paused;
+  }
+  .trusted-logo {
+    flex: 0 0 auto;
+    /* Fixed slot size so every logo occupies the same horizontal space */
+    width: 8rem;
+    height: 2.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .trusted-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.55;
+    filter: grayscale(100%);
+    transition: opacity 0.2s ease, filter 0.2s ease;
+  }
+  .trusted-logo img:hover {
+    opacity: 1;
+    filter: grayscale(0%);
+  }
+
+  @keyframes trusted-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      /* Duplicated set means -50% lands the second copy exactly where
+         the first started — no visible jump on loop. The trailing gap
+         on the first set bridges into the second set. */
+      transform: translateX(calc(-50% - 1.75rem));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .trusted-logos {
+      width: 90%;
+      margin-top: 2rem;
+    }
+    .trusted-track {
+      gap: 2.5rem;
+      animation-duration: 30s;
+    }
+    .trusted-logo {
+      width: 6rem;
+      height: 1.75rem;
+    }
+    @keyframes trusted-scroll {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(calc(-50% - 1.25rem));
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .trusted-track {
+      animation: none;
+    }
+  }
+</style>
