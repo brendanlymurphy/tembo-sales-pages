@@ -361,7 +361,7 @@
   [data-anim-step] {
     opacity: 0;
     transform: translateY(10px);
-    transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+    transition: opacity 0.25s ease-out, transform 0.25s ease-out;
   }
   [data-anim-step].step-active {
     opacity: 1;

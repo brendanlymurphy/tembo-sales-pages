@@ -454,11 +454,20 @@ const prData = [
     min-width: 0;
   }
 
-  /* Match the mockup-frame-body bg to the mr-outer bg so any sub-pixel
+  /* Match the mockup frame and body bg to the mr-outer bg so any sub-pixel
      height mismatch from the scaling math doesn't expose a white sliver
-     under the gray content. */
+     under the gray content. !important beats Tailwind's bg-white utility
+     applied directly to the body element by MockupFrame. */
+  .mr-roses-wrap :global(.mockup-frame) {
+    background: #FAFAFA !important;
+  }
   .mr-roses-wrap :global(.mockup-frame-body) {
-    background: #FAFAFA;
+    background: #FAFAFA !important;
+  }
+  /* Fill the bottom of the body if the scaled inner can't reach it,
+     so we never see a white sliver under the last log entry. */
+  .mr-outer {
+    min-height: 100%;
   }
 
   .mr-content {

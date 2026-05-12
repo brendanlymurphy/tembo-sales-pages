@@ -250,8 +250,8 @@ const snapTargetCount = sceneCount + heroExtraTargets;
               });
 
               // Wait for mockup entrance animation before revealing steps
-              const initialDelay = 1000;
-              const stepInterval = 120;
+              const initialDelay = 400;
+              const stepInterval = 55;
 
               animSteps.forEach((el) => {
                 const step = parseInt((el as HTMLElement).dataset.animStep || '0', 10);
